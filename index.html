@@ -113,6 +113,8 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
 .sugg button:hover{background:var(--waitbg)}
 .sugg button span{display:block;font-size:11.5px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prow{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.prow .pcol{flex:1;min-width:0}.prow .psh{width:120px;flex:none}.prow .ghost{flex:none;padding:8px 10px}
+.psum{font-size:12.5px;margin-top:2px}.psum.bad{color:var(--bad)}
 @media (max-width:760px){.kv{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.who{display:none}}
 </style>
 </head>
@@ -200,7 +202,7 @@ const T = {
  secAddr:["Адрес","Address","Adresse","Adres","Dirección"],
  secTech:["Технические данные","Technical data","Technische Daten","Dane techniczne","Datos técnicos"],
  secOwnEnt:["Участники и руководство","Shareholders and management","Gesellschafter und Geschäftsführung","Wspólnicy i zarząd","Socios y administración"],
- secOwn:["Правообладатель","Owner","Eigentümer","Właściciel","Titular"],
+ secOwn:["Владение","Ownership","Eigentum","Własność","Titularidad"],
  ownNote:["Изменения в этом блоке проходят дополнительное согласование.","Changes in this block require additional approval.","Änderungen in diesem Abschnitt erfordern eine zusätzliche Freigabe.","Zmiany w tej sekcji wymagają dodatkowego zatwierdzenia.","Los cambios en este bloque requieren una aprobación adicional."],
  secCheck:["Сверка","Verification","Prüfung","Weryfikacja","Verificación"],
  lastChecked:["Последняя сверка","Last verified","Zuletzt geprüft","Ostatnia weryfikacja","Última verificación"],
@@ -373,9 +375,9 @@ const T = {
  f_taxNo:["Налоговый номер","Tax number","Steuernummer","Numer podatkowy","Número fiscal"],
  f_regDate:["Дата регистрации","Registration date","Eintragungsdatum","Data rejestracji","Fecha de registro"],
  f_entStatus:["Статус юрлица","Entity status","Status der Gesellschaft","Status podmiotu","Estado de la sociedad"],
- f_participant:["Участник","Shareholder","Gesellschafter","Wspólnik","Socio"],
+ f_participant:["Участники","Shareholders","Gesellschafter","Wspólnicy","Socios"],
  f_share:["Доля, %","Share, %","Anteil, %","Udział, %","Participación, %"],
- f_director:["Директор","Director","Geschäftsführer","Członek zarządu","Administrador"],
+ f_director:["Директора","Directors","Geschäftsführer","Członkowie zarządu","Administradores"],
  f_region:["Регион","Region","Region","Region","Región"],
  f_city:["Населённый пункт","City / town","Ort","Miejscowość","Localidad"],
  f_street:["Улица, дом, помещение","Street, building, unit","Straße, Hausnummer, Einheit","Ulica, numer, lokal","Calle, número, local"],
@@ -386,7 +388,21 @@ const T = {
  f_area:["Площадь — число","Area — number only","Fläche — nur Zahl","Powierzchnia — liczba","Superficie — solo número"],
  f_areaUnit:["Единица площади","Area unit","Flächeneinheit","Jednostka powierzchni","Unidad de superficie"],
  f_objStatus:["Статус объекта","Property status","Status der Immobilie","Status nieruchomości","Estado del inmueble"],
- f_holder:["Правообладатель","Owner","Eigentümer","Właściciel","Titular"],
+ f_holder:["Правообладатели","Owners","Eigentümer","Właściciele","Titulares"],
+  h_owners:["Укажите всех правообладателей и их доли. Доля — в процентах (50) или дробью (1/3). Если часть принадлежит лицу вне базы, сумма может быть меньше 100.","List every owner with their share, in percent (50) or as a fraction (1/3). If part belongs to someone outside the database, the total may be below 100.","Alle Eigentümer mit Anteil angeben, in Prozent (50) oder als Bruch (1/3). Gehört ein Teil jemandem außerhalb der Datenbank, darf die Summe unter 100 liegen.","Podaj wszystkich właścicieli i ich udziały, w procentach (50) lub ułamkiem (1/3). Jeśli część należy do osoby spoza bazy, suma może być mniejsza niż 100.","Indique todos los titulares y sus cuotas, en porcentaje (50) o fracción (1/3). Si una parte pertenece a alguien fuera de la base, el total puede ser inferior a 100."],
+  h_members:["Укажите всех участников и их доли. Сумма долей должна быть ровно 100 %.","List every shareholder with their share. Shares must add up to exactly 100%.","Alle Gesellschafter mit Anteil angeben. Die Anteile müssen genau 100 % ergeben.","Podaj wszystkich wspólników i ich udziały. Suma musi wynosić dokładnie 100%.","Indique todos los socios y sus participaciones. Deben sumar exactamente el 100 %."],
+  h_directors:["Укажите всех лиц с полномочиями руководителя.","List everyone with management authority.","Alle Personen mit Geschäftsführungsbefugnis angeben.","Podaj wszystkie osoby uprawnione do reprezentacji.","Indique a todas las personas con facultades de administración."],
+  addOwner:["+ Добавить правообладателя","+ Add owner","+ Eigentümer hinzufügen","+ Dodaj właściciela","+ Añadir titular"],
+  addMember:["+ Добавить участника","+ Add shareholder","+ Gesellschafter hinzufügen","+ Dodaj wspólnika","+ Añadir socio"],
+  addDirector:["+ Добавить директора","+ Add director","+ Geschäftsführer hinzufügen","+ Dodaj członka zarządu","+ Añadir administrador"],
+  rowDel:["Убрать строку","Remove row","Zeile entfernen","Usuń wiersz","Quitar fila"],
+  shPh:["доля, %","share, %","Anteil, %","udział, %","cuota, %"],
+  shTotal:["Итого","Total","Summe","Razem","Total"],
+  shRest:["вне базы","outside the database","außerhalb der Datenbank","poza bazą","fuera de la base"],
+  pNext:["Далее","Next","Weiter","Dalej","Siguiente"],
+  v_dup:["Одно и то же лицо указано дважды.","The same person is listed twice.","Dieselbe Person ist doppelt angegeben.","Ta sama osoba występuje dwa razy.","La misma persona figura dos veces."],
+  v_sum100:["Сумма долей участников должна быть 100 %, сейчас {s} %.","Shareholdings must total 100%; now {s}%.","Die Anteile müssen 100 % ergeben, derzeit {s} %.","Suma udziałów musi wynosić 100%, teraz {s}%.","Las participaciones deben sumar el 100 %; ahora {s} %."],
+  v_sumOver:["Сумма долей больше 100 %: {s} %.","Shares exceed 100%: {s}%.","Anteile über 100 %: {s} %.","Suma udziałów przekracza 100%: {s}%.","Las cuotas superan el 100 %: {s} %."],
  f_vehType:["Вид транспортного средства","Vehicle type","Fahrzeugart","Rodzaj pojazdu","Tipo de vehículo"],
  f_make:["Марка / производитель","Make / manufacturer","Marke / Hersteller","Marka / producent","Marca / fabricante"],
  f_model:["Модель","Model","Modell","Model","Modelo"],
@@ -756,17 +772,25 @@ const RECS = [{"id": "ENT-0001", "kind": "ent", "country": "KZ", "f": {"legalFor
 RECS.forEach(r=>{ r.archived=false; r.archReason=""; r.history = IMP("2026-09-01");
   if (r.f.city) NAMES["city:"+r.f.city] = r.f.cityName;
   if (r.f.region) NAMES["region:"+r.country+":"+r.f.region] = r.f.regionName; });
+/* правообладатели, участники и директора — списки [{id, sh}] (в базе это строки ownership_right, equity_stake, officer_position) */
+RECS.forEach(r=>{ const f = r.f;
+  if (f.holder!=null) f.holder = JSON.stringify([{id:f.holder, sh:f.share||"100"}]);
+  if (f.participant!=null) f.participant = JSON.stringify([{id:f.participant, sh:f.share||"100"}]);
+  if (f.director!=null) f.director = JSON.stringify([{id:f.director}]);
+  delete f.share; });
+[["ENT-0004","participant",[{id:"PER-0006",sh:"60"},{id:"PER-0004",sh:"40"}]], ["ENT-0004","director",[{id:"PER-0006"},{id:"PER-0004"}]],
+ ["OBJ-0004","holder",[{id:"PER-0001",sh:"1/2"},{id:"PER-0003",sh:"1/2"}]]].forEach(([id,k,v])=>{ const r = RECS.find(x=>x.id===id); if (r) r.f[k] = JSON.stringify(v); });
 
 /* ============ описание полей по видам записей ============ */
 const ADDR = [{k:"region",type:"region",g:"addr"},{k:"city",type:"city",g:"addr"},{k:"street",type:"txt",v:"addr",h:"h_street",g:"addr"},{k:"postal",type:"postal",g:"addr"}];
-const OWN_OBJ = [{k:"holder",type:"party",own:1},{k:"share",type:"txt",v:"share",own:1,h:"h_share"}];
+const OWN_OBJ = [{k:"holder",type:"parties",pt:"party",sh:1,own:1,h:"h_owners",add:"addOwner"}];
 function specFor(kind, d){
   d = d || {};
   if (kind==="ent") return [
     {k:"country",type:"country"}, {k:"legalForm",type:"sel",d:"legalForm"}, {k:"name",type:"txt",v:"req",h:"h_name"},
     {k:"nameLat",type:"txt",v:"latin"}, {k:"regNo",type:"txt",v:"regno"}, {k:"taxNo",type:"txt",v:"min"}, {k:"regDate",type:"date",v:"past"},
     ...ADDR, {k:"entStatus",type:"sel",d:"entStatus"},
-    {k:"participant",type:"party",own:1}, {k:"share",type:"txt",v:"share",own:1,h:"h_share"}, {k:"director",type:"person",own:1}];
+    {k:"participant",type:"parties",pt:"party",sh:1,full:1,own:1,h:"h_members",add:"addMember"}, {k:"director",type:"parties",pt:"person",own:1,h:"h_directors",add:"addDirector"}];
   if (kind==="obj") return [
     {k:"country",type:"country"}, ...ADDR, {k:"objType",type:"sel",d:"objType"}, {k:"objUse",type:"sel",d:"objUse",note:1},
     {k:"cad",type:"txt",v:"cad"}, {k:"area",type:"num",v:"num",unit:"areaUnit",max:5e7,h:"h_area",g:"tech"}, {k:"areaUnit",type:"unit",u:"area",g:"tech"},
@@ -791,6 +815,12 @@ function specFor(kind, d){
      {k:"mtow",type:"num",v:"num",unit:"massUnit",max:6e5,g:"tech"}, {k:"massUnit",type:"unit",u:"mass",g:"tech"}, ...tail];
 }
 const PARTY_KEYS = ["participant","director","holder"];
+const plist = v => { if (!v) return []; if (Array.isArray(v)) return v; try { const a = JSON.parse(v); return Array.isArray(a) ? a : []; } catch(e){ return [{id:String(v), sh:""}]; } };
+const pids = v => plist(v).map(x=>x.id).filter(Boolean);
+function shPct(s){ s = String(s==null?"":s).replace(/,/g,".").replace(/[\s%]/g,""); if (!s) return NaN;
+  const m = s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[2] ? +m[1]/+m[2]*100 : NaN; return /^\d+(\.\d+)?$/.test(s) ? +s : NaN; }
+const shSum = v => plist(v).reduce((a,x)=>a+(shPct(x.sh)||0),0);
+const fmtSh = s => { const p = shPct(s); if (isNaN(p)) return String(s||""); return String(s).includes("/") ? `${s} (${nf(p)} %)` : nf(p)+" %"; };
 const ALL_KEYS = new Set();
 ["ent","obj"].forEach(k=>specFor(k).forEach(f=>ALL_KEYS.add(f.k)));
 ["car","yacht","ship","plane","special"].forEach(v=>specFor("veh",{vehType:v}).forEach(f=>ALL_KEYS.add(f.k)));
@@ -856,9 +886,9 @@ function canSee(u, r){
   if (u.role==="operator") return divOf(r.country)===u.div && r.assigned.includes(u.login);
   return false;
 }
-const isParty = (u, r) => !!(u && u.personId && r && PARTY_KEYS.some(k => r.f[k]===u.personId));
+const isParty = (u, r) => !!(u && u.personId && r && PARTY_KEYS.some(k => pids(r.f[k]).includes(u.personId)));
 /* сторона записи — по текущей редакции или по новым значениям из заявки */
-const partyTo = (u, rec, after) => !!(u && u.personId && ((rec && isParty(u, rec)) || (after && PARTY_KEYS.some(k => after[k]===u.personId))));
+const partyTo = (u, rec, after) => !!(u && u.personId && ((rec && isParty(u, rec)) || (after && PARTY_KEYS.some(k => pids(after[k]).includes(u.personId)))));
 const STAGES = ["head","ctrl","admin"];
 const activeReq = r => REQS.find(q=>q.recId===r.id && STAGES.includes(q.stage));
 function recStatus(r){ if (r.archived) return "archived"; if (activeReq(r)) return "pending"; if (days(r.checked) > 365) return "review"; return "ok"; }
@@ -931,6 +961,15 @@ function validate(fd, val, ctx){
   if (!v && fd.opt) return null;
   if (["country","sel","region","unit"].includes(fd.type)) return v ? null : t("v_pick");
   if (fd.type==="city") return v && (!v.startsWith("NEW:") || v.length>6) ? null : t("v_city");
+  if (fd.type==="parties"){
+    const L = plist(v); if (!L.length) return t("v_pick");
+    const seen = new Set();
+    for (const x of L){ const e = validate({type:fd.pt}, x.id, ctx); if (e) return e;
+      if (seen.has(x.id)) return t("v_dup"); seen.add(x.id);
+      if (fd.sh){ const p = shPct(x.sh); if (!(p>0 && p<=100)) return t("v_share"); } }
+    if (fd.sh){ const sm = shSum(v); if (sm > 100.005) return t("v_sumOver").replace("{s}", nf(sm)); if (fd.full && Math.abs(sm-100) > 0.005) return t("v_sum100").replace("{s}", nf(sm)); }
+    return null;
+  }
   if (fd.type==="party" || fd.type==="person"){
     if (!v) return t("v_pick");
     if (v.startsWith("NEW:")){ const [nm, dob] = v.slice(4).split("|"); if ((nm||"").trim().split(/\s+/).filter(w=>w.length>1).length<2) return t("v_person"); if (!dob) return t("v_dob"); if (new Date(dob) > new Date()) return t("v_future"); return null; }
@@ -973,7 +1012,7 @@ function fvRaw(k, val, cc){
   if (k==="country") return cn(val);
   if (k==="city") return cityName(val);
   if (k==="region") return regionName(cc, val);
-  if (PARTY_KEYS.includes(k)) return partyName(val);
+  if (PARTY_KEYS.includes(k)){ const L = plist(val); return L.length ? L.map(x=>partyName(x.id) + (x.sh ? " — " + fmtSh(x.sh) : "")).join("; ") : "—"; }
   if (k==="share") return val + " %";
   for (const g of ["legalForm","entStatus","objType","objUse","objStatus","vehType","vehStatus"]) if (k===g) return dl(g,val);
   const um = {areaUnit:"area",lengthUnit:"length",massUnit:"mass",powerUnit:"power",distUnit:"dist"}[k];
@@ -995,7 +1034,7 @@ const specUnitGroup = uk => ({areaUnit:"area",lengthUnit:"length",massUnit:"mass
 /* выбор лиц: только в пределах прав */
 function pickable(type){
   const vis = RECS.filter(r=>canSee(S.user,r)), ids = new Set();
-  vis.forEach(r=>PARTY_KEYS.forEach(k=>{ const v=r.f[k]; if (v && v.startsWith("PER-")) ids.add(v); }));
+  vis.forEach(r=>PARTY_KEYS.forEach(k=>pids(r.f[k]).forEach(v=>{ if (v.startsWith("PER-")) ids.add(v); })));
   const persons = [...ids].map(id=>({id, name:pn(id)})).sort((a,b)=>a.name.localeCompare(b.name));
   const ents = type==="party" ? vis.filter(r=>r.kind==="ent" && !r.archived).map(r=>({id:r.id, name:r.f.name})) : [];
   return {persons, ents};
@@ -1127,7 +1166,7 @@ function scRecords(m){
 }
 function exportCsv(){
   const rows = RECS.filter(r=>canSee(S.user,r)), keys = ["id","kind","country",...[...ALL_KEYS].filter(k=>k!=="country")];
-  const val = (r,k) => k==="id"?r.id : k==="kind"?r.kind : k==="country"?r.country : k==="city"?cityName(r.f.city) : k==="region"?regionName(r.country,r.f.region) : (r.f[k]||"");
+  const val = (r,k) => k==="id"?r.id : k==="kind"?r.kind : k==="country"?r.country : k==="city"?cityName(r.f.city) : k==="region"?regionName(r.country,r.f.region) : PARTY_KEYS.includes(k) ? fvRaw(k, r.f[k], r.country) : (r.f[k]||"");
   const csv = [keys.join(";"), ...rows.map(r=>keys.map(k=>`"${String(val(r,k)).replace(/"/g,'""')}"`).join(";"))].join("\n");
   log("export", "", {txt: rows.length + " rec."});
   try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"})); a.download = "export_"+today()+".csv"; a.click(); } catch(e){}
@@ -1140,15 +1179,20 @@ function sectionsFor(r){
   const main = spec.filter(f=>!f.own && !f.g), addr = spec.filter(f=>f.g==="addr"), tech = spec.filter(f=>f.g==="tech"), own = spec.filter(f=>f.own);
   return {main, addr, tech, own};
 }
+function partyLink(r, v){
+  if (!v) return "—";
+  if (v.startsWith("PER-")) return `<a class="lnk" onclick="go('person',{id:'${v}',from:'${r.id}'})">${esc(pn(v))}</a>`;
+  const er = RECS.find(x=>x.id===v);
+  return er && canSee(S.user,er) ? `<a class="lnk" onclick="go('record',{id:'${v}'})">${esc(er.f.name)}</a>` : esc(partyName(v));
+}
 function valHtml(r, fd){
   const u = S.user, v = r.f[fd.k];
   if (fd.type==="num") return esc(fvNum(r.f, fd));
   if (fd.k==="country") return esc(cn(r.country));
-  if ((fd.type==="party"||fd.type==="person") && v){
-    if (v.startsWith("PER-")) return `<a class="lnk" onclick="go('person',{id:'${v}',from:'${r.id}'})">${esc(pn(v))}</a>`;
-    const er = RECS.find(x=>x.id===v);
-    return er && canSee(u,er) ? `<a class="lnk" onclick="go('record',{id:'${v}'})">${esc(er.f.name)}</a>` : esc(partyName(v));
-  }
+  if (fd.type==="parties"){ const L = plist(v); if (!L.length) return "—"; const sm = shSum(v);
+    return L.map(x=>`<div>${partyLink(r, x.id)}${x.sh ? ` <span class="mut">— ${esc(fmtSh(x.sh))}</span>` : ""}</div>`).join("")
+      + (fd.sh && (L.length>1 || sm<99.995) ? `<div class="xs mut">${t("shTotal")}: ${nf(sm)} %${sm<99.995 ? ` · ${nf(100-sm)} % — ${t("shRest")}` : ""}</div>` : ""); }
+  if ((fd.type==="party"||fd.type==="person") && v) return partyLink(r, v);
   if (fd.k==="objUse" && v) return `${esc(dl("objUse",v))}<div class="xs mut">${esc(L5(USE_NOTE[v]))}</div>`;
   if (fd.k==="postal" && v){ const c = checkPostal(r.country, v); return esc(v) + (c.v==="unknown" ? ` <span class="pill review">?</span>` : ""); }
   return esc(fvRaw(fd.k, v, r.country));
@@ -1220,7 +1264,8 @@ function doAssign(id){
 function scPerson(m){
   const u = S.user, id = S.p.id, p = PERSONS[id]; if (!p) return go("records");
   const links = [];
-  RECS.filter(r=>canSee(u,r)).forEach(r=>{ if (r.f.holder===id) links.push([r,"roleHolder"]); if (r.f.participant===id) links.push([r,"roleParticipant"]); if (r.f.director===id) links.push([r,"roleDirector"]); });
+  const ROLE_OF = {holder:"roleHolder", participant:"roleParticipant", director:"roleDirector"};
+  RECS.filter(r=>canSee(u,r)).forEach(r=>PARTY_KEYS.forEach(k=>{ if (pids(r.f[k]).includes(id)) links.push([r, ROLE_OF[k]]); }));
   if (!links.length) return go("records");
   if (!S.p.logged){ log("view_person", id, null); S.p.logged = true; }
   const from = S.p.from ? [[S.p.from, `go('record',{id:'${S.p.from}'})`]] : [];
@@ -1261,6 +1306,7 @@ function control(fd, i, mode, val){
     const st = val ? postalNote(cc, val) : "";
     return `<input id="${id}" value="${esc(val||"")}" oninput="postalLive('${mode}',${i})" onkeydown="if(event.key==='Enter'){event.preventDefault();commit('${mode}',${i},this.value)}" onblur="commit('${mode}',${i},this.value)"><div class="hint" id="pn${id}">${st || postalHint(cc)}</div>`;
   }
+  if (fd.type==="parties") return partiesCtl(fd, i, mode, val);
   if (fd.type==="party" || fd.type==="person"){
     const pk = pickable(fd.type), isNew = val && val.startsWith("NEW:");
     const known = pk.persons.some(p=>p.id===val) || pk.ents.some(e=>e.id===val);
@@ -1280,6 +1326,58 @@ function control(fd, i, mode, val){
   }
   if (fd.type==="date") return `<input id="${id}" type="date" value="${esc(val||"")}" onchange="commit('${mode}',${i},this.value)">`;
   return `<input id="${id}" value="${esc(val||"")}" onblur="commit('${mode}',${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();commit('${mode}',${i},this.value)}">`;
+}
+/* список лиц: правообладатели, участники, директора */
+function partiesCtl(fd, i, mode, val){
+  const L = plist(val); if (!L.length) L.push({id:"", sh:""});
+  const pk = pickable(fd.pt), sm = shSum(JSON.stringify(L));
+  const rows = L.map((x, j)=>{
+    const id = mode+i+"_"+j, v = x.id||"", isNew = v.startsWith("NEW:"), pm = S.p["pm"+id] || "";
+    const known = pk.persons.some(p=>p.id===v) || pk.ents.some(e=>e.id===v);
+    const nv = S.p["pv"+id] || (isNew ? v.slice(4).split("|") : ["",""]);
+    const sel = `<select id="${id}" onchange="rowPick('${mode}',${i},${j},this.value)"><option value="">${t("pickParty")}</option>
+      ${pk.persons.map(p=>`<option value="${p.id}" ${p.id===v?"selected":""}>${esc(p.name)}</option>`).join("")}
+      ${pk.ents.length ? `<optgroup label="—">${pk.ents.map(e=>`<option value="${e.id}" ${e.id===v?"selected":""}>${esc(e.name)}</option>`).join("")}</optgroup>` : ""}
+      ${v && !known ? `<option value="${esc(v)}" ${pm?"":"selected"}>${esc(partyName(v))}</option>` : ""}
+      <option value="__find" ${pm==="find"?"selected":""}>${t("findPerson")}</option>
+      <option value="__new" ${pm==="new"?"selected":""}>${t("newPerson")}</option></select>`;
+    const sub = pm ? `<div class="grid2" style="margin-top:6px"><input id="${id}n" placeholder="${t("newPersonPh")}" value="${esc(nv[0]||"")}"><input id="${id}d" type="date" title="${t("dob")}" value="${esc(nv[1]||"")}"></div>
+      <div class="row" style="margin-top:6px"><button class="sm" onclick="rowPerson('${mode}',${i},${j})">${t(pm==="find"?"findBtn":"addBtn")}</button>
+      ${S.p["pr"+id]==="none" ? `<button class="sm" onclick="S.p['pm${id}']='new';S.p['pr${id}']='';render()">${t("findAddNew")}</button>` : ""}</div>
+      <div class="hint">${S.p["pr"+id]==="none" ? `<span class="wrn">${t("findNone")}</span>` : pm==="find" ? t("findHint") : t("dob")}</div>` : "";
+    return `<div class="prow"><div class="pcol">${sel}${sub}</div>
+      ${fd.sh ? `<input class="psh" id="${id}s" placeholder="${t("shPh")}" value="${esc(x.sh||"")}" onchange="rowSet('${mode}',${i},${j},'sh',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">` : ""}
+      ${L.length>1 ? `<button class="ghost" title="${t("rowDel")}" onclick="rowDel('${mode}',${i},${j})">✕</button>` : ""}</div>`;
+  }).join("");
+  const sumBad = fd.sh && (sm > 100.005 || (fd.full && Math.abs(sm-100) > 0.005));
+  return `${rows}<div class="row" style="margin-top:2px"><button class="sm" onclick="rowAdd('${mode}',${i})">${t(fd.add)}</button>
+      ${fd.sh ? `<span class="psum ${sumBad?"bad":"mut"}">${t("shTotal")}: ${nf(sm)} %</span>` : ""}
+      ${mode==="w" && i===S.p.idx ? `<div class="sp"></div><button class="pri sm" onclick="commit('w',${i},S.p.draft['${fd.k}'])">${t("pNext")} →</button>` : ""}</div>
+    <div class="hint">${t(fd.h)} ${t("newPersonHint")}</div>`;
+}
+function rowsOf(mode, i){ const fd = specOf(mode)[i]; const L = plist(S.p.draft[fd.k]).map(x=>({...x})); if (!L.length) L.push({id:"", sh:""}); return [fd, L]; }
+function rowSave(mode, i, fd, L){
+  S.p.draft[fd.k] = JSON.stringify(L.map(x=>fd.sh ? {id:x.id||"", sh:String(x.sh==null?"":x.sh).trim()} : {id:x.id||""}));
+  const b = $("#err"+mode+i); if (b) b.classList.remove("on"); render();
+}
+function rowSet(mode, i, j, key, v){ const [fd, L] = rowsOf(mode, i); L[j][key] = v; rowSave(mode, i, fd, L); }
+function rowAdd(mode, i){ const [fd, L] = rowsOf(mode, i); L.push(fd.sh ? {id:"", sh:""} : {id:""}); rowSave(mode, i, fd, L); }
+function rowDel(mode, i, j){ const [fd, L] = rowsOf(mode, i); L.splice(j, 1);
+  Object.keys(S.p).filter(k=>/^p[mrv]/.test(k) && k.endsWith(mode+i+"_"+j)).forEach(k=>delete S.p[k]); rowSave(mode, i, fd, L); }
+function rowPick(mode, i, j, v){
+  const id = mode+i+"_"+j; S.p["pr"+id] = "";
+  if (v==="__find" || v==="__new"){ S.p["pm"+id] = v.slice(2); render(); const n = $("#"+id+"n"); if (n) n.focus(); return; }
+  S.p["pm"+id] = ""; rowSet(mode, i, j, "id", v);
+}
+function rowPerson(mode, i, j){
+  const id = mode+i+"_"+j, [nm, dob] = personInputs(id), pm = S.p["pm"+id]; S.p["pv"+id] = [nm, dob];
+  const box = $("#err"+mode+i), fail = msg => { if (box){ box.textContent = msg; box.classList.add("on"); } };
+  const e = validate({type:"person"}, "NEW:" + nm + "|" + dob, {}); if (e) return fail(e);
+  const hit = lookupPerson(nm, dob);
+  if (pm==="find" || hit) log("person_lookup", "", {q: nm + " · " + dob + " → " + (hit || "—")});
+  if (hit){ S.p["pm"+id] = ""; S.p["pr"+id] = hit; return rowSet(mode, i, j, "id", hit); }
+  if (pm==="find"){ S.p["pr"+id] = "none"; return render(); }
+  S.p["pm"+id] = ""; rowSet(mode, i, j, "id", "NEW:" + nm + "|" + dob);
 }
 function hintFor(fd, cc){
   if (fd.v==="regno" && REG[cc]){ const m = REG[cc]; return t("fmtLabel") + ": " + (m[3] ? `${latin()?m[2]:m[1]} — ${m[3]} ${t("digits")}` : m[4]); }
@@ -1371,7 +1469,7 @@ function scWizard(m){
     const state = i<idx ? "done" : i===idx ? "active" : "locked";
     h += `<div class="fld ${state}"><span class="n">${t("step")} ${i+1} ${t("of")} ${spec.length}</span><label>${t("f_"+fd.k)}</label>
       ${state==="locked" ? `<input disabled>` : (S.p.loading && ["region","city","postal"].includes(fd.type) ? `<div class="mut sm">${t("loading")}</div>` : control(fd, i, "w", S.p.draft[fd.k]))}
-      ${state!=="locked" && !["party","person","postal","city"].includes(fd.type) && hintFor(fd, S.p.draft.country) ? `<div class="hint">${esc(hintFor(fd, S.p.draft.country))}</div>` : ""}
+      ${state!=="locked" && !["party","person","parties","postal","city"].includes(fd.type) && hintFor(fd, S.p.draft.country) ? `<div class="hint">${esc(hintFor(fd, S.p.draft.country))}</div>` : ""}
       ${state==="active" && fd.opt ? `<button class="linkbtn" onclick="skipField('w',${i})">${t("skip")}</button>` : ""}
       <div class="err" id="errw${i}"></div></div>`;
   });
@@ -1420,7 +1518,7 @@ function scEdit(m){
     h += `<div class="card"><h2>${t(title)}</h2>${title.startsWith("secOwn") ? `<div class="xs mut" style="margin:-4px 0 10px">${t("ownNote")}</div>` : ""}`;
     list.forEach(fd=>{ const i = spec.indexOf(fd), ch = (d[fd.k]||"") !== (r.f[fd.k]||"");
       h += `<div class="efld ${ch?"ch":""}"><label>${t("f_"+fd.k)}</label>${control(fd, i, "e", d[fd.k]||"")}
-        ${!["party","person","postal","city"].includes(fd.type) && hintFor(fd, r.country) ? `<div class="hint">${esc(hintFor(fd, r.country))}</div>` : ""}<div class="err" id="erre${i}"></div></div>`; });
+        ${!["party","person","parties","postal","city"].includes(fd.type) && hintFor(fd, r.country) ? `<div class="hint">${esc(hintFor(fd, r.country))}</div>` : ""}<div class="err" id="erre${i}"></div></div>`; });
     h += `</div>`;
   });
   h += `<div class="card"><h2>${t("changesTitle")}</h2>${changed.length ? changed.filter(f=>f.type!=="unit"||!changed.some(x=>x.unit===f.k)).map(fd=>`<div class="diff" style="margin-bottom:4px">${lbl(fd.k)}: <span class="was">${esc(fd.type==="num"?fvNum(r.f,fd):fvRaw(fd.k,r.f[fd.k],r.country))}</span> → <span class="now">${esc(fd.type==="num"?fvNum(d,fd):fvRaw(fd.k,d[fd.k],r.country))}</span>${fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`).join("") : `<div class="mut">${t("noChanges")}</div>`}</div>`;
@@ -1445,13 +1543,14 @@ function submitEdit(){
 function applyReq(q, approvers){
   const resolve = v => { if (v && v.startsWith("NEW:")){ const [nm, dob] = v.slice(4).split("|"); const ex = lookupPerson(nm, dob); if (ex) return ex;
     const id = "PER-" + String(Object.keys(PERSONS).length+1).padStart(4,"0"); PERSONS[id] = {ru:nm, lat:nm, birth:dob||"—"}; return id; } return v; };
+  const resolveL = v => JSON.stringify(plist(v).map(x=>({...x, id:resolve(x.id)})));
   if (q.type==="archive"){
     const r = RECS.find(x=>x.id===q.recId);
     r.archived = true; r.archReason = q.why; r.history.push({ts:nowIso(), kind:"archive", by:q.by, appr:approvers, coi:q.coi, txt:q.why});
     log("archive", r.id, {txt: q.why}, S.user);
   } else if (q.type==="create"){
     const prefix = {ent:"ENT-", obj:"OBJ-", veh:"VEH-"}[q.kind], n = RECS.filter(r=>r.id.startsWith(prefix)).length + 1;
-    const f = {}; q.chg.forEach(([k,,v])=>{ if (k!=="country") f[k] = PARTY_KEYS.includes(k) ? resolve(v) : v; });
+    const f = {}; q.chg.forEach(([k,,v])=>{ if (k!=="country") f[k] = PARTY_KEYS.includes(k) ? resolveL(v) : v; });
     if (f.city) f.cityName = q.names.cityName; if (f.region) f.regionName = q.names.regionName;
     const r = {id: prefix + String(n).padStart(4,"0"), kind:q.kind, country:q.country, f, checked:today(), extract:"", assigned:[], archived:false, archReason:"",
       history:[{ts:nowIso(), kind:"create", by:q.by, appr:approvers, coi:q.coi, chg:q.chg.filter(([k])=>k!=="country")}]};
@@ -1459,7 +1558,7 @@ function applyReq(q, approvers){
     RECS.push(r); q.recId = r.id; log("create", r.id, {chg: q.chg.filter(([k])=>k!=="country"), cc:q.country}, S.user);
   } else {
     const r = RECS.find(x=>x.id===q.recId);
-    q.chg.forEach(([k,,v])=>{ r.f[k] = PARTY_KEYS.includes(k) ? resolve(v) : v; });
+    q.chg.forEach(([k,,v])=>{ r.f[k] = PARTY_KEYS.includes(k) ? resolveL(v) : v; });
     if (q.chg.some(c=>c[0]==="city")) r.f.cityName = q.names.cityName;
     if (q.chg.some(c=>c[0]==="region")) r.f.regionName = q.names.regionName;
     r.history.push({ts:nowIso(), kind:"change", by:q.by, appr:approvers, coi:q.coi, chg:q.chg});
@@ -1689,7 +1788,7 @@ document.addEventListener("click", e=>{ if (!e.target.closest(".sugg") && !(e.ta
     (dec||[]).forEach(d=>log("request_approve", id, {req: recId, stage}, U[d.by], d.ts));
   };
   mk("REQ-4801","d.seitova","OBJ-0003",[["area","219.6","221.4"]],false,["head","apply"],"head",[], D+"07:52:03.000Z");
-  mk("REQ-4802","d.seitova","OBJ-0001",[["holder","PER-0001","PER-0006"]],true,["head","ctrl","apply"],"ctrl",[{by:"a.zhumabayev",v:"ok",ts:D+"10:15:44.000Z",why:""}], D+"08:05:31.000Z");
+  mk("REQ-4802","d.seitova","OBJ-0001",[["holder",RECS.find(x=>x.id==="OBJ-0001").f.holder,JSON.stringify([{id:"PER-0001",sh:"50"},{id:"PER-0006",sh:"50"}])]],true,["head","ctrl","apply"],"ctrl",[{by:"a.zhumabayev",v:"ok",ts:D+"10:15:44.000Z",why:""}], D+"08:05:31.000Z");
   mk("REQ-4803","d.seitova","OBJ-0002",[["objStatus","own","lease"]],false,["ctrl","apply"],"ctrl",[], D+"08:20:09.000Z", true);
   log("logout", "", null, U["d.seitova"], D+"08:31:00.000Z");
   mk("REQ-4804","a.wrobel","ENT-0002",[["street","ul. Grzybowska 12","ul. Prosta 36"],["postal","00-132","00-838"]],false,["head","apply"],"head",[], D+"12:02:55.000Z");
