@@ -167,6 +167,19 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
 .menu{position:relative}.menu>button{font-size:18px;line-height:1;padding:7px 12px}.menu>button.on{border-color:var(--acc)}
 .menupop{position:absolute;right:0;top:calc(100% + 4px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:6px;min-width:230px}
 .menupop button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}.menupop button:hover{background:var(--bg)}.menupop hr{border:none;border-top:1px solid var(--line);margin:4px 0}
+.recgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}.recside{position:sticky;top:70px}
+.kv1{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.kv1>span{color:var(--mut)}.kv1 b{font-weight:500;text-align:right;overflow-wrap:anywhere}
+.tcnt{font-size:11px;color:var(--mut);background:var(--bg2);border-radius:8px;padding:1px 6px;margin-left:4px}
+@media (max-width:1050px){.recgrid{grid-template-columns:minmax(0,1fr)}.recside{position:static;order:-1}}
+.wizgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.stepper{list-style:none;position:sticky;top:70px;display:flex;flex-direction:column;gap:2px}
+.stepper button{display:flex;gap:10px;align-items:center;width:100%;border:none;background:none;text-align:left;padding:7px 8px;border-radius:8px;color:var(--mut)}
+.stepper button:disabled{opacity:.6;cursor:default}
+.stepper i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid #c9cdd1;display:flex;align-items:center;justify-content:center;font-size:11.5px;flex:none;background:#fff}
+.stepper li.cur button{color:var(--ink);font-weight:600;background:#fff}.stepper li.cur i{border-color:var(--acc);color:var(--acc)}
+.stepper li.done i{background:var(--ok);border-color:var(--ok);color:#fff}.stepper li.done button{color:var(--ink)}
+.wizbar{position:sticky;bottom:0;z-index:15;display:flex;align-items:center;gap:8px;background:rgba(241,240,236,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);margin:18px -20px -80px;padding:12px 20px}
+@media (max-width:760px){.wizgrid{grid-template-columns:minmax(0,1fr)}.stepper{position:static;flex-direction:row;overflow-x:auto}.stepper span{display:none}.wizbar .bar,.wizbar .xs{display:none}}
 .prow{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.prow .pcol{flex:1;min-width:0}.prow .psh{width:120px;flex:none}.prow .ghost{flex:none;padding:8px 10px}
 .psum{font-size:12.5px;margin-top:2px}.psum.bad{color:var(--bad)}
 @media (max-width:760px){.kv{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.who{display:none}}
@@ -354,6 +367,9 @@ const T = {
  wizVeh:["Новое транспортное средство","New vehicle","Neues Fahrzeug","Nowy pojazd","Nuevo vehículo"],
  wizSub:["Следующее поле открывается после того, как предыдущее заполнено правильно.","The next field opens once the previous one is filled in correctly.","Das nächste Feld öffnet sich, sobald das vorherige korrekt ausgefüllt ist.","Kolejne pole otwiera się po poprawnym wypełnieniu poprzedniego.","El siguiente campo se abre cuando el anterior está bien rellenado."],
  step:["Поле","Field","Feld","Pole","Campo"],
+ wBack:["Назад","Back","Zurück","Wstecz","Atrás"],
+ wCheck:["Проверка и отправка","Review and submit","Prüfen und senden","Sprawdź i wyślij","Revisar y enviar"],
+ wStage:["Шаг","Step","Schritt","Krok","Paso"],
  of:["из","of","von","z","de"],
  skip:["Нет данных — пропустить","No data — skip","Keine Angabe — überspringen","Brak danych — pomiń","Sin datos — omitir"],
  submit:["Отправить на подтверждение","Submit for approval","Zur Freigabe senden","Wyślij do zatwierdzenia","Enviar para aprobación"],
@@ -1497,23 +1513,31 @@ function scRecord(m){
    ${r.archived ? `<div class="banner arc">${t("archivedBanner")}${esc(r.archReason)}</div>` : ""}
    ${st==="review" ? `<div class="banner warn">${t("reviewBanner")}${canEdit(u,r) && !S.p.inv ? `<div class="row" style="margin-top:10px"><button class="pri sm" onclick="openInv()">${t("invConfirm")}</button><button class="sm" onclick="go('edit',{id:'${r.id}'})">${t("actEdit")}</button></div>` : ""}</div>` : ""}
    ${st==="pending" ? `<div class="banner info">${t("pendingBanner").replace("{who}", esc(stageWho(activeReq(r))))}</div>` : ""}
-   <div class="tabs"><button class="${tab==="info"?"on":""}" onclick="S.p.tab='info';render()">${t("tabInfo")}</button><button class="${tab==="hist"?"on":""}" onclick="S.p.tab='hist';render()">${t("tabHistory")}</button></div>
+   ${S.p.arch ? `<div class="card"><label>${t("archReason")}</label><textarea id="archr"></textarea><div class="err" id="archerr"></div>
+      <div class="row" style="margin-top:10px"><button class="bad" onclick="doArchive('${r.id}')">${t("archConfirm")}</button><button onclick="S.p.arch=false;render()">${t("cancel")}</button></div></div>` : ""}
+   <div class="recgrid"><div class="recmain">
+   <div class="tabs">${[["info","tabInfo",""],["own",r.kind==="ent"?"secOwnEnt":"secOwn",""],["docs","secDocs",r.docs.length],["hist","tabHistory",r.history.length]].map(([k,l,n])=>`<button class="${tab===k?"on":""}" onclick="S.p.tab='${k}';render()">${t(l)}${n?` <span class="tcnt">${n}</span>`:""}</button>`).join("")}</div>
    ${tab==="info" ? `
      <div class="card"><h2>${t("secMain")}</h2>${kv(r, sec.main)}</div>
      ${sec.addr.length ? `<div class="card"><h2>${t("secAddr")}</h2>${kv(r, sec.addr)}</div>` : ""}
-     ${sec.tech.length ? `<div class="card"><h2>${t("secTech")}</h2>${kv(r, sec.tech)}</div>` : ""}
-     <div class="card"><h2>${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2><div class="xs mut" style="margin:-4px 0 8px">${t("ownNote")}</div>${kv(r, sec.own)}</div>
-     <div class="card" id="invcard"><h2>${t("secCheck")}</h2>
-       <div class="kv"><div>${t("lastChecked")}</div><div>${r.checked||t("never")} ${days(r.checked)>365?`<span class="pill review">${t("st_review")}</span>`:""}</div><div>${t("extract")}</div><div>${esc(r.extract||"—")}</div></div>
-       ${S.p.inv ? `<div class="grid2" style="margin-top:12px"><div><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"></div><div><label>${t("invExtract")}</label><input type="file" id="inve"></div></div><div class="hint">${t("invHint")}</div><div class="err" id="inverr"></div>
-         <div class="row" style="margin-top:10px"><button class="pri" onclick="doInventory('${r.id}')">${t("invConfirm")}</button><button onclick="S.p.inv=false;render()">${t("cancel")}</button></div>` : ""}</div>
-     ${docsHtml(r)}
-     ${canAssign(u,r) ? `<div class="card"><div class="row"><label style="margin:0">${t("assignedTo")}</label>
-        <select id="asg" style="max-width:300px"><option value="">${t("nobody")}</option>${ops.map(o=>`<option value="${o.login}" ${r.assigned.includes(o.login)?"selected":""}>${esc(un(o))}</option>`).join("")}</select>
-        <button class="sm" onclick="doAssign('${r.id}')">${t("save")}</button></div></div>` : ""}
-     ${S.p.arch ? `<div class="card"><label>${t("archReason")}</label><textarea id="archr"></textarea><div class="err" id="archerr"></div>
-        <div class="row" style="margin-top:10px"><button class="bad" onclick="doArchive('${r.id}')">${t("archConfirm")}</button><button onclick="S.p.arch=false;render()">${t("cancel")}</button></div></div>` : ""}`
-   : histHtml(r)}`;
+     ${sec.tech.length ? `<div class="card"><h2>${t("secTech")}</h2>${kv(r, sec.tech)}</div>` : ""}`
+   : tab==="own" ? `<div class="card"><h2>${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2><div class="xs mut" style="margin:-4px 0 8px">${t("ownNote")}</div>${kv(r, sec.own)}</div>`
+   : tab==="docs" ? docsHtml(r)
+   : histHtml(r)}
+   </div>
+   <aside class="recside">
+     <div class="card" id="invcard"><div class="kv1"><span>${t("colStatus")}</span>${statusPill(r)}</div>
+       <div class="kv1"><span>${t("colDiv")}</span><b class="${divOf(r.country)==="NONE"?"wrn":""}">${esc(divOf(r.country)==="NONE" ? t("divNone") : dn(divOf(r.country)))}</b></div>
+       <div class="kv1"><span>${t("lastChecked")}</span><b>${r.checked||t("never")}</b></div>
+       <div class="kv1"><span>${t("extract")}</span><b>${esc(r.extract||"—")}</b></div>
+       ${S.p.inv ? `<div style="margin-top:10px"><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"><label style="margin-top:8px">${t("invExtract")}</label><input type="file" id="inve"><div class="hint">${t("invHint")}</div><div class="err" id="inverr"></div>
+         <div class="row" style="margin-top:10px"><button class="pri sm" onclick="doInventory('${r.id}')">${t("invConfirm")}</button><button class="sm" onclick="S.p.inv=false;render()">${t("cancel")}</button></div></div>`
+         : canEdit(u,r) && st!=="review" ? `<button class="sm" style="margin-top:10px;width:100%" onclick="openInv()">${t("actInventory")}</button>` : ""}</div>
+     <div class="card"><h2 style="font-size:13px">${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2>${sec.own.map(fd=>`<div class="xs mut" style="margin-top:6px">${lbl(fd.k)}</div><div class="sm">${valHtml(r,fd)}</div>`).join("")}</div>
+     ${canAssign(u,r) ? `<div class="card"><label>${t("assignedTo")}</label>
+        <select id="asg"><option value="">${t("nobody")}</option>${ops.map(o=>`<option value="${o.login}" ${r.assigned.includes(o.login)?"selected":""}>${esc(un(o))}</option>`).join("")}</select>
+        <button class="sm" style="margin-top:8px" onclick="doAssign('${r.id}')">${t("save")}</button></div>` : ""}
+   </aside></div>`;
 }
 function histHtml(r){
   if (!r.history.length) return `<div class="mut">${t("noHistory")}</div>`;
@@ -1748,12 +1772,19 @@ function scWizard(m){
   const spec = specFor(kind, S.p.draft), idx = S.p.idx, done = idx >= spec.length && (kind!=="veh" || S.p.draft.vehType);
   const pct = Math.round(Math.min(idx,spec.length)/spec.length*100);
   let h = crumbs([crumbRecords(kind), [t(kindTab(kind)), `go('records',{f:'${kind}'})`], [t("bc_new"),""]]) +
-    `<h1 style="margin-top:6px">${t(kind==="ent"?"wizEnt":kind==="obj"?"wizObj":"wizVeh")}</h1><div class="sm mut">${t("wizSub")}</div><div class="bar"><i style="width:${pct}%"></i></div>`;
+    `<h1 style="margin-top:6px">${t(kind==="ent"?"wizEnt":kind==="obj"?"wizObj":"wizVeh")}</h1><div class="sm mut">${t("wizSub")}</div>`;
+  const grpOf = fd => fd.own ? "secOwn" : fd.g==="addr" ? "secAddr" : fd.g==="tech" ? "secTech" : "secMain";
+  const groups = []; spec.forEach((fd,i)=>{ const g = grpOf(fd); let G = groups.find(x=>x.g===g); if (!G){ G = {g, first:i, last:i}; groups.push(G); } G.last = i; });
+  groups.push({g:"wCheck", first:spec.length, last:spec.length});
+  const curG = idx < spec.length ? grpOf(spec[idx]) : "wCheck";
+  const stepper = `<ol class="stepper">${groups.map((G,n)=>{ const st = G.g===curG ? "cur" : (idx > G.last ? "done" : "");
+    return `<li class="${st}"><button ${idx>=G.first?"":"disabled"} onclick="const e=document.getElementById('fld${G.first}')||document.getElementById('wend'); if(e) e.scrollIntoView({block:'center',behavior:'smooth'})"><i>${st==="done"?"✓":n+1}</i><span>${t(G.g==="secOwn" && kind==="ent" ? "secOwnEnt" : G.g)}</span></button></li>`; }).join("")}</ol>`;
+  h += `<div class="wizgrid">${stepper}<div class="wizbody">`;
   let ownShown = false;
   spec.forEach((fd,i)=>{
     if (fd.own && !ownShown){ h += `<div class="ownhdr">${t("ownSection")}</div>`; ownShown = true; }
     const state = i<idx ? "done" : i===idx ? "active" : "locked";
-    h += `<div class="fld ${state}"><span class="n">${t("step")} ${i+1} ${t("of")} ${spec.length}</span><label>${t("f_"+fd.k)}</label>
+    h += `<div class="fld ${state}" id="fld${i}"><span class="n">${t("step")} ${i+1} ${t("of")} ${spec.length}</span><label>${t("f_"+fd.k)}</label>
       ${state==="locked" ? `<input disabled>` : (S.p.loading && ["region","city","postal"].includes(fd.type) ? `<div class="mut sm">${t("loading")}</div>` : control(fd, i, "w", S.p.draft[fd.k]))}
       ${state!=="locked" && !["party","person","parties","postal","city"].includes(fd.type) && hintFor(fd, S.p.draft.country) ? `<div class="hint">${esc(hintFor(fd, S.p.draft.country))}</div>` : ""}
       ${state==="active" && fd.opt ? `<button class="linkbtn" onclick="skipField('w',${i})">${t("skip")}</button>` : ""}
@@ -1762,8 +1793,9 @@ function scWizard(m){
   const wplan = done ? planRoute(u, true, null, S.p.draft) : null;
   const wdt = done ? needDoc(kind, S.p.draft, null) : null; if (wdt) h += attBox(kind, S.p.draft, wdt);
   if (done) h += routeBox(wplan, S.p.draft);
-  h += `<div class="row" style="margin-top:14px"><button class="pri" ${done?"":"disabled"} onclick="submitCreate()">${wplan && wplan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button>
-     <button onclick="go('records',{f:'${kind}'})">${t("cancel")}</button></div>`;
+  h += `<div id="wend"></div></div></div><div class="wizbar"><button ${idx>0?"":"disabled"} onclick="S.p.idx=Math.max(0,S.p.idx-1);render();const e=document.getElementById('fld'+S.p.idx);if(e)e.scrollIntoView({block:'center'})">← ${t("wBack")}</button>
+     <div class="bar" style="flex:1;margin:0 8px"><i style="width:${pct}%"></i></div><span class="xs mut">${Math.min(idx,spec.length)} / ${spec.length}</span>
+     <button onclick="go('records',{f:'${kind}'})">${t("cancel")}</button><button class="pri" ${done?"":"disabled"} onclick="submitCreate()">${wplan && wplan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button></div>`;
   m.innerHTML = h;
   const el = $("#w"+idx); if (el && !S.p.loading) el.focus();
 }
