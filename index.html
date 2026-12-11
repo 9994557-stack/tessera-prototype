@@ -115,6 +115,9 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .recview{border:1px solid var(--line);border-radius:8px;padding:4px 12px 8px;margin-top:6px;background:#fbfbfa}.recview .chg{background:var(--warnbg);border-radius:4px}
 .docs td{padding:6px 8px}.docrow{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:center;margin-top:10px}@media (max-width:760px){.docrow{grid-template-columns:1fr}}
+.menu{position:relative}.menu>button{font-size:18px;line-height:1;padding:7px 12px}.menu>button.on{border-color:var(--acc)}
+.menupop{position:absolute;right:0;top:calc(100% + 4px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:6px;min-width:230px}
+.menupop button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}.menupop button:hover{background:var(--bg)}.menupop hr{border:none;border-top:1px solid var(--line);margin:4px 0}
 .prow{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.prow .pcol{flex:1;min-width:0}.prow .psh{width:120px;flex:none}.prow .ghost{flex:none;padding:8px 10px}
 .psum{font-size:12.5px;margin-top:2px}.psum.bad{color:var(--bad)}
 @media (max-width:760px){.kv{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.who{display:none}}
@@ -299,6 +302,7 @@ const T = {
   showRec:["Показать запись целиком","Show the full record","Ganzen Datensatz zeigen","Pokaż cały rekord","Mostrar el registro completo"],
   hideRec:["Скрыть запись","Hide the record","Datensatz ausblenden","Ukryj rekord","Ocultar el registro"],
   curState:["Текущее состояние записи (до изменения)","Current state of the record (before the change)","Aktueller Stand (vor der Änderung)","Obecny stan rekordu (przed zmianą)","Estado actual (antes del cambio)"],
+ moreActions:["Другие действия","More actions","Weitere Aktionen","Więcej działań","Más acciones"],
  noChanges:["Изменений нет.","Nothing has changed.","Keine Änderungen.","Brak zmian.","No hay cambios."],
  sentTitle:["Заявка отправлена","Request submitted","Antrag eingereicht","Wniosek wysłany","Solicitud enviada"],
  sentBody:["Заявка ушла: {who}. До подтверждения запись остаётся в прежнем виде.","Sent to: {who}. The record stays as it is until approved.","Gesendet an: {who}. Bis zur Freigabe bleibt der Datensatz unverändert.","Wysłano do: {who}. Do zatwierdzenia rekord pozostaje bez zmian.","Enviada a: {who}. El registro no cambia hasta su aprobación."],
@@ -1149,7 +1153,9 @@ function enterAs(login){
   const u = USERS[login]; u.fails = 0; S.user = u; S.last = Date.now();
   log("login_ok", "", null, u);
   S.scr = {operator:"records", head:"records", admin:"records", adminNoExport:"records", finAdmin:"records", it:"users"}[u.role];
-  S.p = {}; $("#login").style.display = "none"; $("#app").style.display = "block"; render();
+  S.p = {}; const r0 = parseRoute(location.hash);
+  if (r0 && !u.temp && navItems(u).includes(SECTION_OF[r0[0]] || r0[0])){ S.scr = r0[0]; S.p = r0[1]; }
+  $("#login").style.display = "none"; $("#app").style.display = "block"; render(); setHash(S.scr, S.p);
 }
 function switchDemo(login){ if (S.user) log("logout", "", null); USERS[login].locked = false; enterAs(login); }
 function logout(reason){
@@ -1177,7 +1183,33 @@ function badge(k){
   if (k==="mine"){ const n = REQS.filter(q=>q.by===u.login && q.stage==="returned").length; return n ? `<span class="bdg bad">${n}</span>` : ""; }
   return "";
 }
-function go(scr, p){ S.scr = scr; S.p = p || {}; render(); window.scrollTo(0,0); }
+/* у каждого экрана свой адрес (#record-OBJ-0004): работают стрелки браузера и ссылки на запись */
+function routeKey(scr, p){
+  p = p || {};
+  if (["record","person","edit"].includes(scr) && p.id) return scr + "-" + p.id + (p.back ? "-from-" + p.back : "");
+  if (scr==="records") return "records" + (p.f && p.f!=="all" ? "-" + p.f : "");
+  if (scr==="wizard") return "new-" + (p.kind||"obj");
+  if (scr==="done") return "";
+  return scr;
+}
+function parseRoute(h){
+  h = (h||"").replace(/^#/, ""); if (!h) return null;
+  let m = h.match(/^(record|person|edit)-([A-Z]{3}-\d{4,})(?:-from-(approve|mine))?$/);
+  if (m) return [m[1], {id:m[2], back:m[3]}];
+  if ((m = h.match(/^records(?:-(ent|obj|veh))?$/))) return ["records", {f:m[1]||"all"}];
+  if ((m = h.match(/^new-(ent|obj|veh)$/))) return ["wizard", {kind:m[1]}];
+  if (/^(approve|mine|notes|log|settings|users|home)$/.test(h)) return [h, {}];
+  return null;
+}
+let skipHash = false;
+function setHash(scr, p){ const k = routeKey(scr, p); if (!k) return; try { if (location.hash.slice(1) !== k){ skipHash = true; location.hash = k; } } catch(e){} }
+window.addEventListener("hashchange", () => {
+  if (skipHash){ skipHash = false; return; }
+  if (!S.user || S.user.temp) return;
+  const r = parseRoute(location.hash); if (!r) return;
+  S.scr = r[0]; S.p = r[1]; render(); window.scrollTo(0,0);
+});
+function go(scr, p){ S.scr = scr; S.p = p || {}; render(); window.scrollTo(0,0); setHash(scr, S.p); }
 const SECTION_OF = {records:"records", record:"records", person:"records", wizard:"records", edit:"records", done:"records", approve:"approve", mine:"mine", notes:"notes", log:"log", settings:"settings", users:"users"};
 function render(){
   const u = S.user; if (!u) return renderLogin();
@@ -1277,10 +1309,11 @@ function scRecord(m){
   if (!S.p.logged){ log("view_record", r.id, null); S.p.logged = true; }
   const tab = S.p.tab || "info", party = isParty(u,r), st = recStatus(r), sec = sectionsFor(r);
   const ops = Object.values(USERS).filter(x=>x.role==="operator" && x.div===divOf(r.country));
+  const more = [canEdit(u,r) && !S.p.inv ? `<button onclick="S.p.menu=false;openInv()">${t("actInventory")}</button>` : "",
+       canExport(u) ? `<button onclick="S.p.menu=false;exportCsv()">${t("actExport")}</button>` : "",
+       canArchive(u,r) && !S.p.arch ? `<hr><button class="bad" onclick="S.p.menu=false;S.p.arch=true;render();setTimeout(()=>{const a=$('#archr'); if(a){a.scrollIntoView({block:'center'});a.focus();}},50)">${t("actArchive")}…</button>` : ""].filter(Boolean);
   const actions = `${canEdit(u,r) ? `<button class="pri" onclick="go('edit',{id:'${r.id}'})">${t("actEdit")}</button>` : ""}
-       ${canEdit(u,r) && !S.p.inv && st!=="review" ? `<button onclick="S.p.inv=true;render()">${t("actInventory")}</button>` : ""}
-       ${canArchive(u,r) && !S.p.arch ? `<button class="bad" onclick="S.p.arch=true;render()">${t("actArchive")}</button>` : ""}
-       ${canExport(u) ? `<button onclick="exportCsv()">${t("actExport")}</button>` : ""}`;
+       ${more.length ? `<div class="menu"><button class="${S.p.menu?"on":""}" title="${t("moreActions")}" onclick="event.stopPropagation();S.p.menu=!S.p.menu;render()">⋯</button>${S.p.menu ? `<div class="menupop">${more.join("")}</div>` : ""}</div>` : ""}`;
   const bk = S.p.back && ["approve","mine"].includes(S.p.back) ? [[t("nav_"+S.p.back), `go('${S.p.back}')`], [r.id,""]] : [crumbRecords(), [t(kindTab(r.kind)), `go('records',{f:'${r.kind}'})`], [r.id,""]];
   m.innerHTML = crumbs(bk) + `
    <div class="row" style="margin-top:6px"><h1 style="margin:0">${esc(recTitle(r))}</h1>${statusPill(r)}<div class="sp"></div>${actions}</div>
@@ -1862,6 +1895,7 @@ function scNotes(m){
     ${mine.length ? mine.map(n=>`<div class="card"><div class="row"><span class="xs mut">${n.ts.slice(0,16).replace("T"," ")}</span>${n.read.includes(u.login)?"":`<span class="pill pending">${t("newNote")}</span>`}</div><div style="margin-top:4px">${esc(noteText(n))}</div></div>`).join("") : `<div class="card mut">${t("emptyNotes")}</div>`}`;
 }
 function markNotes(){ NOTES.forEach(n=>{ if (n.to.includes(S.user.login) && !n.read.includes(S.user.login)) n.read.push(S.user.login); }); render(); }
+document.addEventListener("click", e=>{ if (S.p && S.p.menu && !e.target.closest(".menu")){ S.p.menu = false; render(); } });
 document.addEventListener("click", e=>{ if (!e.target.closest(".sugg") && !(e.target.id||"").match(/^[we]\d+$/)) document.querySelectorAll(".sugg").forEach(s=>s.style.display="none"); });
 
 /* ============ исходные заявки и журнал ============ */
