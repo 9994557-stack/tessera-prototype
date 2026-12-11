@@ -113,6 +113,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
 .sugg button:hover{background:var(--waitbg)}
 .sugg button span{display:block;font-size:11.5px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.recview{border:1px solid var(--line);border-radius:8px;padding:4px 12px 8px;margin-top:6px;background:#fbfbfa}.recview .chg{background:var(--warnbg);border-radius:4px}
 .prow{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.prow .pcol{flex:1;min-width:0}.prow .psh{width:120px;flex:none}.prow .ghost{flex:none;padding:8px 10px}
 .psum{font-size:12.5px;margin-top:2px}.psum.bad{color:var(--bad)}
 @media (max-width:760px){.kv{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.who{display:none}}
@@ -283,6 +284,14 @@ const T = {
  editTitle:["Актуализация записи","Update record","Datensatz aktualisieren","Aktualizacja rekordu","Actualizar registro"],
  editSub:["Меняйте только то, что действительно изменилось.","Change only what has actually changed.","Ändern Sie nur, was sich tatsächlich geändert hat.","Zmieniaj tylko to, co rzeczywiście się zmieniło.","Cambie solo lo que realmente ha cambiado."],
  changesTitle:["Что изменится","What will change","Was sich ändert","Co się zmieni","Qué cambiará"],
+ basisLbl:["Основание изменения","Reason for the change","Grund der Änderung","Podstawa zmiany","Motivo del cambio"],
+  basisPh:["Например: договор купли-продажи № 12 от 05.11.2026, выписка из реестра от 20.11.2026","E.g. sale agreement No. 12 of 05.11.2026, registry extract of 20.11.2026","Z. B. Kaufvertrag Nr. 12 vom 05.11.2026, Registerauszug vom 20.11.2026","Np. umowa sprzedaży nr 12 z 05.11.2026, odpis z rejestru z 20.11.2026","P. ej.: contrato de compraventa n.º 12 de 05.11.2026, nota registral de 20.11.2026"],
+  basisHint:["Для изменения владения обязательно: проверяющий видит его в заявке.","Required for ownership changes: the approver sees it in the request.","Pflicht bei Eigentumsänderungen: der Prüfer sieht ihn im Antrag.","Obowiązkowe przy zmianie własności: zatwierdzający widzi to we wniosku.","Obligatorio en cambios de titularidad: el aprobador lo ve en la solicitud."],
+  basisOpt:["Необязательно, но помогает проверяющему.","Optional, but helps the approver.","Optional, hilft aber dem Prüfer.","Opcjonalnie, ale pomaga zatwierdzającemu.","Opcional, pero ayuda al aprobador."],
+  v_basis:["Укажите основание: документ, номер и дату.","State the reason: document, number and date.","Grund angeben: Dokument, Nummer und Datum.","Podaj podstawę: dokument, numer i datę.","Indique el motivo: documento, número y fecha."],
+  showRec:["Показать запись целиком","Show the full record","Ganzen Datensatz zeigen","Pokaż cały rekord","Mostrar el registro completo"],
+  hideRec:["Скрыть запись","Hide the record","Datensatz ausblenden","Ukryj rekord","Ocultar el registro"],
+  curState:["Текущее состояние записи (до изменения)","Current state of the record (before the change)","Aktueller Stand (vor der Änderung)","Obecny stan rekordu (przed zmianą)","Estado actual (antes del cambio)"],
  noChanges:["Изменений нет.","Nothing has changed.","Keine Änderungen.","Brak zmian.","No hay cambios."],
  sentTitle:["Заявка отправлена","Request submitted","Antrag eingereicht","Wniosek wysłany","Solicitud enviada"],
  sentBody:["Заявка ушла: {who}. До подтверждения запись остаётся в прежнем виде.","Sent to: {who}. The record stays as it is until approved.","Gesendet an: {who}. Bis zur Freigabe bleibt der Datensatz unverändert.","Wysłano do: {who}. Do zatwierdzenia rekord pozostaje bez zmian.","Enviada a: {who}. El registro no cambia hasta su aprobación."],
@@ -1211,7 +1220,8 @@ function scRecord(m){
        ${canEdit(u,r) && !S.p.inv && st!=="review" ? `<button onclick="S.p.inv=true;render()">${t("actInventory")}</button>` : ""}
        ${canArchive(u,r) && !S.p.arch ? `<button class="bad" onclick="S.p.arch=true;render()">${t("actArchive")}</button>` : ""}
        ${canExport(u) ? `<button onclick="exportCsv()">${t("actExport")}</button>` : ""}`;
-  m.innerHTML = crumbs([crumbRecords(), [t(kindTab(r.kind)), `go('records',{f:'${r.kind}'})`], [r.id,""]]) + `
+  const bk = S.p.back && ["approve","mine"].includes(S.p.back) ? [[t("nav_"+S.p.back), `go('${S.p.back}')`], [r.id,""]] : [crumbRecords(), [t(kindTab(r.kind)), `go('records',{f:'${r.kind}'})`], [r.id,""]];
+  m.innerHTML = crumbs(bk) + `
    <div class="row" style="margin-top:6px"><h1 style="margin:0">${esc(recTitle(r))}</h1>${statusPill(r)}<div class="sp"></div>${actions}</div>
    <div class="sm mut">${r.id} · ${esc(kindLabel(r))} · ${esc(cn(r.country))}</div>
    ${party ? `<div class="banner warn">${t(u.role==="admin" ? "coiAdminBanner" : "conflictBanner")}</div>` : ""}
@@ -1529,6 +1539,8 @@ function scEdit(m){
   h += `<div class="card"><h2>${t("changesTitle")}</h2>${changed.length ? changed.filter(f=>f.type!=="unit"||!changed.some(x=>x.unit===f.k)).map(fd=>`<div class="diff" style="margin-bottom:4px">${lbl(fd.k)}: <span class="was">${esc(fd.type==="num"?fvNum(r.f,fd):fvRaw(fd.k,r.f[fd.k],r.country))}</span> → <span class="now">${esc(fd.type==="num"?fvNum(d,fd):fvRaw(fd.k,d[fd.k],r.country))}</span>${fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`).join("") : `<div class="mut">${t("noChanges")}</div><button class="linkbtn" onclick="go('record',{id:'${r.id}',inv:true})">${t("noChangesInv")} →</button>`}</div>`;
   const after = {...r.f, ...Object.fromEntries(changed.map(fd=>[fd.k, d[fd.k]||""])), country:r.country};
   const plan = changed.length ? planRoute(u, own, r, after) : null;
+  if (changed.length) h += `<div class="card"><label>${t("basisLbl")}${own?" *":""}</label><textarea id="basis" placeholder="${t("basisPh")}" style="min-height:52px" oninput="S.p.basis=this.value">${esc(S.p.basis||"")}</textarea>
+    <div class="hint">${t(own ? "basisHint" : "basisOpt")}</div><div class="err" id="basiserr"></div></div>`;
   if (plan) h += routeBox(plan, after);
   h += `<div class="row" style="margin-top:12px"><button class="pri" ${changed.length?"":"disabled"} onclick="submitEdit()">${plan && plan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button><button onclick="go('record',{id:'${r.id}'})">${t("cancel")}</button></div>`;
   m.innerHTML = h;
@@ -1537,12 +1549,14 @@ function submitEdit(){
   const u = S.user, r = RECS.find(x=>x.id===S.p.id), d = S.p.draft, spec = specOf("e");
   for (const [i,fd] of spec.entries()){ const e = validate(fd, d[fd.k], d); if (e){ render(); const b = $("#erre"+i); if (b){ b.textContent = e; b.classList.add("on"); b.scrollIntoView({block:"center"}); } return; } }
   const changed = spec.filter(fd => (d[fd.k]||"") !== (r.f[fd.k]||"")), own = changed.some(fd=>fd.own);
+  const basis = (S.p.basis||"").trim();
+  if (own && basis.length < 5){ const b = $("#basiserr"); if (b){ b.textContent = t("v_basis"); b.classList.add("on"); b.scrollIntoView({block:"center"}); } return; }
   const after = {...r.f, ...Object.fromEntries(changed.map(fd=>[fd.k, d[fd.k]||""])), country:r.country};
   const plan = planRoute(u, own, r, after);
   const q = {id:"REQ-"+(++SEQ), type:"update", kind:r.kind, recId:r.id, by:u.login, ts:nowIso(), div:divOf(r.country), country:r.country,
-    chg: changed.map(fd=>[fd.k, r.f[fd.k]||"", d[fd.k]||""]), own, names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
+    chg: changed.map(fd=>[fd.k, r.f[fd.k]||"", d[fd.k]||""]), basis, own, names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
   if (q.stage==="apply"){ applyReq(q, []); return go("done",{kind:"applied", id:r.id, rk:r.kind}); }
-  REQS.push(q); log("request_submit", q.id, {req: r.id, stage: q.stage});
+  REQS.push(q); log("request_submit", q.id, {req: r.id, stage: q.stage, why: basis});
   go("done",{kind:"sent", who: stageWho(q), rk:r.kind});
 }
 function applyReq(q, approvers){
@@ -1566,7 +1580,7 @@ function applyReq(q, approvers){
     q.chg.forEach(([k,,v])=>{ r.f[k] = PARTY_KEYS.includes(k) ? resolveL(v) : v; });
     if (q.chg.some(c=>c[0]==="city")) r.f.cityName = q.names.cityName;
     if (q.chg.some(c=>c[0]==="region")) r.f.regionName = q.names.regionName;
-    r.history.push({ts:nowIso(), kind:"change", by:q.by, appr:approvers, coi:q.coi, chg:q.chg});
+    r.history.push({ts:nowIso(), kind:"change", by:q.by, appr:approvers, coi:q.coi, chg:q.chg, txt:q.basis||""});
     log("apply", r.id, {chg:q.chg, cc:r.country}, S.user);
   }
   if (q.coi){
@@ -1600,10 +1614,13 @@ function reqCard(q, act){
   const newCity = q.chg.some(c=>c[0]==="city" && String(c[2]).startsWith("NEW:"));
   return `<div class="card">
     <div class="row"><b>${esc(reqTitle(q)||"—")}</b><span class="pill">${t(q.type==="create"?"reqCreate":q.type==="archive"?"reqArchive":"reqUpdate")}</span>${q.own&&q.type!=="archive"?`<span class="pill own">${t("ownChange")}</span>`:""}${q.coi?`<span class="pill returned">${t("coiTag")}</span>`:""}<div class="sp"></div><span class="xs mut">${q.id}</span></div>
-    <div class="xs mut" style="margin:3px 0 10px">${t("author")}: ${esc(un(author))} · ${esc(t("r_"+author.role))} · ${esc(dn(q.div))} · ${t("submittedAt")}: ${q.ts.slice(0,16).replace("T"," ")}${rec && canSee(S.user,rec) ? ` · <a class="lnk" onclick="go('record',{id:'${rec.id}'})">${rec.id}</a>` : ""}</div>
+    <div class="xs mut" style="margin:3px 0 10px">${t("author")}: ${esc(un(author))} · ${esc(t("r_"+author.role))} · ${esc(dn(q.div))} · ${t("submittedAt")}: ${q.ts.slice(0,16).replace("T"," ")}${rec && canSee(S.user,rec) ? ` · <a class="lnk" onclick="go('record',{id:'${rec.id}',back:S.scr})">${rec.id}</a>` : ""}</div>
     <div class="diff sm">${q.chg.filter(([k])=>q.type==="create"||k!=="country").map(([k,o,n])=>{ const fd = specs.find(f=>f.k===k);
       return `<div style="margin-bottom:3px">${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&!String(n).startsWith("NEW:")&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>${fd&&fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`; }).join("")}</div>
     ${q.type==="archive" ? `<div class="diff sm">${t("archReason")}: <span class="now">${esc(q.why)}</span></div>` : ""}
+    ${q.basis ? `<div class="diff sm" style="margin-top:6px">${t("basisLbl")}: <span class="now">${esc(q.basis)}</span></div>` : ""}
+    ${rec && canSee(S.user,rec) && q.type!=="create" ? `<button class="linkbtn" onclick="S.p['rv_${q.id}']=!S.p['rv_${q.id}'];render()">${t(S.p["rv_"+q.id] ? "hideRec" : "showRec")}</button>
+      ${S.p["rv_"+q.id] ? `<div class="recview"><div class="xs mut" style="margin:8px 0 4px">${t("curState")}</div>${(()=>{ const sc = sectionsFor(rec); const ch = new Set(q.chg.map(c=>c[0])); return `<div class="kv">${[...sc.main,...sc.addr,...sc.tech,...sc.own].map(fd=>`<div>${lbl(fd.k)}</div><div class="${ch.has(fd.k)?"chg":""}">${valHtml(rec,fd)}</div>`).join("")}</div>`; })()}</div>` : ""}` : ""}
     ${newCity ? `<div class="banner warn" style="margin-top:8px">${t("cityNewFlag")}</div>` : ""}
     <div class="chain" style="margin-top:10px">${chain.map((s,i)=>`<span class="${i<curIdx?"pass":i===curIdx?"cur":""}">${esc(s)}</span>${i<chain.length-1?"→":""}`).join("")}</div>
     ${q.conflict ? `<div class="xs mut" style="margin-top:6px">${t("routeConflict")}</div>` : ""}
@@ -1638,8 +1655,8 @@ function scMine(m){
   m.innerHTML = `<div style="margin-top:4px">` + (mine.length ? mine.map(q=>{
     const status = q.stage==="done" ? `<span class="pill done">${t("st_done")}</span>` : ["returned","closed"].includes(q.stage) ? `<span class="pill returned">${t("st_returned")}</span>` : `<span class="pill pending">${t("st_pending")} · ${esc(stageWho(q))}</span>`;
     return `<div class="card"><div class="row"><b>${esc(reqTitle(q)||"—")}</b><span class="pill">${t(q.type==="create"?"reqCreate":q.type==="archive"?"reqArchive":"reqUpdate")}</span><div class="sp"></div>${status}</div>
-      <div class="xs mut" style="margin-top:3px">${q.id} · ${q.ts.slice(0,16).replace("T"," ")}</div>
-      <div class="diff sm" style="margin-top:8px">${q.chg.filter(([k])=>k!=="country").slice(0,6).map(([k,o,n])=>`${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>`).join("<br>")}</div>
+      <div class="xs mut" style="margin-top:3px">${q.id} · ${q.ts.slice(0,16).replace("T"," ")}${q.recId && RECS.find(x=>x.id===q.recId) && canSee(S.user, RECS.find(x=>x.id===q.recId)) ? ` · <a class="lnk" onclick="go('record',{id:'${q.recId}',back:'mine'})">${q.recId}</a>` : ""}</div>
+      <div class="diff sm" style="margin-top:8px">${q.chg.filter(([k])=>k!=="country").slice(0,6).map(([k,o,n])=>`${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>`).join("<br>")}${q.basis ? `<br>${t("basisLbl")}: <span class="now">${esc(q.basis)}</span>` : ""}</div>
       ${["returned","closed"].includes(q.stage) ? `<div class="banner bad">${t("returnedWith")}${esc(q.returnWhy)}</div>${q.stage==="returned"?`<button class="sm" onclick="fixReq('${q.id}')">${t("fix")}</button>`:""}` : ""}</div>`;
   }).join("") : `<div class="card mut">${t("emptyMine")}</div>`) + "</div>";
 }
@@ -1788,7 +1805,7 @@ document.addEventListener("click", e=>{ if (!e.target.closest(".sugg") && !(e.ta
   log("view_list", "", null, U["d.seitova"], D+"07:41:20.000Z");
   const mk = (id, by, recId, chg, own, plan, stage, dec, ts, conflict) => {
     const r = RECS.find(x=>x.id===recId);
-    REQS.push({id, type:"update", kind:r.kind, recId, by, ts, div:divOf(r.country), country:r.country, chg, own, names:{}, plan, conflict:!!conflict, coi:false, dec:dec||[], stage});
+    REQS.push({id, type:"update", kind:r.kind, recId, by, ts, basis: id==="REQ-4802" ? "Договор дарения 1/2 доли № 7-418 от 02.09.2026, выписка из реестра от 15.09.2026" : "", div:divOf(r.country), country:r.country, chg, own, names:{}, plan, conflict:!!conflict, coi:false, dec:dec||[], stage});
     log("request_submit", id, {req: recId, stage: plan[0]}, U[by], ts);
     (dec||[]).forEach(d=>log("request_approve", id, {req: recId, stage}, U[d.by], d.ts));
   };
