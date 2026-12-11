@@ -209,7 +209,10 @@ const T = {
  extract:["Подтверждающий документ","Supporting document","Nachweis","Dokument potwierdzający","Documento justificativo"],
  never:["не проводилась","never","noch nie","nie przeprowadzono","nunca"],
  actEdit:["Актуализировать","Update","Aktualisieren","Aktualizuj","Actualizar"],
- actInventory:["Инвентаризация","Inventory check","Inventur","Inwentaryzacja","Inventario"],
+ actInventory:["Подтвердить актуальность","Confirm as current","Aktualität bestätigen","Potwierdź aktualność","Confirmar vigencia"],
+  reviewBanner:["Запись не сверялась больше года. Сверьте её с реестром: если всё верно, подтвердите актуальность без правок; если что-то изменилось, актуализируйте.","This record has not been verified for over a year. Check it against the registry: if everything is correct, confirm it as current without changes; if something has changed, update it.","Dieser Datensatz wurde seit über einem Jahr nicht geprüft. Gleichen Sie ihn mit dem Register ab: Stimmt alles, bestätigen Sie die Aktualität ohne Änderungen; hat sich etwas geändert, aktualisieren Sie ihn.","Rekord nie był weryfikowany od ponad roku. Porównaj go z rejestrem: jeśli wszystko się zgadza, potwierdź aktualność bez zmian; jeśli coś się zmieniło, zaktualizuj go.","Este registro no se verifica desde hace más de un año. Compárelo con el registro: si todo es correcto, confirme su vigencia sin cambios; si algo ha cambiado, actualícelo."],
+  invHint:["Подтверждение без правок вступает в силу сразу, согласование не нужно. Укажите дату сверки и документ, с которым сверялись.","A confirmation without changes takes effect immediately; no approval is needed. Enter the verification date and the document you checked against.","Eine Bestätigung ohne Änderungen gilt sofort, eine Freigabe ist nicht nötig. Geben Sie Prüfdatum und Nachweis an.","Potwierdzenie bez zmian obowiązuje od razu, bez zatwierdzania. Podaj datę weryfikacji i dokument, z którym porównano.","La confirmación sin cambios surte efecto de inmediato, sin aprobación. Indique la fecha y el documento cotejado."],
+  noChangesInv:["Ничего не изменилось? Подтвердите актуальность без правок","Nothing has changed? Confirm the record as current without edits","Nichts geändert? Aktualität ohne Änderungen bestätigen","Nic się nie zmieniło? Potwierdź aktualność bez zmian","¿No ha cambiado nada? Confirme la vigencia sin cambios"],
  actArchive:["В архив","Archive","Archivieren","Do archiwum","Archivar"],
  actExport:["Выгрузить","Export","Exportieren","Eksportuj","Exportar"],
  conflictBanner:["Вы указаны в этой записи стороной. Запись доступна вам только для просмотра, изменения по ней подтверждает администратор.","You are listed as a party in this record. It is read-only for you; changes to it are approved by an administrator.","Sie sind in diesem Datensatz als Partei eingetragen. Er ist für Sie schreibgeschützt; Änderungen gibt ein Administrator frei.","Jesteś wskazany w tym rekordzie jako strona. Rekord jest dla Ciebie tylko do odczytu, zmiany zatwierdza administrator.","Usted figura como parte en este registro. Es de solo lectura para usted; los cambios los aprueba un administrador."],
@@ -1205,7 +1208,7 @@ function scRecord(m){
   const tab = S.p.tab || "info", party = isParty(u,r), st = recStatus(r), sec = sectionsFor(r);
   const ops = Object.values(USERS).filter(x=>x.role==="operator" && x.div===divOf(r.country));
   const actions = `${canEdit(u,r) ? `<button class="pri" onclick="go('edit',{id:'${r.id}'})">${t("actEdit")}</button>` : ""}
-       ${canEdit(u,r) && !S.p.inv ? `<button onclick="S.p.inv=true;render()">${t("actInventory")}</button>` : ""}
+       ${canEdit(u,r) && !S.p.inv && st!=="review" ? `<button onclick="S.p.inv=true;render()">${t("actInventory")}</button>` : ""}
        ${canArchive(u,r) && !S.p.arch ? `<button class="bad" onclick="S.p.arch=true;render()">${t("actArchive")}</button>` : ""}
        ${canExport(u) ? `<button onclick="exportCsv()">${t("actExport")}</button>` : ""}`;
   m.innerHTML = crumbs([crumbRecords(), [t(kindTab(r.kind)), `go('records',{f:'${r.kind}'})`], [r.id,""]]) + `
@@ -1213,6 +1216,7 @@ function scRecord(m){
    <div class="sm mut">${r.id} · ${esc(kindLabel(r))} · ${esc(cn(r.country))}</div>
    ${party ? `<div class="banner warn">${t(u.role==="admin" ? "coiAdminBanner" : "conflictBanner")}</div>` : ""}
    ${r.archived ? `<div class="banner arc">${t("archivedBanner")}${esc(r.archReason)}</div>` : ""}
+   ${st==="review" ? `<div class="banner warn">${t("reviewBanner")}${canEdit(u,r) && !S.p.inv ? `<div class="row" style="margin-top:10px"><button class="pri sm" onclick="openInv()">${t("invConfirm")}</button><button class="sm" onclick="go('edit',{id:'${r.id}'})">${t("actEdit")}</button></div>` : ""}</div>` : ""}
    ${st==="pending" ? `<div class="banner info">${t("pendingBanner").replace("{who}", esc(stageWho(activeReq(r))))}</div>` : ""}
    <div class="tabs"><button class="${tab==="info"?"on":""}" onclick="S.p.tab='info';render()">${t("tabInfo")}</button><button class="${tab==="hist"?"on":""}" onclick="S.p.tab='hist';render()">${t("tabHistory")}</button></div>
    ${tab==="info" ? `
@@ -1220,9 +1224,9 @@ function scRecord(m){
      ${sec.addr.length ? `<div class="card"><h2>${t("secAddr")}</h2>${kv(r, sec.addr)}</div>` : ""}
      ${sec.tech.length ? `<div class="card"><h2>${t("secTech")}</h2>${kv(r, sec.tech)}</div>` : ""}
      <div class="card"><h2>${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2><div class="xs mut" style="margin:-4px 0 8px">${t("ownNote")}</div>${kv(r, sec.own)}</div>
-     <div class="card"><h2>${t("secCheck")}</h2>
+     <div class="card" id="invcard"><h2>${t("secCheck")}</h2>
        <div class="kv"><div>${t("lastChecked")}</div><div>${r.checked||t("never")} ${days(r.checked)>365?`<span class="pill review">${t("st_review")}</span>`:""}</div><div>${t("extract")}</div><div>${esc(r.extract||"—")}</div></div>
-       ${S.p.inv ? `<div class="grid2" style="margin-top:12px"><div><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"></div><div><label>${t("invExtract")}</label><input id="inve" placeholder="registry_extract.pdf"></div></div><div class="err" id="inverr"></div>
+       ${S.p.inv ? `<div class="grid2" style="margin-top:12px"><div><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"></div><div><label>${t("invExtract")}</label><input id="inve" placeholder="registry_extract.pdf"></div></div><div class="hint">${t("invHint")}</div><div class="err" id="inverr"></div>
          <div class="row" style="margin-top:10px"><button class="pri" onclick="doInventory('${r.id}')">${t("invConfirm")}</button><button onclick="S.p.inv=false;render()">${t("cancel")}</button></div>` : ""}</div>
      ${canAssign(u,r) ? `<div class="card"><div class="row"><label style="margin:0">${t("assignedTo")}</label>
         <select id="asg" style="max-width:300px"><option value="">${t("nobody")}</option>${ops.map(o=>`<option value="${o.login}" ${r.assigned.includes(o.login)?"selected":""}>${esc(un(o))}</option>`).join("")}</select>
@@ -1238,6 +1242,7 @@ function histHtml(r){
     ${h.txt ? `<div class="sm mut">${esc(h.txt)}</div>` : ""}</td>
     <td class="sm mut">${t("histBy")}: ${esc(un(USERS[h.by]))}${h.appr&&h.appr.length ? `<br>${t("histApproved")}: ${h.appr.map(a=>esc(un(USERS[a]))).join(", ")}` : ""}</td></tr>`).join("")}</tbody></table></div>`;
 }
+function openInv(){ S.p.inv = true; render(); const c = $("#invcard"); if (c) c.scrollIntoView({block:"center", behavior:"smooth"}); const e = $("#inve"); if (e) setTimeout(()=>e.focus(), 300); }
 function doInventory(id){
   const r = RECS.find(x=>x.id===id), d = $("#invd").value, e = $("#inve").value.trim(), er = $("#inverr");
   const err = !d ? t("v_date") : (new Date(d) > new Date() ? t("v_future") : (e.length<4 ? t("v_req") : null));
@@ -1521,7 +1526,7 @@ function scEdit(m){
         ${!["party","person","parties","postal","city"].includes(fd.type) && hintFor(fd, r.country) ? `<div class="hint">${esc(hintFor(fd, r.country))}</div>` : ""}<div class="err" id="erre${i}"></div></div>`; });
     h += `</div>`;
   });
-  h += `<div class="card"><h2>${t("changesTitle")}</h2>${changed.length ? changed.filter(f=>f.type!=="unit"||!changed.some(x=>x.unit===f.k)).map(fd=>`<div class="diff" style="margin-bottom:4px">${lbl(fd.k)}: <span class="was">${esc(fd.type==="num"?fvNum(r.f,fd):fvRaw(fd.k,r.f[fd.k],r.country))}</span> → <span class="now">${esc(fd.type==="num"?fvNum(d,fd):fvRaw(fd.k,d[fd.k],r.country))}</span>${fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`).join("") : `<div class="mut">${t("noChanges")}</div>`}</div>`;
+  h += `<div class="card"><h2>${t("changesTitle")}</h2>${changed.length ? changed.filter(f=>f.type!=="unit"||!changed.some(x=>x.unit===f.k)).map(fd=>`<div class="diff" style="margin-bottom:4px">${lbl(fd.k)}: <span class="was">${esc(fd.type==="num"?fvNum(r.f,fd):fvRaw(fd.k,r.f[fd.k],r.country))}</span> → <span class="now">${esc(fd.type==="num"?fvNum(d,fd):fvRaw(fd.k,d[fd.k],r.country))}</span>${fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`).join("") : `<div class="mut">${t("noChanges")}</div><button class="linkbtn" onclick="go('record',{id:'${r.id}',inv:true})">${t("noChangesInv")} →</button>`}</div>`;
   const after = {...r.f, ...Object.fromEntries(changed.map(fd=>[fd.k, d[fd.k]||""])), country:r.country};
   const plan = changed.length ? planRoute(u, own, r, after) : null;
   if (plan) h += routeBox(plan, after);
