@@ -51,6 +51,55 @@ h2{font-size:14px;font-weight:620;margin:0 0 8px}
 .langs button{border:none;background:transparent;border-radius:15px;padding:4px 10px;font-size:12px;color:var(--mut)}
 .langs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 #app{display:none;min-height:100%}
+#app.on{display:grid;grid-template-columns:248px minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:#e9e8e3;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;z-index:25}
+.brand{display:flex;align-items:center;gap:9px;padding:4px 10px 16px;font-size:15px}
+.mk{display:grid;grid-template-columns:9px 9px;gap:2px}.mk i{width:9px;height:9px;border-radius:2.5px;background:#2b2f33}.mk i:nth-child(2){background:#9db7c9}.mk i:nth-child(3){background:#a9c7b4}.mk i:nth-child(4){background:#e3cfa9}
+.snav{display:flex;flex-direction:column;gap:1px;flex:1}
+.snav .cap{font-size:11px;color:var(--mut);padding:14px 10px 4px;font-weight:600}
+.snav button{display:flex;align-items:center;gap:10px;border:none;background:none;text-align:left;padding:7px 10px;border-radius:7px;color:#4a5058;font-weight:500}
+.snav button svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.snav button:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+.snav button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.snav button.sub{padding-left:36px;font-weight:400;font-size:13px}
+.snav .bdg{margin-left:auto}
+.prof{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;position:relative}
+.prof>button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;text-align:left;padding:8px 10px;border-radius:8px}
+.prof>button:hover{background:rgba(255,255,255,.55)}
+.ava{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+.prof .nm{font-size:13px;font-weight:600;line-height:1.25}.prof .rl{font-size:11.5px;color:var(--mut);line-height:1.25}
+.profpop{position:absolute;bottom:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:12px;z-index:50}
+.profpop label{font-size:11.5px;color:var(--mut);margin-bottom:4px;display:block}
+.profpop .langs{margin:6px 0 10px;background:var(--bg);display:inline-flex}
+.mainw{min-width:0}
+.top .topin{max-width:1240px}
+.srch{display:flex;align-items:center;gap:10px;min-width:min(420px,100%);color:var(--mut);background:#fff;border-color:var(--line);text-align:left}
+.srch svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;flex:none}.srch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch kbd{white-space:nowrap;margin-left:auto;font:11px/1 inherit;border:1px solid var(--line);border-radius:4px;padding:3px 5px;background:var(--bg)}
+.burger{display:none;font-size:18px;padding:6px 10px}
+.createm{position:relative}
+#cmd .ov{position:fixed;inset:0;background:rgba(30,34,38,.28);z-index:60;display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+#cmd .box{width:min(620px,92vw);background:#fff;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.22);overflow:hidden}
+#cmd input{border:none;border-bottom:1px solid var(--line);border-radius:0;padding:15px 18px;font-size:16px;outline:none}
+#cmd .res{max-height:52vh;overflow:auto;padding:6px}
+#cmd .res .g{font-size:11px;color:var(--mut);padding:8px 10px 3px;font-weight:600}
+#cmd .res button{display:flex;gap:10px;align-items:baseline;width:100%;border:none;background:none;text-align:left;padding:8px 10px;border-radius:7px}
+#cmd .res button.on,#cmd .res button:hover{background:var(--waitbg)}
+#cmd .res .id{font-size:12px;color:var(--mut);min-width:74px}
+#cmd .foot{font-size:11.5px;color:var(--mut);padding:8px 14px;border-top:1px solid var(--line)}
+.hgreet{margin:6px 0 2px;font-size:24px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 22px}
+.task{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.task .n{font-size:28px;font-weight:650;line-height:1.1}.task .l{font-size:13px;color:var(--mut)}
+.task.hot{border-color:#d9c3a0;background:var(--warnbg)}.task.zero .n{color:#b8bcc1}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0 22px}
+.tile{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile:hover{border-color:var(--acc);box-shadow:0 4px 16px rgba(60,80,95,.08)}
+.tile .ic{width:36px;height:36px;border-radius:9px;background:var(--waitbg);display:flex;align-items:center;justify-content:center;flex:none}
+.tile .ic svg{width:18px;height:18px;stroke:var(--acc-d);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:14px;margin-bottom:2px;color:var(--ink)}.tile>span>span{font-size:12.5px;color:var(--mut);line-height:1.4}
+.h2s{font-size:15px;margin:4px 0 0}
+@media (max-width:900px){#app.on{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:260px;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.15)}body.sideopen .side{transform:none}.burger{display:inline-block}.srch{min-width:0;flex:1}}
 .top{position:sticky;top:0;z-index:20;background:rgba(241,240,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .topin{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nav{display:flex;gap:4px}
@@ -134,16 +183,22 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
   <div class="langs" id="llang"></div>
 </div>
 <div id="app">
-  <div class="top"><div class="topin">
-    <div class="nav" id="nav"></div>
-    <div class="sp"></div>
-    <div id="demosw"></div>
-    <div class="langs" id="alang"></div>
-    <div class="who" id="who"></div>
-    <button class="ghost sm" id="out"></button>
-  </div></div>
-  <main id="main"></main>
+  <aside class="side" id="side">
+    <div class="brand"><span class="mk"><i></i><i></i><i></i><i></i></span><b>Tessera</b></div>
+    <nav class="snav" id="nav"></nav>
+    <div class="prof" id="prof"></div>
+  </aside>
+  <div class="mainw">
+    <div class="top"><div class="topin">
+      <button class="ghost burger" onclick="S.side=!S.side;document.body.classList.toggle('sideopen',S.side)" aria-label="menu">☰</button>
+      <button class="srch" id="srchbtn" onclick="openCmd()"></button>
+      <div class="sp"></div>
+      <div id="createbox"></div>
+    </div></div>
+    <main id="main"></main>
+  </div>
 </div>
+<div id="cmd"></div>
 <div id="wm"></div>
 <script>
 /* Прототип. Данные вымышленные, состояние только в памяти. Вход в демо: demo / demo.
@@ -157,6 +212,45 @@ const T = {
  errLock:["Вход временно недоступен. Обратитесь к администратору.","Sign-in is temporarily unavailable. Contact your administrator.","Anmeldung vorübergehend nicht möglich. Wenden Sie sich an Ihren Administrator.","Logowanie jest chwilowo niedostępne. Skontaktuj się z administratorem.","El acceso no está disponible temporalmente. Contacte con el administrador."],
  sessionEnded:["Сеанс завершён из-за бездействия","Session ended due to inactivity","Sitzung wegen Inaktivität beendet","Sesja zakończona z powodu braku aktywności","Sesión cerrada por inactividad"],
  nav_records:["Записи","Records","Datensätze","Rekordy","Registros"],
+ nav_home:["Главная","Home","Start","Start","Inicio"],
+ capRecords:["Реестр","Registry","Register","Rejestr","Registro"],
+ capWork:["Работа","Work","Arbeit","Praca","Trabajo"],
+ capControl:["Контроль","Control","Kontrolle","Kontrola","Control"],
+ allRecords:["Все записи","All records","Alle Datensätze","Wszystkie rekordy","Todos los registros"],
+ srchPh:["Поиск записи или действия…","Search records or actions…","Datensätze oder Aktionen suchen…","Szukaj rekordu lub działania…","Buscar registros o acciones…"],
+ createBtn:["Создать","Create","Neu","Utwórz","Crear"],
+ hello:["Добрый день","Good afternoon","Guten Tag","Dzień dobry","Buenas tardes"],
+ myTasks:["Мои задачи","My tasks","Meine Aufgaben","Moje zadania","Mis tareas"],
+ tApprove:["ждут моего решения","awaiting my decision","warten auf meine Entscheidung","czeka na moją decyzję","esperan mi decisión"],
+ tReturned:["возвращены на доработку","returned to me for rework","zur Überarbeitung zurück","zwrócone do poprawy","devueltas para corregir"],
+ tReview:["требуют сверки","need review","zur Prüfung fällig","do weryfikacji","por revisar"],
+ tPending:["мои заявки в работе","my requests in progress","meine Anträge in Bearbeitung","moje wnioski w toku","mis solicitudes en curso"],
+ whatDo:["Что нужно сделать?","What do you need to do?","Was möchten Sie tun?","Co chcesz zrobić?","¿Qué necesita hacer?"],
+ recent:["Недавно открытые","Recently opened","Zuletzt geöffnet","Ostatnio otwierane","Abiertos recientemente"],
+ noRecent:["Здесь появятся записи, которые вы открывали.","Records you open will appear here.","Hier erscheinen geöffnete Datensätze.","Tu pojawią się otwierane rekordy.","Aquí aparecerán los registros que abra."],
+ c_ent:["Добавить юрлицо","Add a legal entity","Gesellschaft anlegen","Dodaj podmiot","Añadir sociedad"],
+ c_entD:["Компания, участники, директора","Company, shareholders, directors","Gesellschaft, Gesellschafter, Geschäftsführer","Spółka, wspólnicy, zarząd","Sociedad, socios, administradores"],
+ c_obj:["Добавить недвижимость","Add a property","Immobilie anlegen","Dodaj nieruchomość","Añadir inmueble"],
+ c_objD:["Здание, помещение, участок и правообладатели","Building, premises, land and owners","Gebäude, Räume, Grundstück und Eigentümer","Budynek, lokal, działka i właściciele","Edificio, local, terreno y titulares"],
+ c_veh:["Добавить транспорт","Add a vehicle","Fahrzeug anlegen","Dodaj pojazd","Añadir vehículo"],
+ c_vehD:["Автомобиль, яхта, самолёт","Car, yacht, aircraft","Auto, Yacht, Flugzeug","Samochód, jacht, samolot","Coche, yate, aeronave"],
+ c_review:["Сверить записи","Review records","Datensätze prüfen","Zweryfikuj rekordy","Revisar registros"],
+ c_reviewD:["Записи, которые не сверялись больше года","Records not verified for over a year","Seit über einem Jahr nicht geprüft","Niezweryfikowane od ponad roku","Sin verificar desde hace más de un año"],
+ c_approve:["Рассмотреть заявки","Review requests","Anträge prüfen","Rozpatrz wnioski","Revisar solicitudes"],
+ c_approveD:["Подтвердить или вернуть изменения","Approve or return changes","Änderungen freigeben oder zurückgeben","Zatwierdź lub zwróć zmiany","Aprobar o devolver cambios"],
+ c_mine:["Мои заявки","My requests","Meine Anträge","Moje wnioski","Mis solicitudes"],
+ c_mineD:["Статус поданных изменений","Status of submitted changes","Status eingereichter Änderungen","Status zgłoszonych zmian","Estado de los cambios enviados"],
+ c_find:["Найти запись","Find a record","Datensatz finden","Znajdź rekord","Buscar registro"],
+ c_findD:["По коду, названию, адресу, номеру","By code, name, address or number","Nach Code, Name, Adresse, Nummer","Po kodzie, nazwie, adresie, numerze","Por código, nombre, dirección o número"],
+ c_log:["Журнал действий","Audit log","Protokoll","Dziennik","Registro de actividad"],
+ c_logD:["Кто, что и когда делал","Who did what and when","Wer hat was wann getan","Kto, co i kiedy","Quién hizo qué y cuándo"],
+ c_users:["Пользователи и роли","Users and roles","Benutzer und Rollen","Użytkownicy i role","Usuarios y roles"],
+ c_usersD:["Учётные записи, роли, пароли","Accounts, roles, passwords","Konten, Rollen, Passwörter","Konta, role, hasła","Cuentas, roles, contraseñas"],
+ cmdGo:["Перейти","Go to","Gehe zu","Przejdź","Ir a"],
+ cmdRecs:["Записи","Records","Datensätze","Rekordy","Registros"],
+ cmdHint:["↑↓ — выбор · Enter — открыть · Esc — закрыть","↑↓ select · Enter open · Esc close","↑↓ wählen · Enter öffnen · Esc schließen","↑↓ wybór · Enter otwórz · Esc zamknij","↑↓ elegir · Enter abrir · Esc cerrar"],
+ cmdNone:["Ничего не найдено","Nothing found","Nichts gefunden","Nic nie znaleziono","Sin resultados"],
+ stFilter:["только требующие сверки","only needing review","nur prüfungsbedürftige","tylko do weryfikacji","solo por revisar"],
  nav_approve:["На подтверждение","Awaiting approval","Zur Freigabe","Do zatwierdzenia","Pendientes de aprobación"],
  nav_mine:["Мои заявки","My requests","Meine Anträge","Moje wnioski","Mis solicitudes"],
  nav_log:["Журнал","Audit log","Protokoll","Dziennik","Registro de actividad"],
@@ -1152,10 +1246,10 @@ function clearLogin(){ $("#lp").value = ""; $("#lu").value = ""; S.lmk = ""; S.b
 function enterAs(login){
   const u = USERS[login]; u.fails = 0; S.user = u; S.last = Date.now();
   log("login_ok", "", null, u);
-  S.scr = {operator:"records", head:"records", admin:"records", adminNoExport:"records", finAdmin:"records", it:"users"}[u.role];
+  S.scr = u.role==="it" ? "users" : "home"; S.recent = [];
   S.p = {}; const r0 = parseRoute(location.hash);
   if (r0 && !u.temp && navItems(u).includes(SECTION_OF[r0[0]] || r0[0])){ S.scr = r0[0]; S.p = r0[1]; }
-  $("#login").style.display = "none"; $("#app").style.display = "block"; render(); setHash(S.scr, S.p);
+  $("#login").style.display = "none"; $("#app").style.display = ""; render(); setHash(S.scr, S.p);
 }
 function switchDemo(login){ if (S.user) log("logout", "", null); USERS[login].locked = false; enterAs(login); }
 function logout(reason){
@@ -1166,15 +1260,29 @@ function logout(reason){
 $("#lb").onclick = doLogin;
 $("#lp").addEventListener("keydown", e=>{ if (e.key==="Enter") doLogin(); });
 $("#lu").addEventListener("keydown", e=>{ if (e.key==="Enter") $("#lp").focus(); });
-$("#out").onclick = () => logout();
 ["click","keydown","mousemove"].forEach(ev => document.addEventListener(ev, () => { S.last = Date.now(); }, {passive:true}));
 setInterval(() => { if (S.user && Date.now()-S.last > TIMEOUT) logout("timeout"); }, 5000);
 
 /* ============ каркас и навигация ============ */
+const ICO = {
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ records:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ ent:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+ obj:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>',
+ veh:'<path d="M3 16l2-6h14l2 6v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
+ approve:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+ mine:'<path d="M4 4h16v12H8l-4 4z"/>',
+ notes:'<path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/>',
+ log:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2 .8 3 3 3 6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ review:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11l2 2 4-4"/>',
+ find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'};
+const svgI = k => `<svg viewBox="0 0 24 24">${ICO[k]||""}</svg>`;
 function navItems(u){
   const ctl = ["records","approve","mine","notes","log","users"];
-  return {operator:["records","mine"], head:["records","approve","mine"],
-    admin:[...ctl,"settings"], adminNoExport:ctl, finAdmin:ctl, it:["users"]}[u.role];
+  return {operator:["home","records","mine"], head:["home","records","approve","mine"],
+    admin:["home",...ctl,"settings"], adminNoExport:["home",...ctl], finAdmin:["home",...ctl], it:["users"]}[u.role];
 }
 function badge(k){
   const u = S.user;
@@ -1187,7 +1295,7 @@ function badge(k){
 function routeKey(scr, p){
   p = p || {};
   if (["record","person","edit"].includes(scr) && p.id) return scr + "-" + p.id + (p.back ? "-from-" + p.back : "");
-  if (scr==="records") return "records" + (p.f && p.f!=="all" ? "-" + p.f : "");
+  if (scr==="records") return "records" + (p.f && p.f!=="all" ? "-" + p.f : "") + (p.st==="review" ? "-review" : "");
   if (scr==="wizard") return "new-" + (p.kind||"obj");
   if (scr==="done") return "";
   return scr;
@@ -1196,7 +1304,7 @@ function parseRoute(h){
   h = (h||"").replace(/^#/, ""); if (!h) return null;
   let m = h.match(/^(record|person|edit)-([A-Z]{3}-\d{4,})(?:-from-(approve|mine))?$/);
   if (m) return [m[1], {id:m[2], back:m[3]}];
-  if ((m = h.match(/^records(?:-(ent|obj|veh))?$/))) return ["records", {f:m[1]||"all"}];
+  if ((m = h.match(/^records(?:-(ent|obj|veh))?(-review)?$/))) return ["records", {f:m[1]||"all", st:m[2]?"review":""}];
   if ((m = h.match(/^new-(ent|obj|veh)$/))) return ["wizard", {kind:m[1]}];
   if (/^(approve|mine|notes|log|settings|users|home)$/.test(h)) return [h, {}];
   return null;
@@ -1210,17 +1318,29 @@ window.addEventListener("hashchange", () => {
   S.scr = r[0]; S.p = r[1]; render(); window.scrollTo(0,0);
 });
 function go(scr, p){ S.scr = scr; S.p = p || {}; render(); window.scrollTo(0,0); setHash(scr, S.p); }
-const SECTION_OF = {records:"records", record:"records", person:"records", wizard:"records", edit:"records", done:"records", approve:"approve", mine:"mine", notes:"notes", log:"log", settings:"settings", users:"users"};
+const SECTION_OF = {home:"home", records:"records", record:"records", person:"records", wizard:"records", edit:"records", done:"records", approve:"approve", mine:"mine", notes:"notes", log:"log", settings:"settings", users:"users"};
 function render(){
   const u = S.user; if (!u) return renderLogin();
   const sec = SECTION_OF[S.scr];
-  $("#nav").innerHTML = u.temp ? "" : navItems(u).map(k=>`<button class="${sec===k?"on":""}" onclick="go('${k}')">${t("nav_"+k)}${badge(k)}</button>`).join("");
-  $("#alang").innerHTML = langBtns();
-  $("#who").style.display = S.demo ? "none" : "";
-  $("#who").innerHTML = `<b>${esc(un(u))}</b>${esc(t("r_"+u.role))}${u.div ? " · " + esc(dn(u.div)) : ""}`;
-  $("#out").textContent = t("logout");
-  $("#demosw").innerHTML = S.demo ? `<label class="dsw"><span>${t("demoAs")}</span><select onchange="switchDemo(this.value)">${Object.values(USERS).map(x=>`<option value="${x.login}" ${x.login===u.login?"selected":""}>${esc(un(x))} · ${esc(t("r_"+x.role))}${x.div?" · "+esc(dn(x.div)):""}</option>`).join("")}</select></label>` : "";
-  const fn = u.temp ? scSetPw : {records:scRecords, record:scRecord, person:scPerson, wizard:scWizard, edit:scEdit, done:scDone, approve:scApprove, mine:scMine, notes:scNotes, log:scLog, settings:scSettings, users:scUsers}[S.scr];
+  $("#app").classList.add("on");
+  const items = u.temp ? [] : navItems(u), rk = S.scr==="records" ? (S.p.f||"all") : (["record","edit","wizard"].includes(S.scr) ? ((RECS.find(x=>x.id===S.p.id)||{}).kind || S.p.kind) : "");
+  const nb = (k, on, lbl, act, cls) => `<button class="${on?"on":""} ${cls||""}" onclick="${act};S.side=false;document.body.classList.remove('sideopen')">${svgI(k)}<span>${lbl}</span>${badge(k)}</button>`;
+  let nh = "";
+  if (items.includes("home")) nh += nb("home", sec==="home", t("nav_home"), "go('home')");
+  if (items.includes("records")) nh += `<div class="cap">${t("capRecords")}</div>` + nb("records", sec==="records" && (!rk || rk==="all"), t("allRecords"), "go('records')")
+     + ["ent","obj","veh"].map(k=>nb(k, sec==="records" && rk===k, t(kindTab(k)), `go('records',{f:'${k}'})`, "")).join("");
+  const work = ["approve","mine","notes"].filter(k=>items.includes(k)), ctrl = ["log","users","settings"].filter(k=>items.includes(k));
+  if (work.length) nh += `<div class="cap">${t("capWork")}</div>` + work.map(k=>nb(k, sec===k, t("nav_"+k), `go('${k}')`)).join("");
+  if (ctrl.length) nh += `<div class="cap">${t("capControl")}</div>` + ctrl.map(k=>nb(k, sec===k, t("nav_"+k), `go('${k}')`)).join("");
+  $("#nav").innerHTML = nh;
+  const ini = un(u).split(/\s+/).map(w=>w[0]).slice(0,2).join("");
+  $("#prof").innerHTML = `<button onclick="event.stopPropagation();S.prof=!S.prof;render()"><span class="ava">${esc(ini)}</span><span><span class="nm">${esc(un(u))}</span><br><span class="rl">${esc(t("r_"+u.role))}${u.div ? " · " + esc(dn(u.div)) : ""}</span></span></button>
+    ${S.prof ? `<div class="profpop" onclick="event.stopPropagation()">${S.demo ? `<label>${t("demoAs")}</label><select onchange="S.prof=false;switchDemo(this.value)">${Object.values(USERS).map(x=>`<option value="${x.login}" ${x.login===u.login?"selected":""}>${esc(un(x))} · ${esc(t("r_"+x.role))}</option>`).join("")}</select>` : ""}
+      <div class="langs" id="alang">${langBtns()}</div><br><button class="sm" onclick="S.prof=false;logout()">${t("logout")}</button></div>` : ""}`;
+  $("#srchbtn").innerHTML = u.temp ? "" : `${svgI("find")}<span>${t("srchPh")}</span><kbd>Ctrl K</kbd>`;
+  $("#srchbtn").style.visibility = u.temp ? "hidden" : "";
+  $("#createbox").innerHTML = !u.temp && canCreate(u) ? `<div class="createm menu"><button class="pri" onclick="event.stopPropagation();S.cm=!S.cm;render()">+ ${t("createBtn")}</button>${S.cm ? `<div class="menupop">${["ent","obj","veh"].map(k=>`<button onclick="S.cm=false;go('wizard',{kind:'${k}'})">${t("c_"+k)}</button>`).join("")}</div>` : ""}</div>` : "";
+  const fn = u.temp ? scSetPw : {home:scHome, records:scRecords, record:scRecord, person:scPerson, wizard:scWizard, edit:scEdit, done:scDone, approve:scApprove, mine:scMine, notes:scNotes, log:scLog, settings:scSettings, users:scUsers}[S.scr];
   $("#main").innerHTML = ""; fn($("#main"));
   watermark();
 }
@@ -1248,19 +1368,74 @@ function statusPill(r){
 
 /* ============ список ============ */
 let searchTimer = null;
+/* ============ главная: задачи, каталог действий, недавние ============ */
+function scHome(m){
+  const u = S.user, vis = RECS.filter(r=>canSee(u,r) && !r.archived), nav = navItems(u);
+  const nAppr = REQS.filter(q=>STAGES.includes(q.stage) && canAct(u,q)).length;
+  const nRet = REQS.filter(q=>q.by===u.login && q.stage==="returned").length;
+  const nRev = vis.filter(r=>recStatus(r)==="review").length;
+  const nPend = REQS.filter(q=>q.by===u.login && STAGES.includes(q.stage)).length;
+  const task = (n, l, act, hot) => `<button class="task ${n?(hot?"hot":""):"zero"}" onclick="${act}"><span class="n">${n}</span><span class="l">${t(l)}</span></button>`;
+  const tiles = [];
+  if (canCreate(u)) ["ent","obj","veh"].forEach(k=>tiles.push([k, "c_"+k, `go('wizard',{kind:'${k}'})`]));
+  if (nav.includes("approve")) tiles.push(["approve", "c_approve", "go('approve')"]);
+  tiles.push(["review", "c_review", "go('records',{st:'review'})"]);
+  tiles.push(["find", "c_find", "openCmd()"]);
+  if (nav.includes("mine")) tiles.push(["mine", "c_mine", "go('mine')"]);
+  if (nav.includes("log")) tiles.push(["log", "c_log", "go('log')"]);
+  if (nav.includes("users")) tiles.push(["users", "c_users", "go('users')"]);
+  const rec = (S.recent||[]).map(id=>RECS.find(r=>r.id===id)).filter(r=>r && canSee(u,r));
+  const h = new Date().getHours();
+  m.innerHTML = `<h1 class="hgreet">${t("hello")}, ${esc(un(u).split(" ")[0])}</h1><div class="sm mut">${esc(t("r_"+u.role))}${u.div ? " · " + esc(dn(u.div)) : ""}</div>
+    <div class="tasks">${nav.includes("approve") ? task(nAppr, "tApprove", "go('approve')", true) : ""}${nav.includes("mine") ? task(nRet, "tReturned", "go('mine')", true) + task(nPend, "tPending", "go('mine')") : ""}${task(nRev, "tReview", "go('records',{st:'review'})", true)}</div>
+    <h2 class="h2s">${t("whatDo")}</h2>
+    <div class="cat">${tiles.map(([ic, k, act])=>`<button class="tile" onclick="${act}"><span class="ic">${svgI(ic)}</span><span><b>${t(k)}</b><span>${t(k+"D")}</span></span></button>`).join("")}</div>
+    <h2 class="h2s">${t("recent")}</h2>
+    ${rec.length ? `<div class="tw" style="margin-top:10px"><table><tbody>${rec.map(r=>`<tr class="click" onclick="go('record',{id:'${r.id}'})"><td class="mut sm" style="width:90px">${r.id}</td><td>${esc(recTitle(r))}</td><td class="sm">${esc(kindLabel(r))}</td><td>${statusPill(r)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="mut sm" style="margin-top:8px">${t("noRecent")}</div>`}`;
+}
+/* ============ поиск и команды: Ctrl+K ============ */
+function cmdItems(q){
+  const u = S.user, ql = normS(q||""), out = [];
+  const nav = navItems(u).map(k=>({g:"cmdGo", id:"", label:t("nav_"+k), fn:()=>go(k)}));
+  const acts = canCreate(u) ? ["ent","obj","veh"].map(k=>({g:"createBtn", id:"", label:t("c_"+k), fn:()=>go('wizard',{kind:k})})) : [];
+  const recs = RECS.filter(r=>canSee(u,r)).filter(r=>!ql || normS(r.id+" "+recTitle(r)+" "+Object.values(r.f).join(" ")).includes(ql)).slice(0, ql ? 12 : 6)
+    .map(r=>({g:"cmdRecs", id:r.id, label:recTitle(r), fn:()=>go('record',{id:r.id})}));
+  const match = x => !ql || normS(x.label).includes(ql);
+  return [...recs, ...acts.filter(match), ...nav.filter(match)];
+}
+function openCmd(){ if (!S.user || S.user.temp) return; S.cmdQ = ""; S.cmdI = 0; drawCmd(); const i = $("#cmdq"); if (i) i.focus(); }
+function closeCmd(){ $("#cmd").innerHTML = ""; }
+function drawCmd(keepInput){
+  const items = cmdItems(S.cmdQ); S.cmdItems = items; if (S.cmdI >= items.length) S.cmdI = Math.max(0, items.length-1);
+  let g = "", res = "";
+  items.forEach((x,i)=>{ if (x.g!==g){ g = x.g; res += `<div class="g">${t(g)}</div>`; } res += `<button class="${i===S.cmdI?"on":""}" onmousedown="event.preventDefault();cmdRun(${i})">${x.id?`<span class="id">${x.id}</span>`:""}<span>${esc(x.label)}</span></button>`; });
+  if (!keepInput) $("#cmd").innerHTML = `<div class="ov" onmousedown="if(event.target===this)closeCmd()"><div class="box"><input id="cmdq" placeholder="${t("srchPh")}" autocomplete="off" oninput="S.cmdQ=this.value;S.cmdI=0;drawCmd(true)" onkeydown="cmdKey(event)"><div class="res" id="cmdres"></div><div class="foot">${t("cmdHint")}</div></div></div>`;
+  $("#cmdres").innerHTML = res || `<div class="mut sm" style="padding:12px">${t("cmdNone")}</div>`;
+  const on = $("#cmdres button.on"); if (on) on.scrollIntoView({block:"nearest"});
+}
+function cmdKey(e){
+  const n = (S.cmdItems||[]).length;
+  if (e.key==="ArrowDown"){ e.preventDefault(); S.cmdI = (S.cmdI+1) % Math.max(n,1); drawCmd(true); }
+  else if (e.key==="ArrowUp"){ e.preventDefault(); S.cmdI = (S.cmdI-1+n) % Math.max(n,1); drawCmd(true); }
+  else if (e.key==="Enter"){ e.preventDefault(); cmdRun(S.cmdI); }
+  else if (e.key==="Escape"){ closeCmd(); }
+}
+function cmdRun(i){ const x = (S.cmdItems||[])[i]; if (!x) return; closeCmd(); if (x.id) log("search", "", {q: S.cmdQ || x.id}); x.fn(); }
+document.addEventListener("keydown", e=>{ if ((e.ctrlKey||e.metaKey) && (e.key==="k"||e.key==="K"||e.code==="KeyK")){ e.preventDefault(); openCmd(); } else if (e.key==="/" && !/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))){ e.preventDefault(); openCmd(); } });
 function scRecords(m){
   const u = S.user, f = S.p.f || "all", q = S.p.q || "";
   if (!S.p.logged){ log("view_list", f==="all" ? "" : f, null); S.p.logged = true; }
   let rows = RECS.filter(r=>canSee(u,r));
   if (f!=="all") rows = rows.filter(r=>r.kind===f);
+  if (S.p.st) rows = rows.filter(r=>recStatus(r)===S.p.st);
   if (q){ const ql = normS(q); rows = rows.filter(r => normS(r.id+" "+Object.values(r.f).join(" ")).includes(ql)); }
   const admin = isAdmin(u);
-  const acts = (canCreate(u) ? `<span class="xs mut">${t("addNew")}:</span><button onclick="go('wizard',{kind:'ent'})">+ ${t("addEnt")}</button><button onclick="go('wizard',{kind:'obj'})">+ ${t("addObj")}</button><button onclick="go('wizard',{kind:'veh'})">+ ${t("addVeh")}</button>` : "")
-    + (canExport(u) ? `<div class="sp"></div><button onclick="exportCsv()">${t("exportCsv")}</button>` : "");
+  const acts = `<h1 style="margin:0">${t(f==="all" ? "allRecords" : kindTab(f))}</h1><div class="sp"></div>` + (canExport(u) ? `<button onclick="exportCsv()">${t("exportCsv")}</button>` : "");
   m.innerHTML = `${acts ? `<div class="row" style="margin:4px 0 14px">${acts}</div>` : ""}
    <div class="row" style="margin-bottom:12px">
-     <div class="seg">${["all","ent","obj","veh"].map(k=>`<button class="${f===k?"on":""}" onclick="go('records',{f:'${k}',q:S.p.q})">${t(k==="all"?"all":kindTab(k))}</button>`).join("")}</div>
-     <input id="sq" style="max-width:360px" placeholder="${t("searchPh")}" value="${esc(q)}"></div>
+     <div class="seg">${["all","ent","obj","veh"].map(k=>`<button class="${f===k?"on":""}" onclick="go('records',{f:'${k}',q:S.p.q,st:S.p.st})">${t(k==="all"?"all":kindTab(k))}</button>`).join("")}</div>
+     <input id="sq" style="max-width:360px" placeholder="${t("searchPh")}" value="${esc(q)}">
+     <label class="row sm" style="gap:6px;margin:0;cursor:pointer"><input type="checkbox" style="width:auto" ${S.p.st==="review"?"checked":""} onchange="go('records',{f:'${f}',q:S.p.q,st:this.checked?'review':''})"> ${t("stFilter")}</label></div>
    <div class="tw"><table><thead><tr><th>${t("colId")}</th><th>${t("colName")}</th><th>${t("colType")}</th><th>${t("colCountry")}</th>${admin?`<th>${t("colDiv")}</th>`:""}<th>${t("colStatus")}</th><th>${t("colChecked")}</th></tr></thead><tbody>
    ${rows.map(r=>`<tr class="click" onclick="go('record',{id:'${r.id}'})"><td class="mut sm">${r.id}</td><td>${esc(recTitle(r))}</td><td class="sm">${esc(kindLabel(r))}</td><td class="sm">${esc(cn(r.country))}</td>${admin?`<td class="sm mut">${esc(dn(divOf(r.country)))}</td>`:""}<td>${statusPill(r)}</td><td class="sm mut">${r.checked||"—"}</td></tr>`).join("") || `<tr><td colspan="7" class="mut">${t("noRecords")}</td></tr>`}
    </tbody></table></div>
@@ -1306,7 +1481,7 @@ const kv = (r, list) => `<div class="kv">${list.map(fd=>`<div>${lbl(fd.k)}</div>
 function scRecord(m){
   const u = S.user, r = RECS.find(x=>x.id===S.p.id);
   if (!r || !canSee(u,r)) { go(navItems(u)[0]); return; }
-  if (!S.p.logged){ log("view_record", r.id, null); S.p.logged = true; }
+  if (!S.p.logged){ log("view_record", r.id, null); S.p.logged = true; S.recent = [r.id, ...(S.recent||[]).filter(x=>x!==r.id)].slice(0,6); }
   const tab = S.p.tab || "info", party = isParty(u,r), st = recStatus(r), sec = sectionsFor(r);
   const ops = Object.values(USERS).filter(x=>x.role==="operator" && x.div===divOf(r.country));
   const more = [canEdit(u,r) && !S.p.inv ? `<button onclick="S.p.menu=false;openInv()">${t("actInventory")}</button>` : "",
@@ -1895,7 +2070,7 @@ function scNotes(m){
     ${mine.length ? mine.map(n=>`<div class="card"><div class="row"><span class="xs mut">${n.ts.slice(0,16).replace("T"," ")}</span>${n.read.includes(u.login)?"":`<span class="pill pending">${t("newNote")}</span>`}</div><div style="margin-top:4px">${esc(noteText(n))}</div></div>`).join("") : `<div class="card mut">${t("emptyNotes")}</div>`}`;
 }
 function markNotes(){ NOTES.forEach(n=>{ if (n.to.includes(S.user.login) && !n.read.includes(S.user.login)) n.read.push(S.user.login); }); render(); }
-document.addEventListener("click", e=>{ if (S.p && S.p.menu && !e.target.closest(".menu")){ S.p.menu = false; render(); } });
+document.addEventListener("click", e=>{ let ch = false; if (S.p && S.p.menu && !e.target.closest(".menu")){ S.p.menu = false; ch = true; } if (S.prof && !e.target.closest(".prof")){ S.prof = false; ch = true; } if (S.cm && !e.target.closest(".createm")){ S.cm = false; ch = true; } if (ch && S.user) render(); });
 document.addEventListener("click", e=>{ if (!e.target.closest(".sugg") && !(e.target.id||"").match(/^[we]\d+$/)) document.querySelectorAll(".sugg").forEach(s=>s.style.display="none"); });
 
 /* ============ исходные заявки и журнал ============ */
