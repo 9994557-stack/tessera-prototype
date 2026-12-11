@@ -181,6 +181,12 @@ const T = {
  colType:["Тип","Type","Art","Typ","Tipo"],
  colCountry:["Страна","Country","Land","Kraj","País"],
  colDiv:["Дивизион","Division","Division","Dywizja","División"],
+  divNone:["вне дивизионов — запись видят только администраторы","outside divisions — only administrators can see this record","außerhalb der Divisionen — nur Administratoren sehen diesen Datensatz","poza dywizjami — rekord widzą tylko administratorzy","fuera de divisiones — solo los administradores ven este registro"],
+  divAuto:["Дивизион определяется страной автоматически: {d}.","The division follows from the country automatically: {d}.","Die Division ergibt sich automatisch aus dem Land: {d}.","Dywizja wynika automatycznie z kraju: {d}.","La división se deriva automáticamente del país: {d}."],
+  divVeh:["Для транспорта — страна регистрации (флаг), а не место стоянки.","For vehicles, this is the country of registration (flag), not where it is kept.","Bei Fahrzeugen: Registrierungsland (Flagge), nicht der Standort.","Dla pojazdów — kraj rejestracji (bandera), a nie miejsce postoju.","Para vehículos, el país de matrícula (bandera), no donde se guarda."],
+  decTitle:["Решения по заявке","Decisions on the request","Entscheidungen zum Antrag","Decyzje we wniosku","Decisiones sobre la solicitud"],
+  decOk:["подтвердил(а)","approved","freigegeben","zatwierdził(a)","aprobó"],
+  decNo:["вернул(а)","returned","zurückgegeben","zwrócił(a)","devolvió"],
  colStatus:["Статус","Status","Status","Status","Estado"],
  colChecked:["Сверка","Verified","Geprüft","Weryfikacja","Verificado"],
  noRecords:["Записей нет.","No records.","Keine Datensätze.","Brak rekordów.","No hay registros."],
@@ -1223,7 +1229,7 @@ function scRecord(m){
   const bk = S.p.back && ["approve","mine"].includes(S.p.back) ? [[t("nav_"+S.p.back), `go('${S.p.back}')`], [r.id,""]] : [crumbRecords(), [t(kindTab(r.kind)), `go('records',{f:'${r.kind}'})`], [r.id,""]];
   m.innerHTML = crumbs(bk) + `
    <div class="row" style="margin-top:6px"><h1 style="margin:0">${esc(recTitle(r))}</h1>${statusPill(r)}<div class="sp"></div>${actions}</div>
-   <div class="sm mut">${r.id} · ${esc(kindLabel(r))} · ${esc(cn(r.country))}</div>
+   <div class="sm mut">${r.id} · ${esc(kindLabel(r))} · ${esc(cn(r.country))} · ${t("colDiv").toLowerCase()}: ${divOf(r.country)==="NONE" ? `<span class="wrn">${esc(t("divNone"))}</span>` : esc(dn(divOf(r.country)))}</div>
    ${party ? `<div class="banner warn">${t(u.role==="admin" ? "coiAdminBanner" : "conflictBanner")}</div>` : ""}
    ${r.archived ? `<div class="banner arc">${t("archivedBanner")}${esc(r.archReason)}</div>` : ""}
    ${st==="review" ? `<div class="banner warn">${t("reviewBanner")}${canEdit(u,r) && !S.p.inv ? `<div class="row" style="margin-top:10px"><button class="pri sm" onclick="openInv()">${t("invConfirm")}</button><button class="sm" onclick="go('edit',{id:'${r.id}'})">${t("actEdit")}</button></div>` : ""}</div>` : ""}
@@ -1395,6 +1401,7 @@ function rowPerson(mode, i, j){
   S.p["pm"+id] = ""; rowSet(mode, i, j, "id", "NEW:" + nm + "|" + dob);
 }
 function hintFor(fd, cc){
+  if (fd.type==="country" && cc){ const dv = divOf(cc); return t("divAuto").replace("{d}", dv==="NONE" ? t("divNone") : dn(dv)) + (S.p.kind==="veh" ? " " + t("divVeh") : ""); }
   if (fd.v==="regno" && REG[cc]){ const m = REG[cc]; return t("fmtLabel") + ": " + (m[3] ? `${latin()?m[2]:m[1]} — ${m[3]} ${t("digits")}` : m[4]); }
   if (fd.v==="cad" && CAD[cc]) return t("fmtLabel") + ": " + CAD[cc][1];
   if (fd.v==="regmark" && AIRREG[cc]) return t("fmtLabel") + ": " + (cc==="US" ? "N12345" : AIRREG[cc].split("/")[0]+"-ABCD");
@@ -1657,6 +1664,7 @@ function scMine(m){
     return `<div class="card"><div class="row"><b>${esc(reqTitle(q)||"—")}</b><span class="pill">${t(q.type==="create"?"reqCreate":q.type==="archive"?"reqArchive":"reqUpdate")}</span><div class="sp"></div>${status}</div>
       <div class="xs mut" style="margin-top:3px">${q.id} · ${q.ts.slice(0,16).replace("T"," ")}${q.recId && RECS.find(x=>x.id===q.recId) && canSee(S.user, RECS.find(x=>x.id===q.recId)) ? ` · <a class="lnk" onclick="go('record',{id:'${q.recId}',back:'mine'})">${q.recId}</a>` : ""}</div>
       <div class="diff sm" style="margin-top:8px">${q.chg.filter(([k])=>k!=="country").slice(0,6).map(([k,o,n])=>`${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>`).join("<br>")}${q.basis ? `<br>${t("basisLbl")}: <span class="now">${esc(q.basis)}</span>` : ""}</div>
+      ${q.dec.length ? `<div class="xs" style="margin-top:8px"><span class="mut">${t("decTitle")}:</span><br>${q.dec.map(d=>`${esc(un(USERS[d.by]))} — ${t(d.v==="ok"?"decOk":"decNo")} ${d.ts.slice(0,16).replace("T"," ")}${d.why ? " · «" + esc(d.why) + "»" : ""}`).join("<br>")}</div>` : ""}
       ${["returned","closed"].includes(q.stage) ? `<div class="banner bad">${t("returnedWith")}${esc(q.returnWhy)}</div>${q.stage==="returned"?`<button class="sm" onclick="fixReq('${q.id}')">${t("fix")}</button>`:""}` : ""}</div>`;
   }).join("") : `<div class="card mut">${t("emptyMine")}</div>`) + "</div>";
 }
