@@ -114,6 +114,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
 .sugg button span{display:block;font-size:11.5px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .recview{border:1px solid var(--line);border-radius:8px;padding:4px 12px 8px;margin-top:6px;background:#fbfbfa}.recview .chg{background:var(--warnbg);border-radius:4px}
+.docs td{padding:6px 8px}.docrow{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:center;margin-top:10px}@media (max-width:760px){.docrow{grid-template-columns:1fr}}
 .prow{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.prow .pcol{flex:1;min-width:0}.prow .psh{width:120px;flex:none}.prow .ghost{flex:none;padding:8px 10px}
 .psum{font-size:12.5px;margin-top:2px}.psum.bad{color:var(--bad)}
 @media (max-width:760px){.kv{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.who{display:none}}
@@ -230,7 +231,7 @@ const T = {
  save:["Сохранить","Save","Speichern","Zapisz","Guardar"],
  cancel:["Отмена","Cancel","Abbrechen","Anuluj","Cancelar"],
  invDate:["Дата сверки с реестром","Date verified against the registry","Datum des Registerabgleichs","Data weryfikacji z rejestrem","Fecha de verificación con el registro"],
- invExtract:["Выписка или иной документ (имя файла)","Registry extract or other document (file name)","Registerauszug oder anderer Nachweis (Dateiname)","Odpis z rejestru lub inny dokument (nazwa pliku)","Extracto registral u otro documento (nombre de archivo)"],
+ invExtract:["Выписка или иной документ","Registry extract or other document (file name)","Registerauszug oder anderer Nachweis (Dateiname)","Odpis z rejestru lub inny dokument (nazwa pliku)","Extracto registral u otro documento (nombre de archivo)"],
  invConfirm:["Сверено, изменений нет","Verified, no changes","Geprüft, keine Änderungen","Zweryfikowano, bez zmian","Verificado, sin cambios"],
  archReason:["Причина перевода в архив","Reason for archiving","Grund der Archivierung","Powód archiwizacji","Motivo del archivo"],
  archConfirm:["Перевести в архив","Archive record","Archivieren","Przenieś do archiwum","Archivar registro"],
@@ -471,6 +472,26 @@ const T = {
  a_create:["Создание записи","Record created","Datensatz angelegt","Utworzenie rekordu","Registro creado"],
  a_archive:["Перевод в архив","Archived","Archiviert","Archiwizacja","Archivado"],
  a_inventory:["Инвентаризация","Inventory check","Inventur","Inwentaryzacja","Inventario"],
+  a_doc_add:["Документ приложен","Document attached","Dokument angehängt","Dołączono dokument","Documento adjuntado"],
+  hist_doc:["Документ приложен","Document attached","Dokument angehängt","Dołączono dokument","Documento adjuntado"],
+  secDocs:["Документы","Documents","Dokumente","Dokumenty","Documentos"],
+  noDocs:["Документов нет.","No documents.","Keine Dokumente.","Brak dokumentów.","Sin documentos."],
+  docAdd:["Приложить документ","Attach a document","Dokument anhängen","Dołącz dokument","Adjuntar documento"],
+  docType:["Вид документа","Document type","Dokumentart","Rodzaj dokumentu","Tipo de documento"],
+  docSave:["Приложить","Attach","Anhängen","Dołącz","Adjuntar"],
+  dLease:["Договор аренды","Lease agreement","Mietvertrag","Umowa najmu","Contrato de arrendamiento"],
+  dCourt:["Судебный акт или иск","Court decision or claim","Gerichtsentscheidung oder Klage","Orzeczenie lub pozew","Resolución judicial o demanda"],
+  dExtract:["Выписка из реестра","Registry extract","Registerauszug","Odpis z rejestru","Nota registral"],
+  dTitle:["Правоустанавливающий документ","Title document","Eigentumsnachweis","Dokument własności","Título de propiedad"],
+  dOther:["Иной документ","Other document","Sonstiges Dokument","Inny dokument","Otro documento"],
+  attNote_dLease:["Арендатор и срок аренды","Tenant and lease term","Mieter und Mietdauer","Najemca i okres najmu","Arrendatario y plazo"],
+  attNote_dCourt:["Номер дела и суд","Case number and court","Aktenzeichen und Gericht","Sygnatura i sąd","Número de causa y tribunal"],
+  attPh_dLease:["Например: ТОО «Сапар Логистик», до 31.08.2029","E.g. Sapar Logistics LLP, until 31.08.2029","Z. B. Sapar Logistics LLP, bis 31.08.2029","Np. Sapar Logistics LLP, do 31.08.2029","P. ej.: Sapar Logistics LLP, hasta 31.08.2029"],
+  attPh_dCourt:["Например: № 2-1145/2026, Медеуский районный суд г. Алматы","E.g. No. 2-1145/2026, Medeu District Court, Almaty","Z. B. Nr. 2-1145/2026, Bezirksgericht Medeu, Almaty","Np. nr 2-1145/2026, Sąd Rejonowy Medeu, Ałmaty","P. ej.: n.º 2-1145/2026, Tribunal de Medeu, Almaty"],
+  attNeed:["Новый статус «{s}» требует документа.","The new status “{s}” requires a document.","Der neue Status „{s}“ erfordert ein Dokument.","Nowy status „{s}” wymaga dokumentu.","El nuevo estado «{s}» requiere un documento."],
+  attHint:["В прототипе файл не сохраняется, запоминаются имя и размер. В системе файл хранится зашифрованным, доступ — по правам на запись, каждое скачивание пишется в журнал.","The prototype keeps only the file name and size. In the system the file is stored encrypted, access follows the record's permissions and every download is logged.","Der Prototyp speichert nur Dateiname und Größe. Im System wird die Datei verschlüsselt gespeichert; Zugriff nach den Rechten am Datensatz, jeder Download wird protokolliert.","Prototyp zapamiętuje tylko nazwę i rozmiar pliku. W systemie plik jest szyfrowany, dostęp według uprawnień do rekordu, każde pobranie trafia do dziennika.","El prototipo solo guarda el nombre y el tamaño. En el sistema el archivo se cifra, el acceso sigue los permisos del registro y cada descarga queda registrada."],
+  v_att:["Приложите файл.","Attach the file.","Bitte Datei anhängen.","Dołącz plik.","Adjunte el archivo."],
+  docLbl:["Документ","Document","Dokument","Dokument","Documento"],
  a_export:["Выгрузка","Export","Export","Eksport","Exportación"],
  a_assign:["Закрепление записи","Record assigned","Datensatz zugewiesen","Przypisanie rekordu","Registro asignado"],
  a_settings:["Изменение настроек","Settings changed","Einstellungen geändert","Zmiana ustawień","Configuración modificada"],
@@ -791,6 +812,7 @@ RECS.forEach(r=>{ r.archived=false; r.archReason=""; r.history = IMP("2026-09-01
   if (r.f.city) NAMES["city:"+r.f.city] = r.f.cityName;
   if (r.f.region) NAMES["region:"+r.country+":"+r.f.region] = r.f.regionName; });
 /* правообладатели, участники и директора — списки [{id, sh}] (в базе это строки ownership_right, equity_stake, officer_position) */
+RECS.forEach(r=>{ r.docs = r.extract ? [{name:r.extract, size:0, dtype:"dExtract", ts:(r.checked||"2026-09-01")+"T09:00:00Z", by:"m.seidel"}] : []; });
 RECS.forEach(r=>{ const f = r.f;
   if (f.holder!=null) f.holder = JSON.stringify([{id:f.holder, sh:f.share||"100"}]);
   if (f.participant!=null) f.participant = JSON.stringify([{id:f.participant, sh:f.share||"100"}]);
@@ -838,6 +860,39 @@ const pids = v => plist(v).map(x=>x.id).filter(Boolean);
 function shPct(s){ s = String(s==null?"":s).replace(/,/g,".").replace(/[\s%]/g,""); if (!s) return NaN;
   const m = s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[2] ? +m[1]/+m[2]*100 : NaN; return /^\d+(\.\d+)?$/.test(s) ? +s : NaN; }
 const shSum = v => plist(v).reduce((a,x)=>a+(shPct(x.sh)||0),0);
+const DOC_REQ = {lease:"dLease", dispute:"dCourt"};
+const statusKey = kind => kind==="obj" ? "objStatus" : kind==="veh" ? "vehStatus" : null;
+const needDoc = (kind, d, prev) => { const k = statusKey(kind); if (!k || !d[k] || (prev && prev[k]===d[k])) return null; return DOC_REQ[d[k]] || null; };
+const fsize = n => n ? (n > 1048576 ? nf(n/1048576)+" MB" : Math.max(1, Math.round(n/1024))+" KB") : "";
+const docStr = x => `${t(x.dtype)}: ${x.name}${x.size ? " (" + fsize(x.size) + ")" : ""}${x.note ? " · " + x.note : ""}`;
+function attBox(kind, d, dt){
+  const k = statusKey(kind), a = S.p.att;
+  return `<div class="card" id="attcard"><div class="banner warn" style="margin:0 0 10px">${t("attNeed").replace("{s}", esc(dl(k, d[k])))}</div>
+    <label>${t(dt)} *</label><input type="file" id="attf" onchange="attPick(this)">
+    ${a ? `<div class="hint okc">✓ ${esc(a.name)} (${fsize(a.size)})</div>` : ""}
+    <label style="margin-top:10px">${t("attNote_"+dt)} *</label><input id="attn" placeholder="${t("attPh_"+dt)}" value="${esc(S.p.attNote||"")}" oninput="S.p.attNote=this.value">
+    <div class="hint">${t("attHint")}</div><div class="err" id="atterr"></div></div>`;
+}
+function attPick(el){ const f = el.files && el.files[0]; S.p.att = f ? {name:f.name, size:f.size} : null; render(); }
+function attCheck(dt){
+  if (!dt) return {};
+  const note = (S.p.attNote||"").trim(), b = $("#atterr");
+  const err = !S.p.att ? t("v_att") : note.length < 5 ? t("v_req") : null;
+  if (err){ if (b){ b.textContent = err; b.classList.add("on"); b.scrollIntoView({block:"center"}); } return null; }
+  return {doc: {name:S.p.att.name, size:S.p.att.size, dtype:dt, note}};
+}
+function docsHtml(r){
+  const can = canEdit(S.user, r);
+  return `<div class="card"><h2>${t("secDocs")}</h2>${r.docs.length ? `<div class="tw"><table class="docs"><tbody>${r.docs.slice().reverse().map(x=>`<tr><td class="sm">${esc(t(x.dtype))}</td><td>${esc(x.name)}${x.note ? `<div class="xs mut">${esc(x.note)}</div>` : ""}</td><td class="sm mut">${fsize(x.size)}</td><td class="sm mut" style="white-space:nowrap">${x.ts.slice(0,10)} · ${esc(un(USERS[x.by]))}</td></tr>`).join("")}</tbody></table></div>` : `<div class="mut sm">${t("noDocs")}</div>`}
+    ${can ? (S.p.docAdd ? `<div class="docrow"><select id="dct">${["dTitle","dExtract","dLease","dCourt","dOther"].map(k=>`<option value="${k}">${esc(t(k))}</option>`).join("")}</select><input type="file" id="dcf"><button class="pri sm" onclick="docAdd('${r.id}')">${t("docSave")}</button></div><div class="hint">${t("attHint")}</div><div class="err" id="dcerr"></div>`
+      : `<button class="sm" style="margin-top:10px" onclick="S.p.docAdd=true;render()">${t("docAdd")}</button>`) : ""}</div>`;
+}
+function docAdd(id){
+  const r = RECS.find(x=>x.id===id), f = $("#dcf").files[0], dt = $("#dct").value;
+  if (!f){ const e = $("#dcerr"); e.textContent = t("v_att"); e.classList.add("on"); return; }
+  const x = {name:f.name, size:f.size, dtype:dt, ts:nowIso(), by:S.user.login}; r.docs.push(x);
+  r.history.push({ts:x.ts, kind:"doc", by:S.user.login, txt:docStr(x)}); log("doc_add", id, {txt: docStr(x)}); S.p.docAdd = false; render();
+}
 const fmtSh = s => { const p = shPct(s); if (isNaN(p)) return String(s||""); return String(s).includes("/") ? `${s} (${nf(p)} %)` : nf(p)+" %"; };
 const ALL_KEYS = new Set();
 ["ent","obj"].forEach(k=>specFor(k).forEach(f=>ALL_KEYS.add(f.k)));
@@ -1242,8 +1297,9 @@ function scRecord(m){
      <div class="card"><h2>${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2><div class="xs mut" style="margin:-4px 0 8px">${t("ownNote")}</div>${kv(r, sec.own)}</div>
      <div class="card" id="invcard"><h2>${t("secCheck")}</h2>
        <div class="kv"><div>${t("lastChecked")}</div><div>${r.checked||t("never")} ${days(r.checked)>365?`<span class="pill review">${t("st_review")}</span>`:""}</div><div>${t("extract")}</div><div>${esc(r.extract||"—")}</div></div>
-       ${S.p.inv ? `<div class="grid2" style="margin-top:12px"><div><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"></div><div><label>${t("invExtract")}</label><input id="inve" placeholder="registry_extract.pdf"></div></div><div class="hint">${t("invHint")}</div><div class="err" id="inverr"></div>
+       ${S.p.inv ? `<div class="grid2" style="margin-top:12px"><div><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"></div><div><label>${t("invExtract")}</label><input type="file" id="inve"></div></div><div class="hint">${t("invHint")}</div><div class="err" id="inverr"></div>
          <div class="row" style="margin-top:10px"><button class="pri" onclick="doInventory('${r.id}')">${t("invConfirm")}</button><button onclick="S.p.inv=false;render()">${t("cancel")}</button></div>` : ""}</div>
+     ${docsHtml(r)}
      ${canAssign(u,r) ? `<div class="card"><div class="row"><label style="margin:0">${t("assignedTo")}</label>
         <select id="asg" style="max-width:300px"><option value="">${t("nobody")}</option>${ops.map(o=>`<option value="${o.login}" ${r.assigned.includes(o.login)?"selected":""}>${esc(un(o))}</option>`).join("")}</select>
         <button class="sm" onclick="doAssign('${r.id}')">${t("save")}</button></div></div>` : ""}
@@ -1260,10 +1316,10 @@ function histHtml(r){
 }
 function openInv(){ S.p.inv = true; render(); const c = $("#invcard"); if (c) c.scrollIntoView({block:"center", behavior:"smooth"}); const e = $("#inve"); if (e) setTimeout(()=>e.focus(), 300); }
 function doInventory(id){
-  const r = RECS.find(x=>x.id===id), d = $("#invd").value, e = $("#inve").value.trim(), er = $("#inverr");
-  const err = !d ? t("v_date") : (new Date(d) > new Date() ? t("v_future") : (e.length<4 ? t("v_req") : null));
+  const r = RECS.find(x=>x.id===id), d = $("#invd").value, fl = $("#inve").files[0], e = fl ? fl.name : "", er = $("#inverr");
+  const err = !d ? t("v_date") : (new Date(d) > new Date() ? t("v_future") : (!fl ? t("v_att") : null));
   if (err){ er.textContent = err; er.classList.add("on"); return; }
-  r.checked = d; r.extract = e; r.history.push({ts:nowIso(), kind:"inventory", by:S.user.login, txt:e});
+  r.checked = d; r.extract = e; r.docs.push({name:e, size:fl.size, dtype:"dExtract", ts:nowIso(), by:S.user.login}); r.history.push({ts:nowIso(), kind:"inventory", by:S.user.login, txt:e});
   log("inventory", id, {txt: d + " · " + e}); S.p.inv = false; render();
 }
 function doArchive(id){
@@ -1496,6 +1552,7 @@ function scWizard(m){
       <div class="err" id="errw${i}"></div></div>`;
   });
   const wplan = done ? planRoute(u, true, null, S.p.draft) : null;
+  const wdt = done ? needDoc(kind, S.p.draft, null) : null; if (wdt) h += attBox(kind, S.p.draft, wdt);
   if (done) h += routeBox(wplan, S.p.draft);
   h += `<div class="row" style="margin-top:14px"><button class="pri" ${done?"":"disabled"} onclick="submitCreate()">${wplan && wplan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button>
      <button onclick="go('records',{f:'${kind}'})">${t("cancel")}</button></div>`;
@@ -1514,9 +1571,10 @@ function routeBox(plan, after){
 function submitCreate(){
   const u = S.user, d = {...S.p.draft}, kind = S.p.kind, spec = specFor(kind, d);
   for (const [i,fd] of spec.entries()) if (validate(fd, d[fd.k], d)) { S.p.idx = i; return render(); }
+  const ac = attCheck(needDoc(kind, d, null)); if (!ac) return;
   const plan = planRoute(u, true, null, d);
   const chg = spec.map(fd=>[fd.k, "", d[fd.k]||""]).filter(c=>c[2]!=="");
-  const q = {id:"REQ-"+(++SEQ), type:"create", kind, recId:null, by:u.login, ts:nowIso(), div:divOf(d.country), country:d.country, chg, own:true,
+  const q = {id:"REQ-"+(++SEQ), type:"create", kind, recId:null, by:u.login, ts:nowIso(), div:divOf(d.country), country:d.country, chg, doc: ac.doc, own:true,
     names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
   if (q.stage==="apply"){ applyReq(q, []); return go("done",{kind:"applied", id:q.recId, rk:kind}); }
   REQS.push(q); log("request_submit", q.id, {req: t("reqCreate"), stage: q.stage});
@@ -1548,6 +1606,7 @@ function scEdit(m){
   const plan = changed.length ? planRoute(u, own, r, after) : null;
   if (changed.length) h += `<div class="card"><label>${t("basisLbl")}${own?" *":""}</label><textarea id="basis" placeholder="${t("basisPh")}" style="min-height:52px" oninput="S.p.basis=this.value">${esc(S.p.basis||"")}</textarea>
     <div class="hint">${t(own ? "basisHint" : "basisOpt")}</div><div class="err" id="basiserr"></div></div>`;
+  const edt = needDoc(r.kind, d, r.f); if (edt) h += attBox(r.kind, d, edt);
   if (plan) h += routeBox(plan, after);
   h += `<div class="row" style="margin-top:12px"><button class="pri" ${changed.length?"":"disabled"} onclick="submitEdit()">${plan && plan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button><button onclick="go('record',{id:'${r.id}'})">${t("cancel")}</button></div>`;
   m.innerHTML = h;
@@ -1557,11 +1616,12 @@ function submitEdit(){
   for (const [i,fd] of spec.entries()){ const e = validate(fd, d[fd.k], d); if (e){ render(); const b = $("#erre"+i); if (b){ b.textContent = e; b.classList.add("on"); b.scrollIntoView({block:"center"}); } return; } }
   const changed = spec.filter(fd => (d[fd.k]||"") !== (r.f[fd.k]||"")), own = changed.some(fd=>fd.own);
   const basis = (S.p.basis||"").trim();
+  const ac = attCheck(needDoc(r.kind, d, r.f)); if (!ac) return;
   if (own && basis.length < 5){ const b = $("#basiserr"); if (b){ b.textContent = t("v_basis"); b.classList.add("on"); b.scrollIntoView({block:"center"}); } return; }
   const after = {...r.f, ...Object.fromEntries(changed.map(fd=>[fd.k, d[fd.k]||""])), country:r.country};
   const plan = planRoute(u, own, r, after);
   const q = {id:"REQ-"+(++SEQ), type:"update", kind:r.kind, recId:r.id, by:u.login, ts:nowIso(), div:divOf(r.country), country:r.country,
-    chg: changed.map(fd=>[fd.k, r.f[fd.k]||"", d[fd.k]||""]), basis, own, names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
+    chg: changed.map(fd=>[fd.k, r.f[fd.k]||"", d[fd.k]||""]), basis, doc: ac.doc, own, names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
   if (q.stage==="apply"){ applyReq(q, []); return go("done",{kind:"applied", id:r.id, rk:r.kind}); }
   REQS.push(q); log("request_submit", q.id, {req: r.id, stage: q.stage, why: basis});
   go("done",{kind:"sent", who: stageWho(q), rk:r.kind});
@@ -1578,16 +1638,17 @@ function applyReq(q, approvers){
     const prefix = {ent:"ENT-", obj:"OBJ-", veh:"VEH-"}[q.kind], n = RECS.filter(r=>r.id.startsWith(prefix)).length + 1;
     const f = {}; q.chg.forEach(([k,,v])=>{ if (k!=="country") f[k] = PARTY_KEYS.includes(k) ? resolveL(v) : v; });
     if (f.city) f.cityName = q.names.cityName; if (f.region) f.regionName = q.names.regionName;
-    const r = {id: prefix + String(n).padStart(4,"0"), kind:q.kind, country:q.country, f, checked:today(), extract:"", assigned:[], archived:false, archReason:"",
+    const r = {id: prefix + String(n).padStart(4,"0"), kind:q.kind, country:q.country, f, checked:today(), extract:"", docs: q.doc ? [{...q.doc, ts:nowIso(), by:q.by}] : [], assigned:[], archived:false, archReason:"",
       history:[{ts:nowIso(), kind:"create", by:q.by, appr:approvers, coi:q.coi, chg:q.chg.filter(([k])=>k!=="country")}]};
     const author = USERS[q.by]; if (author && author.role==="operator") r.assigned = [author.login];
     RECS.push(r); q.recId = r.id; log("create", r.id, {chg: q.chg.filter(([k])=>k!=="country"), cc:q.country}, S.user);
   } else {
     const r = RECS.find(x=>x.id===q.recId);
     q.chg.forEach(([k,,v])=>{ r.f[k] = PARTY_KEYS.includes(k) ? resolveL(v) : v; });
+    if (q.doc) r.docs.push({...q.doc, ts:nowIso(), by:q.by});
     if (q.chg.some(c=>c[0]==="city")) r.f.cityName = q.names.cityName;
     if (q.chg.some(c=>c[0]==="region")) r.f.regionName = q.names.regionName;
-    r.history.push({ts:nowIso(), kind:"change", by:q.by, appr:approvers, coi:q.coi, chg:q.chg, txt:q.basis||""});
+    r.history.push({ts:nowIso(), kind:"change", by:q.by, appr:approvers, coi:q.coi, chg:q.chg, txt:[q.basis, q.doc ? docStr(q.doc) : ""].filter(Boolean).join(" · ")});
     log("apply", r.id, {chg:q.chg, cc:r.country}, S.user);
   }
   if (q.coi){
@@ -1626,6 +1687,7 @@ function reqCard(q, act){
       return `<div style="margin-bottom:3px">${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&!String(n).startsWith("NEW:")&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>${fd&&fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`; }).join("")}</div>
     ${q.type==="archive" ? `<div class="diff sm">${t("archReason")}: <span class="now">${esc(q.why)}</span></div>` : ""}
     ${q.basis ? `<div class="diff sm" style="margin-top:6px">${t("basisLbl")}: <span class="now">${esc(q.basis)}</span></div>` : ""}
+    ${q.doc ? `<div class="diff sm" style="margin-top:6px">${t("docLbl")}: <span class="now">${esc(docStr(q.doc))}</span></div>` : ""}
     ${rec && canSee(S.user,rec) && q.type!=="create" ? `<button class="linkbtn" onclick="S.p['rv_${q.id}']=!S.p['rv_${q.id}'];render()">${t(S.p["rv_"+q.id] ? "hideRec" : "showRec")}</button>
       ${S.p["rv_"+q.id] ? `<div class="recview"><div class="xs mut" style="margin:8px 0 4px">${t("curState")}</div>${(()=>{ const sc = sectionsFor(rec); const ch = new Set(q.chg.map(c=>c[0])); return `<div class="kv">${[...sc.main,...sc.addr,...sc.tech,...sc.own].map(fd=>`<div>${lbl(fd.k)}</div><div class="${ch.has(fd.k)?"chg":""}">${valHtml(rec,fd)}</div>`).join("")}</div>`; })()}</div>` : ""}` : ""}
     ${newCity ? `<div class="banner warn" style="margin-top:8px">${t("cityNewFlag")}</div>` : ""}
@@ -1663,7 +1725,7 @@ function scMine(m){
     const status = q.stage==="done" ? `<span class="pill done">${t("st_done")}</span>` : ["returned","closed"].includes(q.stage) ? `<span class="pill returned">${t("st_returned")}</span>` : `<span class="pill pending">${t("st_pending")} · ${esc(stageWho(q))}</span>`;
     return `<div class="card"><div class="row"><b>${esc(reqTitle(q)||"—")}</b><span class="pill">${t(q.type==="create"?"reqCreate":q.type==="archive"?"reqArchive":"reqUpdate")}</span><div class="sp"></div>${status}</div>
       <div class="xs mut" style="margin-top:3px">${q.id} · ${q.ts.slice(0,16).replace("T"," ")}${q.recId && RECS.find(x=>x.id===q.recId) && canSee(S.user, RECS.find(x=>x.id===q.recId)) ? ` · <a class="lnk" onclick="go('record',{id:'${q.recId}',back:'mine'})">${q.recId}</a>` : ""}</div>
-      <div class="diff sm" style="margin-top:8px">${q.chg.filter(([k])=>k!=="country").slice(0,6).map(([k,o,n])=>`${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>`).join("<br>")}${q.basis ? `<br>${t("basisLbl")}: <span class="now">${esc(q.basis)}</span>` : ""}</div>
+      <div class="diff sm" style="margin-top:8px">${q.chg.filter(([k])=>k!=="country").slice(0,6).map(([k,o,n])=>`${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>`).join("<br>")}${q.basis ? `<br>${t("basisLbl")}: <span class="now">${esc(q.basis)}</span>` : ""}${q.doc ? `<br>${t("docLbl")}: <span class="now">${esc(docStr(q.doc))}</span>` : ""}</div>
       ${q.dec.length ? `<div class="xs" style="margin-top:8px"><span class="mut">${t("decTitle")}:</span><br>${q.dec.map(d=>`${esc(un(USERS[d.by]))} — ${t(d.v==="ok"?"decOk":"decNo")} ${d.ts.slice(0,16).replace("T"," ")}${d.why ? " · «" + esc(d.why) + "»" : ""}`).join("<br>")}</div>` : ""}
       ${["returned","closed"].includes(q.stage) ? `<div class="banner bad">${t("returnedWith")}${esc(q.returnWhy)}</div>${q.stage==="returned"?`<button class="sm" onclick="fixReq('${q.id}')">${t("fix")}</button>`:""}` : ""}</div>`;
   }).join("") : `<div class="card mut">${t("emptyMine")}</div>`) + "</div>";
@@ -1813,7 +1875,8 @@ document.addEventListener("click", e=>{ if (!e.target.closest(".sugg") && !(e.ta
   log("view_list", "", null, U["d.seitova"], D+"07:41:20.000Z");
   const mk = (id, by, recId, chg, own, plan, stage, dec, ts, conflict) => {
     const r = RECS.find(x=>x.id===recId);
-    REQS.push({id, type:"update", kind:r.kind, recId, by, ts, basis: id==="REQ-4802" ? "Договор дарения 1/2 доли № 7-418 от 02.09.2026, выписка из реестра от 15.09.2026" : "", div:divOf(r.country), country:r.country, chg, own, names:{}, plan, conflict:!!conflict, coi:false, dec:dec||[], stage});
+    REQS.push({id, type:"update", kind:r.kind, recId, by, ts, basis: id==="REQ-4802" ? "Договор дарения 1/2 доли № 7-418 от 02.09.2026, выписка из реестра от 15.09.2026" : "",
+      doc: id==="REQ-4803" ? {name:"Договор аренды № 14-А от 01.09.2026.pdf", size:248113, dtype:"dLease", note:"ТОО «Сапар Логистик», до 31.08.2029"} : null, div:divOf(r.country), country:r.country, chg, own, names:{}, plan, conflict:!!conflict, coi:false, dec:dec||[], stage});
     log("request_submit", id, {req: recId, stage: plan[0]}, U[by], ts);
     (dec||[]).forEach(d=>log("request_approve", id, {req: recId, stage}, U[d.by], d.ts));
   };
