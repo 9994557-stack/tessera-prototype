@@ -51,6 +51,55 @@ h2{font-size:14px;font-weight:620;margin:0 0 8px}
 .langs button{border:none;background:transparent;border-radius:15px;padding:4px 10px;font-size:12px;color:var(--mut)}
 .langs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 #app{display:none;min-height:100%}
+#app.on{display:grid;grid-template-columns:248px minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:#e9e8e3;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;z-index:25}
+.brand{display:flex;align-items:center;gap:9px;padding:4px 10px 16px;font-size:15px}
+.mk{display:grid;grid-template-columns:9px 9px;gap:2px}.mk i{width:9px;height:9px;border-radius:2.5px;background:#2b2f33}.mk i:nth-child(2){background:#9db7c9}.mk i:nth-child(3){background:#a9c7b4}.mk i:nth-child(4){background:#e3cfa9}
+.snav{display:flex;flex-direction:column;gap:1px;flex:1}
+.snav .cap{font-size:11px;color:var(--mut);padding:14px 10px 4px;font-weight:600}
+.snav button{display:flex;align-items:center;gap:10px;border:none;background:none;text-align:left;padding:7px 10px;border-radius:7px;color:#4a5058;font-weight:500}
+.snav button svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.snav button:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+.snav button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.snav button.sub{padding-left:36px;font-weight:400;font-size:13px}
+.snav .bdg{margin-left:auto}
+.prof{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;position:relative}
+.prof>button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;text-align:left;padding:8px 10px;border-radius:8px}
+.prof>button:hover{background:rgba(255,255,255,.55)}
+.ava{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+.prof .nm{font-size:13px;font-weight:600;line-height:1.25}.prof .rl{font-size:11.5px;color:var(--mut);line-height:1.25}
+.profpop{position:absolute;bottom:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:12px;z-index:50}
+.profpop label{font-size:11.5px;color:var(--mut);margin-bottom:4px;display:block}
+.profpop .langs{margin:6px 0 10px;background:var(--bg);display:inline-flex}
+.mainw{min-width:0}
+.top .topin{max-width:1240px}
+.srch{display:flex;align-items:center;gap:10px;min-width:min(420px,100%);color:var(--mut);background:#fff;border-color:var(--line);text-align:left}
+.srch svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;flex:none}.srch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch kbd{white-space:nowrap;margin-left:auto;font:11px/1 inherit;border:1px solid var(--line);border-radius:4px;padding:3px 5px;background:var(--bg)}
+.burger{display:none;font-size:18px;padding:6px 10px}
+.createm{position:relative}
+#cmd .ov{position:fixed;inset:0;background:rgba(30,34,38,.28);z-index:60;display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+#cmd .box{width:min(620px,92vw);background:#fff;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.22);overflow:hidden}
+#cmd input{border:none;border-bottom:1px solid var(--line);border-radius:0;padding:15px 18px;font-size:16px;outline:none}
+#cmd .res{max-height:52vh;overflow:auto;padding:6px}
+#cmd .res .g{font-size:11px;color:var(--mut);padding:8px 10px 3px;font-weight:600}
+#cmd .res button{display:flex;gap:10px;align-items:baseline;width:100%;border:none;background:none;text-align:left;padding:8px 10px;border-radius:7px}
+#cmd .res button.on,#cmd .res button:hover{background:var(--waitbg)}
+#cmd .res .id{font-size:12px;color:var(--mut);min-width:74px}
+#cmd .foot{font-size:11.5px;color:var(--mut);padding:8px 14px;border-top:1px solid var(--line)}
+.hgreet{margin:6px 0 2px;font-size:24px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 22px}
+.task{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.task .n{font-size:28px;font-weight:650;line-height:1.1}.task .l{font-size:13px;color:var(--mut)}
+.task.hot{border-color:#d9c3a0;background:var(--warnbg)}.task.zero .n{color:#b8bcc1}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0 22px}
+.tile{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile:hover{border-color:var(--acc);box-shadow:0 4px 16px rgba(60,80,95,.08)}
+.tile .ic{width:36px;height:36px;border-radius:9px;background:var(--waitbg);display:flex;align-items:center;justify-content:center;flex:none}
+.tile .ic svg{width:18px;height:18px;stroke:var(--acc-d);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:14px;margin-bottom:2px;color:var(--ink)}.tile>span>span{font-size:12.5px;color:var(--mut);line-height:1.4}
+.h2s{font-size:15px;margin:4px 0 0}
+@media (max-width:900px){#app.on{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:260px;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.15)}body.sideopen .side{transform:none}.burger{display:inline-block}.srch{min-width:0;flex:1}}
 .top{position:sticky;top:0;z-index:20;background:rgba(241,240,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .topin{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nav{display:flex;gap:4px}
@@ -113,6 +162,26 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
 .sugg button:hover{background:var(--waitbg)}
 .sugg button span{display:block;font-size:11.5px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.recview{border:1px solid var(--line);border-radius:8px;padding:4px 12px 8px;margin-top:6px;background:#fbfbfa}.recview .chg{background:var(--warnbg);border-radius:4px}
+.docs td{padding:6px 8px}.docrow{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:center;margin-top:10px}@media (max-width:760px){.docrow{grid-template-columns:1fr}}
+.menu{position:relative}.menu>button{font-size:18px;line-height:1;padding:7px 12px}.menu>button.on{border-color:var(--acc)}
+.menupop{position:absolute;right:0;top:calc(100% + 4px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:6px;min-width:230px}
+.menupop button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}.menupop button:hover{background:var(--bg)}.menupop hr{border:none;border-top:1px solid var(--line);margin:4px 0}
+.recgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}.recside{position:sticky;top:70px}
+.kv1{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.kv1>span{color:var(--mut)}.kv1 b{font-weight:500;text-align:right;overflow-wrap:anywhere}
+.tcnt{font-size:11px;color:var(--mut);background:var(--bg2);border-radius:8px;padding:1px 6px;margin-left:4px}
+@media (max-width:1050px){.recgrid{grid-template-columns:minmax(0,1fr)}.recside{position:static;order:-1}}
+.wizgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.stepper{list-style:none;position:sticky;top:70px;display:flex;flex-direction:column;gap:2px}
+.stepper button{display:flex;gap:10px;align-items:center;width:100%;border:none;background:none;text-align:left;padding:7px 8px;border-radius:8px;color:var(--mut)}
+.stepper button:disabled{opacity:.6;cursor:default}
+.stepper i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid #c9cdd1;display:flex;align-items:center;justify-content:center;font-size:11.5px;flex:none;background:#fff}
+.stepper li.cur button{color:var(--ink);font-weight:600;background:#fff}.stepper li.cur i{border-color:var(--acc);color:var(--acc)}
+.stepper li.done i{background:var(--ok);border-color:var(--ok);color:#fff}.stepper li.done button{color:var(--ink)}
+.wizbar{position:sticky;bottom:0;z-index:15;display:flex;align-items:center;gap:8px;background:rgba(241,240,236,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);margin:18px -20px -80px;padding:12px 20px}
+@media (max-width:760px){.wizgrid{grid-template-columns:minmax(0,1fr)}.stepper{position:static;flex-direction:row;overflow-x:auto}.stepper span{display:none}.wizbar .bar,.wizbar .xs{display:none}}
+.prow{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.prow .pcol{flex:1;min-width:0}.prow .psh{width:120px;flex:none}.prow .ghost{flex:none;padding:8px 10px}
+.psum{font-size:12.5px;margin-top:2px}.psum.bad{color:var(--bad)}
 @media (max-width:760px){.kv{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.who{display:none}}
 </style>
 </head>
@@ -127,16 +196,22 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f6f8f9}
   <div class="langs" id="llang"></div>
 </div>
 <div id="app">
-  <div class="top"><div class="topin">
-    <div class="nav" id="nav"></div>
-    <div class="sp"></div>
-    <div id="demosw"></div>
-    <div class="langs" id="alang"></div>
-    <div class="who" id="who"></div>
-    <button class="ghost sm" id="out"></button>
-  </div></div>
-  <main id="main"></main>
+  <aside class="side" id="side">
+    <div class="brand"><span class="mk"><i></i><i></i><i></i><i></i></span><b>Tessera</b></div>
+    <nav class="snav" id="nav"></nav>
+    <div class="prof" id="prof"></div>
+  </aside>
+  <div class="mainw">
+    <div class="top"><div class="topin">
+      <button class="ghost burger" onclick="S.side=!S.side;document.body.classList.toggle('sideopen',S.side)" aria-label="menu">☰</button>
+      <button class="srch" id="srchbtn" onclick="openCmd()"></button>
+      <div class="sp"></div>
+      <div id="createbox"></div>
+    </div></div>
+    <main id="main"></main>
+  </div>
 </div>
+<div id="cmd"></div>
 <div id="wm"></div>
 <script>
 /* Прототип. Данные вымышленные, состояние только в памяти. Вход в демо: demo / demo.
@@ -150,6 +225,45 @@ const T = {
  errLock:["Вход временно недоступен. Обратитесь к администратору.","Sign-in is temporarily unavailable. Contact your administrator.","Anmeldung vorübergehend nicht möglich. Wenden Sie sich an Ihren Administrator.","Logowanie jest chwilowo niedostępne. Skontaktuj się z administratorem.","El acceso no está disponible temporalmente. Contacte con el administrador."],
  sessionEnded:["Сеанс завершён из-за бездействия","Session ended due to inactivity","Sitzung wegen Inaktivität beendet","Sesja zakończona z powodu braku aktywności","Sesión cerrada por inactividad"],
  nav_records:["Записи","Records","Datensätze","Rekordy","Registros"],
+ nav_home:["Главная","Home","Start","Start","Inicio"],
+ capRecords:["Реестр","Registry","Register","Rejestr","Registro"],
+ capWork:["Работа","Work","Arbeit","Praca","Trabajo"],
+ capControl:["Контроль","Control","Kontrolle","Kontrola","Control"],
+ allRecords:["Все записи","All records","Alle Datensätze","Wszystkie rekordy","Todos los registros"],
+ srchPh:["Поиск записи или действия…","Search records or actions…","Datensätze oder Aktionen suchen…","Szukaj rekordu lub działania…","Buscar registros o acciones…"],
+ createBtn:["Создать","Create","Neu","Utwórz","Crear"],
+ hello:["Добрый день","Good afternoon","Guten Tag","Dzień dobry","Buenas tardes"],
+ myTasks:["Мои задачи","My tasks","Meine Aufgaben","Moje zadania","Mis tareas"],
+ tApprove:["ждут моего решения","awaiting my decision","warten auf meine Entscheidung","czeka na moją decyzję","esperan mi decisión"],
+ tReturned:["возвращены на доработку","returned to me for rework","zur Überarbeitung zurück","zwrócone do poprawy","devueltas para corregir"],
+ tReview:["требуют сверки","need review","zur Prüfung fällig","do weryfikacji","por revisar"],
+ tPending:["мои заявки в работе","my requests in progress","meine Anträge in Bearbeitung","moje wnioski w toku","mis solicitudes en curso"],
+ whatDo:["Что нужно сделать?","What do you need to do?","Was möchten Sie tun?","Co chcesz zrobić?","¿Qué necesita hacer?"],
+ recent:["Недавно открытые","Recently opened","Zuletzt geöffnet","Ostatnio otwierane","Abiertos recientemente"],
+ noRecent:["Здесь появятся записи, которые вы открывали.","Records you open will appear here.","Hier erscheinen geöffnete Datensätze.","Tu pojawią się otwierane rekordy.","Aquí aparecerán los registros que abra."],
+ c_ent:["Добавить юрлицо","Add a legal entity","Gesellschaft anlegen","Dodaj podmiot","Añadir sociedad"],
+ c_entD:["Компания, участники, директора","Company, shareholders, directors","Gesellschaft, Gesellschafter, Geschäftsführer","Spółka, wspólnicy, zarząd","Sociedad, socios, administradores"],
+ c_obj:["Добавить недвижимость","Add a property","Immobilie anlegen","Dodaj nieruchomość","Añadir inmueble"],
+ c_objD:["Здание, помещение, участок и правообладатели","Building, premises, land and owners","Gebäude, Räume, Grundstück und Eigentümer","Budynek, lokal, działka i właściciele","Edificio, local, terreno y titulares"],
+ c_veh:["Добавить транспорт","Add a vehicle","Fahrzeug anlegen","Dodaj pojazd","Añadir vehículo"],
+ c_vehD:["Автомобиль, яхта, самолёт","Car, yacht, aircraft","Auto, Yacht, Flugzeug","Samochód, jacht, samolot","Coche, yate, aeronave"],
+ c_review:["Сверить записи","Review records","Datensätze prüfen","Zweryfikuj rekordy","Revisar registros"],
+ c_reviewD:["Записи, которые не сверялись больше года","Records not verified for over a year","Seit über einem Jahr nicht geprüft","Niezweryfikowane od ponad roku","Sin verificar desde hace más de un año"],
+ c_approve:["Рассмотреть заявки","Review requests","Anträge prüfen","Rozpatrz wnioski","Revisar solicitudes"],
+ c_approveD:["Подтвердить или вернуть изменения","Approve or return changes","Änderungen freigeben oder zurückgeben","Zatwierdź lub zwróć zmiany","Aprobar o devolver cambios"],
+ c_mine:["Мои заявки","My requests","Meine Anträge","Moje wnioski","Mis solicitudes"],
+ c_mineD:["Статус поданных изменений","Status of submitted changes","Status eingereichter Änderungen","Status zgłoszonych zmian","Estado de los cambios enviados"],
+ c_find:["Найти запись","Find a record","Datensatz finden","Znajdź rekord","Buscar registro"],
+ c_findD:["По коду, названию, адресу, номеру","By code, name, address or number","Nach Code, Name, Adresse, Nummer","Po kodzie, nazwie, adresie, numerze","Por código, nombre, dirección o número"],
+ c_log:["Журнал действий","Audit log","Protokoll","Dziennik","Registro de actividad"],
+ c_logD:["Кто, что и когда делал","Who did what and when","Wer hat was wann getan","Kto, co i kiedy","Quién hizo qué y cuándo"],
+ c_users:["Пользователи и роли","Users and roles","Benutzer und Rollen","Użytkownicy i role","Usuarios y roles"],
+ c_usersD:["Учётные записи, роли, пароли","Accounts, roles, passwords","Konten, Rollen, Passwörter","Konta, role, hasła","Cuentas, roles, contraseñas"],
+ cmdGo:["Перейти","Go to","Gehe zu","Przejdź","Ir a"],
+ cmdRecs:["Записи","Records","Datensätze","Rekordy","Registros"],
+ cmdHint:["↑↓ — выбор · Enter — открыть · Esc — закрыть","↑↓ select · Enter open · Esc close","↑↓ wählen · Enter öffnen · Esc schließen","↑↓ wybór · Enter otwórz · Esc zamknij","↑↓ elegir · Enter abrir · Esc cerrar"],
+ cmdNone:["Ничего не найдено","Nothing found","Nichts gefunden","Nic nie znaleziono","Sin resultados"],
+ stFilter:["только требующие сверки","only needing review","nur prüfungsbedürftige","tylko do weryfikacji","solo por revisar"],
  nav_approve:["На подтверждение","Awaiting approval","Zur Freigabe","Do zatwierdzenia","Pendientes de aprobación"],
  nav_mine:["Мои заявки","My requests","Meine Anträge","Moje wnioski","Mis solicitudes"],
  nav_log:["Журнал","Audit log","Protokoll","Dziennik","Registro de actividad"],
@@ -178,6 +292,12 @@ const T = {
  colType:["Тип","Type","Art","Typ","Tipo"],
  colCountry:["Страна","Country","Land","Kraj","País"],
  colDiv:["Дивизион","Division","Division","Dywizja","División"],
+  divNone:["вне дивизионов — запись видят только администраторы","outside divisions — only administrators can see this record","außerhalb der Divisionen — nur Administratoren sehen diesen Datensatz","poza dywizjami — rekord widzą tylko administratorzy","fuera de divisiones — solo los administradores ven este registro"],
+  divAuto:["Дивизион определяется страной автоматически: {d}.","The division follows from the country automatically: {d}.","Die Division ergibt sich automatisch aus dem Land: {d}.","Dywizja wynika automatycznie z kraju: {d}.","La división se deriva automáticamente del país: {d}."],
+  divVeh:["Для транспорта — страна регистрации (флаг), а не место стоянки.","For vehicles, this is the country of registration (flag), not where it is kept.","Bei Fahrzeugen: Registrierungsland (Flagge), nicht der Standort.","Dla pojazdów — kraj rejestracji (bandera), a nie miejsce postoju.","Para vehículos, el país de matrícula (bandera), no donde se guarda."],
+  decTitle:["Решения по заявке","Decisions on the request","Entscheidungen zum Antrag","Decyzje we wniosku","Decisiones sobre la solicitud"],
+  decOk:["подтвердил(а)","approved","freigegeben","zatwierdził(a)","aprobó"],
+  decNo:["вернул(а)","returned","zurückgegeben","zwrócił(a)","devolvió"],
  colStatus:["Статус","Status","Status","Status","Estado"],
  colChecked:["Сверка","Verified","Geprüft","Weryfikacja","Verificado"],
  noRecords:["Записей нет.","No records.","Keine Datensätze.","Brak rekordów.","No hay registros."],
@@ -200,14 +320,17 @@ const T = {
  secAddr:["Адрес","Address","Adresse","Adres","Dirección"],
  secTech:["Технические данные","Technical data","Technische Daten","Dane techniczne","Datos técnicos"],
  secOwnEnt:["Участники и руководство","Shareholders and management","Gesellschafter und Geschäftsführung","Wspólnicy i zarząd","Socios y administración"],
- secOwn:["Правообладатель","Owner","Eigentümer","Właściciel","Titular"],
+ secOwn:["Владение","Ownership","Eigentum","Własność","Titularidad"],
  ownNote:["Изменения в этом блоке проходят дополнительное согласование.","Changes in this block require additional approval.","Änderungen in diesem Abschnitt erfordern eine zusätzliche Freigabe.","Zmiany w tej sekcji wymagają dodatkowego zatwierdzenia.","Los cambios en este bloque requieren una aprobación adicional."],
  secCheck:["Сверка","Verification","Prüfung","Weryfikacja","Verificación"],
  lastChecked:["Последняя сверка","Last verified","Zuletzt geprüft","Ostatnia weryfikacja","Última verificación"],
  extract:["Подтверждающий документ","Supporting document","Nachweis","Dokument potwierdzający","Documento justificativo"],
  never:["не проводилась","never","noch nie","nie przeprowadzono","nunca"],
  actEdit:["Актуализировать","Update","Aktualisieren","Aktualizuj","Actualizar"],
- actInventory:["Инвентаризация","Inventory check","Inventur","Inwentaryzacja","Inventario"],
+ actInventory:["Подтвердить актуальность","Confirm as current","Aktualität bestätigen","Potwierdź aktualność","Confirmar vigencia"],
+  reviewBanner:["Запись не сверялась больше года. Сверьте её с реестром: если всё верно, подтвердите актуальность без правок; если что-то изменилось, актуализируйте.","This record has not been verified for over a year. Check it against the registry: if everything is correct, confirm it as current without changes; if something has changed, update it.","Dieser Datensatz wurde seit über einem Jahr nicht geprüft. Gleichen Sie ihn mit dem Register ab: Stimmt alles, bestätigen Sie die Aktualität ohne Änderungen; hat sich etwas geändert, aktualisieren Sie ihn.","Rekord nie był weryfikowany od ponad roku. Porównaj go z rejestrem: jeśli wszystko się zgadza, potwierdź aktualność bez zmian; jeśli coś się zmieniło, zaktualizuj go.","Este registro no se verifica desde hace más de un año. Compárelo con el registro: si todo es correcto, confirme su vigencia sin cambios; si algo ha cambiado, actualícelo."],
+  invHint:["Подтверждение без правок вступает в силу сразу, согласование не нужно. Укажите дату сверки и документ, с которым сверялись.","A confirmation without changes takes effect immediately; no approval is needed. Enter the verification date and the document you checked against.","Eine Bestätigung ohne Änderungen gilt sofort, eine Freigabe ist nicht nötig. Geben Sie Prüfdatum und Nachweis an.","Potwierdzenie bez zmian obowiązuje od razu, bez zatwierdzania. Podaj datę weryfikacji i dokument, z którym porównano.","La confirmación sin cambios surte efecto de inmediato, sin aprobación. Indique la fecha y el documento cotejado."],
+  noChangesInv:["Ничего не изменилось? Подтвердите актуальность без правок","Nothing has changed? Confirm the record as current without edits","Nichts geändert? Aktualität ohne Änderungen bestätigen","Nic się nie zmieniło? Potwierdź aktualność bez zmian","¿No ha cambiado nada? Confirme la vigencia sin cambios"],
  actArchive:["В архив","Archive","Archivieren","Do archiwum","Archivar"],
  actExport:["Выгрузить","Export","Exportieren","Eksportuj","Exportar"],
  conflictBanner:["Вы указаны в этой записи стороной. Запись доступна вам только для просмотра, изменения по ней подтверждает администратор.","You are listed as a party in this record. It is read-only for you; changes to it are approved by an administrator.","Sie sind in diesem Datensatz als Partei eingetragen. Er ist für Sie schreibgeschützt; Änderungen gibt ein Administrator frei.","Jesteś wskazany w tym rekordzie jako strona. Rekord jest dla Ciebie tylko do odczytu, zmiany zatwierdza administrator.","Usted figura como parte en este registro. Es de solo lectura para usted; los cambios los aprueba un administrador."],
@@ -218,7 +341,7 @@ const T = {
  save:["Сохранить","Save","Speichern","Zapisz","Guardar"],
  cancel:["Отмена","Cancel","Abbrechen","Anuluj","Cancelar"],
  invDate:["Дата сверки с реестром","Date verified against the registry","Datum des Registerabgleichs","Data weryfikacji z rejestrem","Fecha de verificación con el registro"],
- invExtract:["Выписка или иной документ (имя файла)","Registry extract or other document (file name)","Registerauszug oder anderer Nachweis (Dateiname)","Odpis z rejestru lub inny dokument (nazwa pliku)","Extracto registral u otro documento (nombre de archivo)"],
+ invExtract:["Выписка или иной документ","Registry extract or other document (file name)","Registerauszug oder anderer Nachweis (Dateiname)","Odpis z rejestru lub inny dokument (nazwa pliku)","Extracto registral u otro documento (nombre de archivo)"],
  invConfirm:["Сверено, изменений нет","Verified, no changes","Geprüft, keine Änderungen","Zweryfikowano, bez zmian","Verificado, sin cambios"],
  archReason:["Причина перевода в архив","Reason for archiving","Grund der Archivierung","Powód archiwizacji","Motivo del archivo"],
  archConfirm:["Перевести в архив","Archive record","Archivieren","Przenieś do archiwum","Archivar registro"],
@@ -244,6 +367,9 @@ const T = {
  wizVeh:["Новое транспортное средство","New vehicle","Neues Fahrzeug","Nowy pojazd","Nuevo vehículo"],
  wizSub:["Следующее поле открывается после того, как предыдущее заполнено правильно.","The next field opens once the previous one is filled in correctly.","Das nächste Feld öffnet sich, sobald das vorherige korrekt ausgefüllt ist.","Kolejne pole otwiera się po poprawnym wypełnieniu poprzedniego.","El siguiente campo se abre cuando el anterior está bien rellenado."],
  step:["Поле","Field","Feld","Pole","Campo"],
+ wBack:["Назад","Back","Zurück","Wstecz","Atrás"],
+ wCheck:["Проверка и отправка","Review and submit","Prüfen und senden","Sprawdź i wyślij","Revisar y enviar"],
+ wStage:["Шаг","Step","Schritt","Krok","Paso"],
  of:["из","of","von","z","de"],
  skip:["Нет данных — пропустить","No data — skip","Keine Angabe — überspringen","Brak danych — pomiń","Sin datos — omitir"],
  submit:["Отправить на подтверждение","Submit for approval","Zur Freigabe senden","Wyślij do zatwierdzenia","Enviar para aprobación"],
@@ -278,6 +404,15 @@ const T = {
  editTitle:["Актуализация записи","Update record","Datensatz aktualisieren","Aktualizacja rekordu","Actualizar registro"],
  editSub:["Меняйте только то, что действительно изменилось.","Change only what has actually changed.","Ändern Sie nur, was sich tatsächlich geändert hat.","Zmieniaj tylko to, co rzeczywiście się zmieniło.","Cambie solo lo que realmente ha cambiado."],
  changesTitle:["Что изменится","What will change","Was sich ändert","Co się zmieni","Qué cambiará"],
+ basisLbl:["Основание изменения","Reason for the change","Grund der Änderung","Podstawa zmiany","Motivo del cambio"],
+  basisPh:["Например: договор купли-продажи № 12 от 05.11.2026, выписка из реестра от 20.11.2026","E.g. sale agreement No. 12 of 05.11.2026, registry extract of 20.11.2026","Z. B. Kaufvertrag Nr. 12 vom 05.11.2026, Registerauszug vom 20.11.2026","Np. umowa sprzedaży nr 12 z 05.11.2026, odpis z rejestru z 20.11.2026","P. ej.: contrato de compraventa n.º 12 de 05.11.2026, nota registral de 20.11.2026"],
+  basisHint:["Для изменения владения обязательно: проверяющий видит его в заявке.","Required for ownership changes: the approver sees it in the request.","Pflicht bei Eigentumsänderungen: der Prüfer sieht ihn im Antrag.","Obowiązkowe przy zmianie własności: zatwierdzający widzi to we wniosku.","Obligatorio en cambios de titularidad: el aprobador lo ve en la solicitud."],
+  basisOpt:["Необязательно, но помогает проверяющему.","Optional, but helps the approver.","Optional, hilft aber dem Prüfer.","Opcjonalnie, ale pomaga zatwierdzającemu.","Opcional, pero ayuda al aprobador."],
+  v_basis:["Укажите основание: документ, номер и дату.","State the reason: document, number and date.","Grund angeben: Dokument, Nummer und Datum.","Podaj podstawę: dokument, numer i datę.","Indique el motivo: documento, número y fecha."],
+  showRec:["Показать запись целиком","Show the full record","Ganzen Datensatz zeigen","Pokaż cały rekord","Mostrar el registro completo"],
+  hideRec:["Скрыть запись","Hide the record","Datensatz ausblenden","Ukryj rekord","Ocultar el registro"],
+  curState:["Текущее состояние записи (до изменения)","Current state of the record (before the change)","Aktueller Stand (vor der Änderung)","Obecny stan rekordu (przed zmianą)","Estado actual (antes del cambio)"],
+ moreActions:["Другие действия","More actions","Weitere Aktionen","Więcej działań","Más acciones"],
  noChanges:["Изменений нет.","Nothing has changed.","Keine Änderungen.","Brak zmian.","No hay cambios."],
  sentTitle:["Заявка отправлена","Request submitted","Antrag eingereicht","Wniosek wysłany","Solicitud enviada"],
  sentBody:["Заявка ушла: {who}. До подтверждения запись остаётся в прежнем виде.","Sent to: {who}. The record stays as it is until approved.","Gesendet an: {who}. Bis zur Freigabe bleibt der Datensatz unverändert.","Wysłano do: {who}. Do zatwierdzenia rekord pozostaje bez zmian.","Enviada a: {who}. El registro no cambia hasta su aprobación."],
@@ -373,9 +508,9 @@ const T = {
  f_taxNo:["Налоговый номер","Tax number","Steuernummer","Numer podatkowy","Número fiscal"],
  f_regDate:["Дата регистрации","Registration date","Eintragungsdatum","Data rejestracji","Fecha de registro"],
  f_entStatus:["Статус юрлица","Entity status","Status der Gesellschaft","Status podmiotu","Estado de la sociedad"],
- f_participant:["Участник","Shareholder","Gesellschafter","Wspólnik","Socio"],
+ f_participant:["Участники","Shareholders","Gesellschafter","Wspólnicy","Socios"],
  f_share:["Доля, %","Share, %","Anteil, %","Udział, %","Participación, %"],
- f_director:["Директор","Director","Geschäftsführer","Członek zarządu","Administrador"],
+ f_director:["Директора","Directors","Geschäftsführer","Członkowie zarządu","Administradores"],
  f_region:["Регион","Region","Region","Region","Región"],
  f_city:["Населённый пункт","City / town","Ort","Miejscowość","Localidad"],
  f_street:["Улица, дом, помещение","Street, building, unit","Straße, Hausnummer, Einheit","Ulica, numer, lokal","Calle, número, local"],
@@ -386,7 +521,21 @@ const T = {
  f_area:["Площадь — число","Area — number only","Fläche — nur Zahl","Powierzchnia — liczba","Superficie — solo número"],
  f_areaUnit:["Единица площади","Area unit","Flächeneinheit","Jednostka powierzchni","Unidad de superficie"],
  f_objStatus:["Статус объекта","Property status","Status der Immobilie","Status nieruchomości","Estado del inmueble"],
- f_holder:["Правообладатель","Owner","Eigentümer","Właściciel","Titular"],
+ f_holder:["Правообладатели","Owners","Eigentümer","Właściciele","Titulares"],
+  h_owners:["Укажите всех правообладателей и их доли. Доля — в процентах (50) или дробью (1/3). Если часть принадлежит лицу вне базы, сумма может быть меньше 100.","List every owner with their share, in percent (50) or as a fraction (1/3). If part belongs to someone outside the database, the total may be below 100.","Alle Eigentümer mit Anteil angeben, in Prozent (50) oder als Bruch (1/3). Gehört ein Teil jemandem außerhalb der Datenbank, darf die Summe unter 100 liegen.","Podaj wszystkich właścicieli i ich udziały, w procentach (50) lub ułamkiem (1/3). Jeśli część należy do osoby spoza bazy, suma może być mniejsza niż 100.","Indique todos los titulares y sus cuotas, en porcentaje (50) o fracción (1/3). Si una parte pertenece a alguien fuera de la base, el total puede ser inferior a 100."],
+  h_members:["Укажите всех участников и их доли. Сумма долей должна быть ровно 100 %.","List every shareholder with their share. Shares must add up to exactly 100%.","Alle Gesellschafter mit Anteil angeben. Die Anteile müssen genau 100 % ergeben.","Podaj wszystkich wspólników i ich udziały. Suma musi wynosić dokładnie 100%.","Indique todos los socios y sus participaciones. Deben sumar exactamente el 100 %."],
+  h_directors:["Укажите всех лиц с полномочиями руководителя.","List everyone with management authority.","Alle Personen mit Geschäftsführungsbefugnis angeben.","Podaj wszystkie osoby uprawnione do reprezentacji.","Indique a todas las personas con facultades de administración."],
+  addOwner:["+ Добавить правообладателя","+ Add owner","+ Eigentümer hinzufügen","+ Dodaj właściciela","+ Añadir titular"],
+  addMember:["+ Добавить участника","+ Add shareholder","+ Gesellschafter hinzufügen","+ Dodaj wspólnika","+ Añadir socio"],
+  addDirector:["+ Добавить директора","+ Add director","+ Geschäftsführer hinzufügen","+ Dodaj członka zarządu","+ Añadir administrador"],
+  rowDel:["Убрать строку","Remove row","Zeile entfernen","Usuń wiersz","Quitar fila"],
+  shPh:["доля, %","share, %","Anteil, %","udział, %","cuota, %"],
+  shTotal:["Итого","Total","Summe","Razem","Total"],
+  shRest:["вне базы","outside the database","außerhalb der Datenbank","poza bazą","fuera de la base"],
+  pNext:["Далее","Next","Weiter","Dalej","Siguiente"],
+  v_dup:["Одно и то же лицо указано дважды.","The same person is listed twice.","Dieselbe Person ist doppelt angegeben.","Ta sama osoba występuje dwa razy.","La misma persona figura dos veces."],
+  v_sum100:["Сумма долей участников должна быть 100 %, сейчас {s} %.","Shareholdings must total 100%; now {s}%.","Die Anteile müssen 100 % ergeben, derzeit {s} %.","Suma udziałów musi wynosić 100%, teraz {s}%.","Las participaciones deben sumar el 100 %; ahora {s} %."],
+  v_sumOver:["Сумма долей больше 100 %: {s} %.","Shares exceed 100%: {s}%.","Anteile über 100 %: {s} %.","Suma udziałów przekracza 100%: {s}%.","Las cuotas superan el 100 %: {s} %."],
  f_vehType:["Вид транспортного средства","Vehicle type","Fahrzeugart","Rodzaj pojazdu","Tipo de vehículo"],
  f_make:["Марка / производитель","Make / manufacturer","Marke / Hersteller","Marka / producent","Marca / fabricante"],
  f_model:["Модель","Model","Modell","Model","Modelo"],
@@ -437,6 +586,26 @@ const T = {
  a_create:["Создание записи","Record created","Datensatz angelegt","Utworzenie rekordu","Registro creado"],
  a_archive:["Перевод в архив","Archived","Archiviert","Archiwizacja","Archivado"],
  a_inventory:["Инвентаризация","Inventory check","Inventur","Inwentaryzacja","Inventario"],
+  a_doc_add:["Документ приложен","Document attached","Dokument angehängt","Dołączono dokument","Documento adjuntado"],
+  hist_doc:["Документ приложен","Document attached","Dokument angehängt","Dołączono dokument","Documento adjuntado"],
+  secDocs:["Документы","Documents","Dokumente","Dokumenty","Documentos"],
+  noDocs:["Документов нет.","No documents.","Keine Dokumente.","Brak dokumentów.","Sin documentos."],
+  docAdd:["Приложить документ","Attach a document","Dokument anhängen","Dołącz dokument","Adjuntar documento"],
+  docType:["Вид документа","Document type","Dokumentart","Rodzaj dokumentu","Tipo de documento"],
+  docSave:["Приложить","Attach","Anhängen","Dołącz","Adjuntar"],
+  dLease:["Договор аренды","Lease agreement","Mietvertrag","Umowa najmu","Contrato de arrendamiento"],
+  dCourt:["Судебный акт или иск","Court decision or claim","Gerichtsentscheidung oder Klage","Orzeczenie lub pozew","Resolución judicial o demanda"],
+  dExtract:["Выписка из реестра","Registry extract","Registerauszug","Odpis z rejestru","Nota registral"],
+  dTitle:["Правоустанавливающий документ","Title document","Eigentumsnachweis","Dokument własności","Título de propiedad"],
+  dOther:["Иной документ","Other document","Sonstiges Dokument","Inny dokument","Otro documento"],
+  attNote_dLease:["Арендатор и срок аренды","Tenant and lease term","Mieter und Mietdauer","Najemca i okres najmu","Arrendatario y plazo"],
+  attNote_dCourt:["Номер дела и суд","Case number and court","Aktenzeichen und Gericht","Sygnatura i sąd","Número de causa y tribunal"],
+  attPh_dLease:["Например: ТОО «Сапар Логистик», до 31.08.2029","E.g. Sapar Logistics LLP, until 31.08.2029","Z. B. Sapar Logistics LLP, bis 31.08.2029","Np. Sapar Logistics LLP, do 31.08.2029","P. ej.: Sapar Logistics LLP, hasta 31.08.2029"],
+  attPh_dCourt:["Например: № 2-1145/2026, Медеуский районный суд г. Алматы","E.g. No. 2-1145/2026, Medeu District Court, Almaty","Z. B. Nr. 2-1145/2026, Bezirksgericht Medeu, Almaty","Np. nr 2-1145/2026, Sąd Rejonowy Medeu, Ałmaty","P. ej.: n.º 2-1145/2026, Tribunal de Medeu, Almaty"],
+  attNeed:["Новый статус «{s}» требует документа.","The new status “{s}” requires a document.","Der neue Status „{s}“ erfordert ein Dokument.","Nowy status „{s}” wymaga dokumentu.","El nuevo estado «{s}» requiere un documento."],
+  attHint:["В прототипе файл не сохраняется, запоминаются имя и размер. В системе файл хранится зашифрованным, доступ — по правам на запись, каждое скачивание пишется в журнал.","The prototype keeps only the file name and size. In the system the file is stored encrypted, access follows the record's permissions and every download is logged.","Der Prototyp speichert nur Dateiname und Größe. Im System wird die Datei verschlüsselt gespeichert; Zugriff nach den Rechten am Datensatz, jeder Download wird protokolliert.","Prototyp zapamiętuje tylko nazwę i rozmiar pliku. W systemie plik jest szyfrowany, dostęp według uprawnień do rekordu, każde pobranie trafia do dziennika.","El prototipo solo guarda el nombre y el tamaño. En el sistema el archivo se cifra, el acceso sigue los permisos del registro y cada descarga queda registrada."],
+  v_att:["Приложите файл.","Attach the file.","Bitte Datei anhängen.","Dołącz plik.","Adjunte el archivo."],
+  docLbl:["Документ","Document","Dokument","Dokument","Documento"],
  a_export:["Выгрузка","Export","Export","Eksport","Exportación"],
  a_assign:["Закрепление записи","Record assigned","Datensatz zugewiesen","Przypisanie rekordu","Registro asignado"],
  a_settings:["Изменение настроек","Settings changed","Einstellungen geändert","Zmiana ustawień","Configuración modificada"],
@@ -756,17 +925,26 @@ const RECS = [{"id": "ENT-0001", "kind": "ent", "country": "KZ", "f": {"legalFor
 RECS.forEach(r=>{ r.archived=false; r.archReason=""; r.history = IMP("2026-09-01");
   if (r.f.city) NAMES["city:"+r.f.city] = r.f.cityName;
   if (r.f.region) NAMES["region:"+r.country+":"+r.f.region] = r.f.regionName; });
+/* правообладатели, участники и директора — списки [{id, sh}] (в базе это строки ownership_right, equity_stake, officer_position) */
+RECS.forEach(r=>{ r.docs = r.extract ? [{name:r.extract, size:0, dtype:"dExtract", ts:(r.checked||"2026-09-01")+"T09:00:00Z", by:"m.seidel"}] : []; });
+RECS.forEach(r=>{ const f = r.f;
+  if (f.holder!=null) f.holder = JSON.stringify([{id:f.holder, sh:f.share||"100"}]);
+  if (f.participant!=null) f.participant = JSON.stringify([{id:f.participant, sh:f.share||"100"}]);
+  if (f.director!=null) f.director = JSON.stringify([{id:f.director}]);
+  delete f.share; });
+[["ENT-0004","participant",[{id:"PER-0006",sh:"60"},{id:"PER-0004",sh:"40"}]], ["ENT-0004","director",[{id:"PER-0006"},{id:"PER-0004"}]],
+ ["OBJ-0004","holder",[{id:"PER-0001",sh:"1/2"},{id:"PER-0003",sh:"1/2"}]]].forEach(([id,k,v])=>{ const r = RECS.find(x=>x.id===id); if (r) r.f[k] = JSON.stringify(v); });
 
 /* ============ описание полей по видам записей ============ */
 const ADDR = [{k:"region",type:"region",g:"addr"},{k:"city",type:"city",g:"addr"},{k:"street",type:"txt",v:"addr",h:"h_street",g:"addr"},{k:"postal",type:"postal",g:"addr"}];
-const OWN_OBJ = [{k:"holder",type:"party",own:1},{k:"share",type:"txt",v:"share",own:1,h:"h_share"}];
+const OWN_OBJ = [{k:"holder",type:"parties",pt:"party",sh:1,own:1,h:"h_owners",add:"addOwner"}];
 function specFor(kind, d){
   d = d || {};
   if (kind==="ent") return [
     {k:"country",type:"country"}, {k:"legalForm",type:"sel",d:"legalForm"}, {k:"name",type:"txt",v:"req",h:"h_name"},
     {k:"nameLat",type:"txt",v:"latin"}, {k:"regNo",type:"txt",v:"regno"}, {k:"taxNo",type:"txt",v:"min"}, {k:"regDate",type:"date",v:"past"},
     ...ADDR, {k:"entStatus",type:"sel",d:"entStatus"},
-    {k:"participant",type:"party",own:1}, {k:"share",type:"txt",v:"share",own:1,h:"h_share"}, {k:"director",type:"person",own:1}];
+    {k:"participant",type:"parties",pt:"party",sh:1,full:1,own:1,h:"h_members",add:"addMember"}, {k:"director",type:"parties",pt:"person",own:1,h:"h_directors",add:"addDirector"}];
   if (kind==="obj") return [
     {k:"country",type:"country"}, ...ADDR, {k:"objType",type:"sel",d:"objType"}, {k:"objUse",type:"sel",d:"objUse",note:1},
     {k:"cad",type:"txt",v:"cad"}, {k:"area",type:"num",v:"num",unit:"areaUnit",max:5e7,h:"h_area",g:"tech"}, {k:"areaUnit",type:"unit",u:"area",g:"tech"},
@@ -791,6 +969,45 @@ function specFor(kind, d){
      {k:"mtow",type:"num",v:"num",unit:"massUnit",max:6e5,g:"tech"}, {k:"massUnit",type:"unit",u:"mass",g:"tech"}, ...tail];
 }
 const PARTY_KEYS = ["participant","director","holder"];
+const plist = v => { if (!v) return []; if (Array.isArray(v)) return v; try { const a = JSON.parse(v); return Array.isArray(a) ? a : []; } catch(e){ return [{id:String(v), sh:""}]; } };
+const pids = v => plist(v).map(x=>x.id).filter(Boolean);
+function shPct(s){ s = String(s==null?"":s).replace(/,/g,".").replace(/[\s%]/g,""); if (!s) return NaN;
+  const m = s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[2] ? +m[1]/+m[2]*100 : NaN; return /^\d+(\.\d+)?$/.test(s) ? +s : NaN; }
+const shSum = v => plist(v).reduce((a,x)=>a+(shPct(x.sh)||0),0);
+const DOC_REQ = {lease:"dLease", dispute:"dCourt"};
+const statusKey = kind => kind==="obj" ? "objStatus" : kind==="veh" ? "vehStatus" : null;
+const needDoc = (kind, d, prev) => { const k = statusKey(kind); if (!k || !d[k] || (prev && prev[k]===d[k])) return null; return DOC_REQ[d[k]] || null; };
+const fsize = n => n ? (n > 1048576 ? nf(n/1048576)+" MB" : Math.max(1, Math.round(n/1024))+" KB") : "";
+const docStr = x => `${t(x.dtype)}: ${x.name}${x.size ? " (" + fsize(x.size) + ")" : ""}${x.note ? " · " + x.note : ""}`;
+function attBox(kind, d, dt){
+  const k = statusKey(kind), a = S.p.att;
+  return `<div class="card" id="attcard"><div class="banner warn" style="margin:0 0 10px">${t("attNeed").replace("{s}", esc(dl(k, d[k])))}</div>
+    <label>${t(dt)} *</label><input type="file" id="attf" onchange="attPick(this)">
+    ${a ? `<div class="hint okc">✓ ${esc(a.name)} (${fsize(a.size)})</div>` : ""}
+    <label style="margin-top:10px">${t("attNote_"+dt)} *</label><input id="attn" placeholder="${t("attPh_"+dt)}" value="${esc(S.p.attNote||"")}" oninput="S.p.attNote=this.value">
+    <div class="hint">${t("attHint")}</div><div class="err" id="atterr"></div></div>`;
+}
+function attPick(el){ const f = el.files && el.files[0]; S.p.att = f ? {name:f.name, size:f.size} : null; render(); }
+function attCheck(dt){
+  if (!dt) return {};
+  const note = (S.p.attNote||"").trim(), b = $("#atterr");
+  const err = !S.p.att ? t("v_att") : note.length < 5 ? t("v_req") : null;
+  if (err){ if (b){ b.textContent = err; b.classList.add("on"); b.scrollIntoView({block:"center"}); } return null; }
+  return {doc: {name:S.p.att.name, size:S.p.att.size, dtype:dt, note}};
+}
+function docsHtml(r){
+  const can = canEdit(S.user, r);
+  return `<div class="card"><h2>${t("secDocs")}</h2>${r.docs.length ? `<div class="tw"><table class="docs"><tbody>${r.docs.slice().reverse().map(x=>`<tr><td class="sm">${esc(t(x.dtype))}</td><td>${esc(x.name)}${x.note ? `<div class="xs mut">${esc(x.note)}</div>` : ""}</td><td class="sm mut">${fsize(x.size)}</td><td class="sm mut" style="white-space:nowrap">${x.ts.slice(0,10)} · ${esc(un(USERS[x.by]))}</td></tr>`).join("")}</tbody></table></div>` : `<div class="mut sm">${t("noDocs")}</div>`}
+    ${can ? (S.p.docAdd ? `<div class="docrow"><select id="dct">${["dTitle","dExtract","dLease","dCourt","dOther"].map(k=>`<option value="${k}">${esc(t(k))}</option>`).join("")}</select><input type="file" id="dcf"><button class="pri sm" onclick="docAdd('${r.id}')">${t("docSave")}</button></div><div class="hint">${t("attHint")}</div><div class="err" id="dcerr"></div>`
+      : `<button class="sm" style="margin-top:10px" onclick="S.p.docAdd=true;render()">${t("docAdd")}</button>`) : ""}</div>`;
+}
+function docAdd(id){
+  const r = RECS.find(x=>x.id===id), f = $("#dcf").files[0], dt = $("#dct").value;
+  if (!f){ const e = $("#dcerr"); e.textContent = t("v_att"); e.classList.add("on"); return; }
+  const x = {name:f.name, size:f.size, dtype:dt, ts:nowIso(), by:S.user.login}; r.docs.push(x);
+  r.history.push({ts:x.ts, kind:"doc", by:S.user.login, txt:docStr(x)}); log("doc_add", id, {txt: docStr(x)}); S.p.docAdd = false; render();
+}
+const fmtSh = s => { const p = shPct(s); if (isNaN(p)) return String(s||""); return String(s).includes("/") ? `${s} (${nf(p)} %)` : nf(p)+" %"; };
 const ALL_KEYS = new Set();
 ["ent","obj"].forEach(k=>specFor(k).forEach(f=>ALL_KEYS.add(f.k)));
 ["car","yacht","ship","plane","special"].forEach(v=>specFor("veh",{vehType:v}).forEach(f=>ALL_KEYS.add(f.k)));
@@ -856,9 +1073,9 @@ function canSee(u, r){
   if (u.role==="operator") return divOf(r.country)===u.div && r.assigned.includes(u.login);
   return false;
 }
-const isParty = (u, r) => !!(u && u.personId && r && PARTY_KEYS.some(k => r.f[k]===u.personId));
+const isParty = (u, r) => !!(u && u.personId && r && PARTY_KEYS.some(k => pids(r.f[k]).includes(u.personId)));
 /* сторона записи — по текущей редакции или по новым значениям из заявки */
-const partyTo = (u, rec, after) => !!(u && u.personId && ((rec && isParty(u, rec)) || (after && PARTY_KEYS.some(k => after[k]===u.personId))));
+const partyTo = (u, rec, after) => !!(u && u.personId && ((rec && isParty(u, rec)) || (after && PARTY_KEYS.some(k => pids(after[k]).includes(u.personId)))));
 const STAGES = ["head","ctrl","admin"];
 const activeReq = r => REQS.find(q=>q.recId===r.id && STAGES.includes(q.stage));
 function recStatus(r){ if (r.archived) return "archived"; if (activeReq(r)) return "pending"; if (days(r.checked) > 365) return "review"; return "ok"; }
@@ -931,6 +1148,15 @@ function validate(fd, val, ctx){
   if (!v && fd.opt) return null;
   if (["country","sel","region","unit"].includes(fd.type)) return v ? null : t("v_pick");
   if (fd.type==="city") return v && (!v.startsWith("NEW:") || v.length>6) ? null : t("v_city");
+  if (fd.type==="parties"){
+    const L = plist(v); if (!L.length) return t("v_pick");
+    const seen = new Set();
+    for (const x of L){ const e = validate({type:fd.pt}, x.id, ctx); if (e) return e;
+      if (seen.has(x.id)) return t("v_dup"); seen.add(x.id);
+      if (fd.sh){ const p = shPct(x.sh); if (!(p>0 && p<=100)) return t("v_share"); } }
+    if (fd.sh){ const sm = shSum(v); if (sm > 100.005) return t("v_sumOver").replace("{s}", nf(sm)); if (fd.full && Math.abs(sm-100) > 0.005) return t("v_sum100").replace("{s}", nf(sm)); }
+    return null;
+  }
   if (fd.type==="party" || fd.type==="person"){
     if (!v) return t("v_pick");
     if (v.startsWith("NEW:")){ const [nm, dob] = v.slice(4).split("|"); if ((nm||"").trim().split(/\s+/).filter(w=>w.length>1).length<2) return t("v_person"); if (!dob) return t("v_dob"); if (new Date(dob) > new Date()) return t("v_future"); return null; }
@@ -973,7 +1199,7 @@ function fvRaw(k, val, cc){
   if (k==="country") return cn(val);
   if (k==="city") return cityName(val);
   if (k==="region") return regionName(cc, val);
-  if (PARTY_KEYS.includes(k)) return partyName(val);
+  if (PARTY_KEYS.includes(k)){ const L = plist(val); return L.length ? L.map(x=>partyName(x.id) + (x.sh ? " — " + fmtSh(x.sh) : "")).join("; ") : "—"; }
   if (k==="share") return val + " %";
   for (const g of ["legalForm","entStatus","objType","objUse","objStatus","vehType","vehStatus"]) if (k===g) return dl(g,val);
   const um = {areaUnit:"area",lengthUnit:"length",massUnit:"mass",powerUnit:"power",distUnit:"dist"}[k];
@@ -995,7 +1221,7 @@ const specUnitGroup = uk => ({areaUnit:"area",lengthUnit:"length",massUnit:"mass
 /* выбор лиц: только в пределах прав */
 function pickable(type){
   const vis = RECS.filter(r=>canSee(S.user,r)), ids = new Set();
-  vis.forEach(r=>PARTY_KEYS.forEach(k=>{ const v=r.f[k]; if (v && v.startsWith("PER-")) ids.add(v); }));
+  vis.forEach(r=>PARTY_KEYS.forEach(k=>pids(r.f[k]).forEach(v=>{ if (v.startsWith("PER-")) ids.add(v); })));
   const persons = [...ids].map(id=>({id, name:pn(id)})).sort((a,b)=>a.name.localeCompare(b.name));
   const ents = type==="party" ? vis.filter(r=>r.kind==="ent" && !r.archived).map(r=>({id:r.id, name:r.f.name})) : [];
   return {persons, ents};
@@ -1036,8 +1262,10 @@ function clearLogin(){ $("#lp").value = ""; $("#lu").value = ""; S.lmk = ""; S.b
 function enterAs(login){
   const u = USERS[login]; u.fails = 0; S.user = u; S.last = Date.now();
   log("login_ok", "", null, u);
-  S.scr = {operator:"records", head:"records", admin:"records", adminNoExport:"records", finAdmin:"records", it:"users"}[u.role];
-  S.p = {}; $("#login").style.display = "none"; $("#app").style.display = "block"; render();
+  S.scr = u.role==="it" ? "users" : "home"; S.recent = [];
+  S.p = {}; const r0 = parseRoute(location.hash);
+  if (r0 && !u.temp && navItems(u).includes(SECTION_OF[r0[0]] || r0[0])){ S.scr = r0[0]; S.p = r0[1]; }
+  $("#login").style.display = "none"; $("#app").style.display = ""; render(); setHash(S.scr, S.p);
 }
 function switchDemo(login){ if (S.user) log("logout", "", null); USERS[login].locked = false; enterAs(login); }
 function logout(reason){
@@ -1048,15 +1276,29 @@ function logout(reason){
 $("#lb").onclick = doLogin;
 $("#lp").addEventListener("keydown", e=>{ if (e.key==="Enter") doLogin(); });
 $("#lu").addEventListener("keydown", e=>{ if (e.key==="Enter") $("#lp").focus(); });
-$("#out").onclick = () => logout();
 ["click","keydown","mousemove"].forEach(ev => document.addEventListener(ev, () => { S.last = Date.now(); }, {passive:true}));
 setInterval(() => { if (S.user && Date.now()-S.last > TIMEOUT) logout("timeout"); }, 5000);
 
 /* ============ каркас и навигация ============ */
+const ICO = {
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ records:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ ent:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+ obj:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>',
+ veh:'<path d="M3 16l2-6h14l2 6v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
+ approve:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+ mine:'<path d="M4 4h16v12H8l-4 4z"/>',
+ notes:'<path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/>',
+ log:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2 .8 3 3 3 6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ review:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11l2 2 4-4"/>',
+ find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'};
+const svgI = k => `<svg viewBox="0 0 24 24">${ICO[k]||""}</svg>`;
 function navItems(u){
   const ctl = ["records","approve","mine","notes","log","users"];
-  return {operator:["records","mine"], head:["records","approve","mine"],
-    admin:[...ctl,"settings"], adminNoExport:ctl, finAdmin:ctl, it:["users"]}[u.role];
+  return {operator:["home","records","mine"], head:["home","records","approve","mine"],
+    admin:["home",...ctl,"settings"], adminNoExport:["home",...ctl], finAdmin:["home",...ctl], it:["users"]}[u.role];
 }
 function badge(k){
   const u = S.user;
@@ -1065,18 +1307,56 @@ function badge(k){
   if (k==="mine"){ const n = REQS.filter(q=>q.by===u.login && q.stage==="returned").length; return n ? `<span class="bdg bad">${n}</span>` : ""; }
   return "";
 }
-function go(scr, p){ S.scr = scr; S.p = p || {}; render(); window.scrollTo(0,0); }
-const SECTION_OF = {records:"records", record:"records", person:"records", wizard:"records", edit:"records", done:"records", approve:"approve", mine:"mine", notes:"notes", log:"log", settings:"settings", users:"users"};
+/* у каждого экрана свой адрес (#record-OBJ-0004): работают стрелки браузера и ссылки на запись */
+function routeKey(scr, p){
+  p = p || {};
+  if (["record","person","edit"].includes(scr) && p.id) return scr + "-" + p.id + (p.back ? "-from-" + p.back : "");
+  if (scr==="records") return "records" + (p.f && p.f!=="all" ? "-" + p.f : "") + (p.st==="review" ? "-review" : "");
+  if (scr==="wizard") return "new-" + (p.kind||"obj");
+  if (scr==="done") return "";
+  return scr;
+}
+function parseRoute(h){
+  h = (h||"").replace(/^#/, ""); if (!h) return null;
+  let m = h.match(/^(record|person|edit)-([A-Z]{3}-\d{4,})(?:-from-(approve|mine))?$/);
+  if (m) return [m[1], {id:m[2], back:m[3]}];
+  if ((m = h.match(/^records(?:-(ent|obj|veh))?(-review)?$/))) return ["records", {f:m[1]||"all", st:m[2]?"review":""}];
+  if ((m = h.match(/^new-(ent|obj|veh)$/))) return ["wizard", {kind:m[1]}];
+  if (/^(approve|mine|notes|log|settings|users|home)$/.test(h)) return [h, {}];
+  return null;
+}
+let skipHash = false;
+function setHash(scr, p){ const k = routeKey(scr, p); if (!k) return; try { if (location.hash.slice(1) !== k){ skipHash = true; location.hash = k; } } catch(e){} }
+window.addEventListener("hashchange", () => {
+  if (skipHash){ skipHash = false; return; }
+  if (!S.user || S.user.temp) return;
+  const r = parseRoute(location.hash); if (!r) return;
+  S.scr = r[0]; S.p = r[1]; render(); window.scrollTo(0,0);
+});
+function go(scr, p){ S.scr = scr; S.p = p || {}; render(); window.scrollTo(0,0); setHash(scr, S.p); }
+const SECTION_OF = {home:"home", records:"records", record:"records", person:"records", wizard:"records", edit:"records", done:"records", approve:"approve", mine:"mine", notes:"notes", log:"log", settings:"settings", users:"users"};
 function render(){
   const u = S.user; if (!u) return renderLogin();
   const sec = SECTION_OF[S.scr];
-  $("#nav").innerHTML = u.temp ? "" : navItems(u).map(k=>`<button class="${sec===k?"on":""}" onclick="go('${k}')">${t("nav_"+k)}${badge(k)}</button>`).join("");
-  $("#alang").innerHTML = langBtns();
-  $("#who").style.display = S.demo ? "none" : "";
-  $("#who").innerHTML = `<b>${esc(un(u))}</b>${esc(t("r_"+u.role))}${u.div ? " · " + esc(dn(u.div)) : ""}`;
-  $("#out").textContent = t("logout");
-  $("#demosw").innerHTML = S.demo ? `<label class="dsw"><span>${t("demoAs")}</span><select onchange="switchDemo(this.value)">${Object.values(USERS).map(x=>`<option value="${x.login}" ${x.login===u.login?"selected":""}>${esc(un(x))} · ${esc(t("r_"+x.role))}${x.div?" · "+esc(dn(x.div)):""}</option>`).join("")}</select></label>` : "";
-  const fn = u.temp ? scSetPw : {records:scRecords, record:scRecord, person:scPerson, wizard:scWizard, edit:scEdit, done:scDone, approve:scApprove, mine:scMine, notes:scNotes, log:scLog, settings:scSettings, users:scUsers}[S.scr];
+  $("#app").classList.add("on");
+  const items = u.temp ? [] : navItems(u), rk = S.scr==="records" ? (S.p.f||"all") : (["record","edit","wizard"].includes(S.scr) ? ((RECS.find(x=>x.id===S.p.id)||{}).kind || S.p.kind) : "");
+  const nb = (k, on, lbl, act, cls) => `<button class="${on?"on":""} ${cls||""}" onclick="${act};S.side=false;document.body.classList.remove('sideopen')">${svgI(k)}<span>${lbl}</span>${badge(k)}</button>`;
+  let nh = "";
+  if (items.includes("home")) nh += nb("home", sec==="home", t("nav_home"), "go('home')");
+  if (items.includes("records")) nh += `<div class="cap">${t("capRecords")}</div>` + nb("records", sec==="records" && (!rk || rk==="all"), t("allRecords"), "go('records')")
+     + ["ent","obj","veh"].map(k=>nb(k, sec==="records" && rk===k, t(kindTab(k)), `go('records',{f:'${k}'})`, "")).join("");
+  const work = ["approve","mine","notes"].filter(k=>items.includes(k)), ctrl = ["log","users","settings"].filter(k=>items.includes(k));
+  if (work.length) nh += `<div class="cap">${t("capWork")}</div>` + work.map(k=>nb(k, sec===k, t("nav_"+k), `go('${k}')`)).join("");
+  if (ctrl.length) nh += `<div class="cap">${t("capControl")}</div>` + ctrl.map(k=>nb(k, sec===k, t("nav_"+k), `go('${k}')`)).join("");
+  $("#nav").innerHTML = nh;
+  const ini = un(u).split(/\s+/).map(w=>w[0]).slice(0,2).join("");
+  $("#prof").innerHTML = `<button onclick="event.stopPropagation();S.prof=!S.prof;render()"><span class="ava">${esc(ini)}</span><span><span class="nm">${esc(un(u))}</span><br><span class="rl">${esc(t("r_"+u.role))}${u.div ? " · " + esc(dn(u.div)) : ""}</span></span></button>
+    ${S.prof ? `<div class="profpop" onclick="event.stopPropagation()">${S.demo ? `<label>${t("demoAs")}</label><select onchange="S.prof=false;switchDemo(this.value)">${Object.values(USERS).map(x=>`<option value="${x.login}" ${x.login===u.login?"selected":""}>${esc(un(x))} · ${esc(t("r_"+x.role))}</option>`).join("")}</select>` : ""}
+      <div class="langs" id="alang">${langBtns()}</div><br><button class="sm" onclick="S.prof=false;logout()">${t("logout")}</button></div>` : ""}`;
+  $("#srchbtn").innerHTML = u.temp ? "" : `${svgI("find")}<span>${t("srchPh")}</span><kbd>Ctrl K</kbd>`;
+  $("#srchbtn").style.visibility = u.temp ? "hidden" : "";
+  $("#createbox").innerHTML = !u.temp && canCreate(u) ? `<div class="createm menu"><button class="pri" onclick="event.stopPropagation();S.cm=!S.cm;render()">+ ${t("createBtn")}</button>${S.cm ? `<div class="menupop">${["ent","obj","veh"].map(k=>`<button onclick="S.cm=false;go('wizard',{kind:'${k}'})">${t("c_"+k)}</button>`).join("")}</div>` : ""}</div>` : "";
+  const fn = u.temp ? scSetPw : {home:scHome, records:scRecords, record:scRecord, person:scPerson, wizard:scWizard, edit:scEdit, done:scDone, approve:scApprove, mine:scMine, notes:scNotes, log:scLog, settings:scSettings, users:scUsers}[S.scr];
   $("#main").innerHTML = ""; fn($("#main"));
   watermark();
 }
@@ -1104,19 +1384,74 @@ function statusPill(r){
 
 /* ============ список ============ */
 let searchTimer = null;
+/* ============ главная: задачи, каталог действий, недавние ============ */
+function scHome(m){
+  const u = S.user, vis = RECS.filter(r=>canSee(u,r) && !r.archived), nav = navItems(u);
+  const nAppr = REQS.filter(q=>STAGES.includes(q.stage) && canAct(u,q)).length;
+  const nRet = REQS.filter(q=>q.by===u.login && q.stage==="returned").length;
+  const nRev = vis.filter(r=>recStatus(r)==="review").length;
+  const nPend = REQS.filter(q=>q.by===u.login && STAGES.includes(q.stage)).length;
+  const task = (n, l, act, hot) => `<button class="task ${n?(hot?"hot":""):"zero"}" onclick="${act}"><span class="n">${n}</span><span class="l">${t(l)}</span></button>`;
+  const tiles = [];
+  if (canCreate(u)) ["ent","obj","veh"].forEach(k=>tiles.push([k, "c_"+k, `go('wizard',{kind:'${k}'})`]));
+  if (nav.includes("approve")) tiles.push(["approve", "c_approve", "go('approve')"]);
+  tiles.push(["review", "c_review", "go('records',{st:'review'})"]);
+  tiles.push(["find", "c_find", "openCmd()"]);
+  if (nav.includes("mine")) tiles.push(["mine", "c_mine", "go('mine')"]);
+  if (nav.includes("log")) tiles.push(["log", "c_log", "go('log')"]);
+  if (nav.includes("users")) tiles.push(["users", "c_users", "go('users')"]);
+  const rec = (S.recent||[]).map(id=>RECS.find(r=>r.id===id)).filter(r=>r && canSee(u,r));
+  const h = new Date().getHours();
+  m.innerHTML = `<h1 class="hgreet">${t("hello")}, ${esc(un(u).split(" ")[0])}</h1><div class="sm mut">${esc(t("r_"+u.role))}${u.div ? " · " + esc(dn(u.div)) : ""}</div>
+    <div class="tasks">${nav.includes("approve") ? task(nAppr, "tApprove", "go('approve')", true) : ""}${nav.includes("mine") ? task(nRet, "tReturned", "go('mine')", true) + task(nPend, "tPending", "go('mine')") : ""}${task(nRev, "tReview", "go('records',{st:'review'})", true)}</div>
+    <h2 class="h2s">${t("whatDo")}</h2>
+    <div class="cat">${tiles.map(([ic, k, act])=>`<button class="tile" onclick="${act}"><span class="ic">${svgI(ic)}</span><span><b>${t(k)}</b><span>${t(k+"D")}</span></span></button>`).join("")}</div>
+    <h2 class="h2s">${t("recent")}</h2>
+    ${rec.length ? `<div class="tw" style="margin-top:10px"><table><tbody>${rec.map(r=>`<tr class="click" onclick="go('record',{id:'${r.id}'})"><td class="mut sm" style="width:90px">${r.id}</td><td>${esc(recTitle(r))}</td><td class="sm">${esc(kindLabel(r))}</td><td>${statusPill(r)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="mut sm" style="margin-top:8px">${t("noRecent")}</div>`}`;
+}
+/* ============ поиск и команды: Ctrl+K ============ */
+function cmdItems(q){
+  const u = S.user, ql = normS(q||""), out = [];
+  const nav = navItems(u).map(k=>({g:"cmdGo", id:"", label:t("nav_"+k), fn:()=>go(k)}));
+  const acts = canCreate(u) ? ["ent","obj","veh"].map(k=>({g:"createBtn", id:"", label:t("c_"+k), fn:()=>go('wizard',{kind:k})})) : [];
+  const recs = RECS.filter(r=>canSee(u,r)).filter(r=>!ql || normS(r.id+" "+recTitle(r)+" "+Object.values(r.f).join(" ")).includes(ql)).slice(0, ql ? 12 : 6)
+    .map(r=>({g:"cmdRecs", id:r.id, label:recTitle(r), fn:()=>go('record',{id:r.id})}));
+  const match = x => !ql || normS(x.label).includes(ql);
+  return [...recs, ...acts.filter(match), ...nav.filter(match)];
+}
+function openCmd(){ if (!S.user || S.user.temp) return; S.cmdQ = ""; S.cmdI = 0; drawCmd(); const i = $("#cmdq"); if (i) i.focus(); }
+function closeCmd(){ $("#cmd").innerHTML = ""; }
+function drawCmd(keepInput){
+  const items = cmdItems(S.cmdQ); S.cmdItems = items; if (S.cmdI >= items.length) S.cmdI = Math.max(0, items.length-1);
+  let g = "", res = "";
+  items.forEach((x,i)=>{ if (x.g!==g){ g = x.g; res += `<div class="g">${t(g)}</div>`; } res += `<button class="${i===S.cmdI?"on":""}" onmousedown="event.preventDefault();cmdRun(${i})">${x.id?`<span class="id">${x.id}</span>`:""}<span>${esc(x.label)}</span></button>`; });
+  if (!keepInput) $("#cmd").innerHTML = `<div class="ov" onmousedown="if(event.target===this)closeCmd()"><div class="box"><input id="cmdq" placeholder="${t("srchPh")}" autocomplete="off" oninput="S.cmdQ=this.value;S.cmdI=0;drawCmd(true)" onkeydown="cmdKey(event)"><div class="res" id="cmdres"></div><div class="foot">${t("cmdHint")}</div></div></div>`;
+  $("#cmdres").innerHTML = res || `<div class="mut sm" style="padding:12px">${t("cmdNone")}</div>`;
+  const on = $("#cmdres button.on"); if (on) on.scrollIntoView({block:"nearest"});
+}
+function cmdKey(e){
+  const n = (S.cmdItems||[]).length;
+  if (e.key==="ArrowDown"){ e.preventDefault(); S.cmdI = (S.cmdI+1) % Math.max(n,1); drawCmd(true); }
+  else if (e.key==="ArrowUp"){ e.preventDefault(); S.cmdI = (S.cmdI-1+n) % Math.max(n,1); drawCmd(true); }
+  else if (e.key==="Enter"){ e.preventDefault(); cmdRun(S.cmdI); }
+  else if (e.key==="Escape"){ closeCmd(); }
+}
+function cmdRun(i){ const x = (S.cmdItems||[])[i]; if (!x) return; closeCmd(); if (x.id) log("search", "", {q: S.cmdQ || x.id}); x.fn(); }
+document.addEventListener("keydown", e=>{ if ((e.ctrlKey||e.metaKey) && (e.key==="k"||e.key==="K"||e.code==="KeyK")){ e.preventDefault(); openCmd(); } else if (e.key==="/" && !/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))){ e.preventDefault(); openCmd(); } });
 function scRecords(m){
   const u = S.user, f = S.p.f || "all", q = S.p.q || "";
   if (!S.p.logged){ log("view_list", f==="all" ? "" : f, null); S.p.logged = true; }
   let rows = RECS.filter(r=>canSee(u,r));
   if (f!=="all") rows = rows.filter(r=>r.kind===f);
+  if (S.p.st) rows = rows.filter(r=>recStatus(r)===S.p.st);
   if (q){ const ql = normS(q); rows = rows.filter(r => normS(r.id+" "+Object.values(r.f).join(" ")).includes(ql)); }
   const admin = isAdmin(u);
-  const acts = (canCreate(u) ? `<span class="xs mut">${t("addNew")}:</span><button onclick="go('wizard',{kind:'ent'})">+ ${t("addEnt")}</button><button onclick="go('wizard',{kind:'obj'})">+ ${t("addObj")}</button><button onclick="go('wizard',{kind:'veh'})">+ ${t("addVeh")}</button>` : "")
-    + (canExport(u) ? `<div class="sp"></div><button onclick="exportCsv()">${t("exportCsv")}</button>` : "");
+  const acts = `<h1 style="margin:0">${t(f==="all" ? "allRecords" : kindTab(f))}</h1><div class="sp"></div>` + (canExport(u) ? `<button onclick="exportCsv()">${t("exportCsv")}</button>` : "");
   m.innerHTML = `${acts ? `<div class="row" style="margin:4px 0 14px">${acts}</div>` : ""}
    <div class="row" style="margin-bottom:12px">
-     <div class="seg">${["all","ent","obj","veh"].map(k=>`<button class="${f===k?"on":""}" onclick="go('records',{f:'${k}',q:S.p.q})">${t(k==="all"?"all":kindTab(k))}</button>`).join("")}</div>
-     <input id="sq" style="max-width:360px" placeholder="${t("searchPh")}" value="${esc(q)}"></div>
+     <div class="seg">${["all","ent","obj","veh"].map(k=>`<button class="${f===k?"on":""}" onclick="go('records',{f:'${k}',q:S.p.q,st:S.p.st})">${t(k==="all"?"all":kindTab(k))}</button>`).join("")}</div>
+     <input id="sq" style="max-width:360px" placeholder="${t("searchPh")}" value="${esc(q)}">
+     <label class="row sm" style="gap:6px;margin:0;cursor:pointer"><input type="checkbox" style="width:auto" ${S.p.st==="review"?"checked":""} onchange="go('records',{f:'${f}',q:S.p.q,st:this.checked?'review':''})"> ${t("stFilter")}</label></div>
    <div class="tw"><table><thead><tr><th>${t("colId")}</th><th>${t("colName")}</th><th>${t("colType")}</th><th>${t("colCountry")}</th>${admin?`<th>${t("colDiv")}</th>`:""}<th>${t("colStatus")}</th><th>${t("colChecked")}</th></tr></thead><tbody>
    ${rows.map(r=>`<tr class="click" onclick="go('record',{id:'${r.id}'})"><td class="mut sm">${r.id}</td><td>${esc(recTitle(r))}</td><td class="sm">${esc(kindLabel(r))}</td><td class="sm">${esc(cn(r.country))}</td>${admin?`<td class="sm mut">${esc(dn(divOf(r.country)))}</td>`:""}<td>${statusPill(r)}</td><td class="sm mut">${r.checked||"—"}</td></tr>`).join("") || `<tr><td colspan="7" class="mut">${t("noRecords")}</td></tr>`}
    </tbody></table></div>
@@ -1127,7 +1462,7 @@ function scRecords(m){
 }
 function exportCsv(){
   const rows = RECS.filter(r=>canSee(S.user,r)), keys = ["id","kind","country",...[...ALL_KEYS].filter(k=>k!=="country")];
-  const val = (r,k) => k==="id"?r.id : k==="kind"?r.kind : k==="country"?r.country : k==="city"?cityName(r.f.city) : k==="region"?regionName(r.country,r.f.region) : (r.f[k]||"");
+  const val = (r,k) => k==="id"?r.id : k==="kind"?r.kind : k==="country"?r.country : k==="city"?cityName(r.f.city) : k==="region"?regionName(r.country,r.f.region) : PARTY_KEYS.includes(k) ? fvRaw(k, r.f[k], r.country) : (r.f[k]||"");
   const csv = [keys.join(";"), ...rows.map(r=>keys.map(k=>`"${String(val(r,k)).replace(/"/g,'""')}"`).join(";"))].join("\n");
   log("export", "", {txt: rows.length + " rec."});
   try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"})); a.download = "export_"+today()+".csv"; a.click(); } catch(e){}
@@ -1140,15 +1475,20 @@ function sectionsFor(r){
   const main = spec.filter(f=>!f.own && !f.g), addr = spec.filter(f=>f.g==="addr"), tech = spec.filter(f=>f.g==="tech"), own = spec.filter(f=>f.own);
   return {main, addr, tech, own};
 }
+function partyLink(r, v){
+  if (!v) return "—";
+  if (v.startsWith("PER-")) return `<a class="lnk" onclick="go('person',{id:'${v}',from:'${r.id}'})">${esc(pn(v))}</a>`;
+  const er = RECS.find(x=>x.id===v);
+  return er && canSee(S.user,er) ? `<a class="lnk" onclick="go('record',{id:'${v}'})">${esc(er.f.name)}</a>` : esc(partyName(v));
+}
 function valHtml(r, fd){
   const u = S.user, v = r.f[fd.k];
   if (fd.type==="num") return esc(fvNum(r.f, fd));
   if (fd.k==="country") return esc(cn(r.country));
-  if ((fd.type==="party"||fd.type==="person") && v){
-    if (v.startsWith("PER-")) return `<a class="lnk" onclick="go('person',{id:'${v}',from:'${r.id}'})">${esc(pn(v))}</a>`;
-    const er = RECS.find(x=>x.id===v);
-    return er && canSee(u,er) ? `<a class="lnk" onclick="go('record',{id:'${v}'})">${esc(er.f.name)}</a>` : esc(partyName(v));
-  }
+  if (fd.type==="parties"){ const L = plist(v); if (!L.length) return "—"; const sm = shSum(v);
+    return L.map(x=>`<div>${partyLink(r, x.id)}${x.sh ? ` <span class="mut">— ${esc(fmtSh(x.sh))}</span>` : ""}</div>`).join("")
+      + (fd.sh && (L.length>1 || sm<99.995) ? `<div class="xs mut">${t("shTotal")}: ${nf(sm)} %${sm<99.995 ? ` · ${nf(100-sm)} % — ${t("shRest")}` : ""}</div>` : ""); }
+  if ((fd.type==="party"||fd.type==="person") && v) return partyLink(r, v);
   if (fd.k==="objUse" && v) return `${esc(dl("objUse",v))}<div class="xs mut">${esc(L5(USE_NOTE[v]))}</div>`;
   if (fd.k==="postal" && v){ const c = checkPostal(r.country, v); return esc(v) + (c.v==="unknown" ? ` <span class="pill review">?</span>` : ""); }
   return esc(fvRaw(fd.k, v, r.country));
@@ -1157,35 +1497,47 @@ const kv = (r, list) => `<div class="kv">${list.map(fd=>`<div>${lbl(fd.k)}</div>
 function scRecord(m){
   const u = S.user, r = RECS.find(x=>x.id===S.p.id);
   if (!r || !canSee(u,r)) { go(navItems(u)[0]); return; }
-  if (!S.p.logged){ log("view_record", r.id, null); S.p.logged = true; }
+  if (!S.p.logged){ log("view_record", r.id, null); S.p.logged = true; S.recent = [r.id, ...(S.recent||[]).filter(x=>x!==r.id)].slice(0,6); }
   const tab = S.p.tab || "info", party = isParty(u,r), st = recStatus(r), sec = sectionsFor(r);
   const ops = Object.values(USERS).filter(x=>x.role==="operator" && x.div===divOf(r.country));
+  const more = [canEdit(u,r) && !S.p.inv ? `<button onclick="S.p.menu=false;openInv()">${t("actInventory")}</button>` : "",
+       canExport(u) ? `<button onclick="S.p.menu=false;exportCsv()">${t("actExport")}</button>` : "",
+       canArchive(u,r) && !S.p.arch ? `<hr><button class="bad" onclick="S.p.menu=false;S.p.arch=true;render();setTimeout(()=>{const a=$('#archr'); if(a){a.scrollIntoView({block:'center'});a.focus();}},50)">${t("actArchive")}…</button>` : ""].filter(Boolean);
   const actions = `${canEdit(u,r) ? `<button class="pri" onclick="go('edit',{id:'${r.id}'})">${t("actEdit")}</button>` : ""}
-       ${canEdit(u,r) && !S.p.inv ? `<button onclick="S.p.inv=true;render()">${t("actInventory")}</button>` : ""}
-       ${canArchive(u,r) && !S.p.arch ? `<button class="bad" onclick="S.p.arch=true;render()">${t("actArchive")}</button>` : ""}
-       ${canExport(u) ? `<button onclick="exportCsv()">${t("actExport")}</button>` : ""}`;
-  m.innerHTML = crumbs([crumbRecords(), [t(kindTab(r.kind)), `go('records',{f:'${r.kind}'})`], [r.id,""]]) + `
+       ${more.length ? `<div class="menu"><button class="${S.p.menu?"on":""}" title="${t("moreActions")}" onclick="event.stopPropagation();S.p.menu=!S.p.menu;render()">⋯</button>${S.p.menu ? `<div class="menupop">${more.join("")}</div>` : ""}</div>` : ""}`;
+  const bk = S.p.back && ["approve","mine"].includes(S.p.back) ? [[t("nav_"+S.p.back), `go('${S.p.back}')`], [r.id,""]] : [crumbRecords(), [t(kindTab(r.kind)), `go('records',{f:'${r.kind}'})`], [r.id,""]];
+  m.innerHTML = crumbs(bk) + `
    <div class="row" style="margin-top:6px"><h1 style="margin:0">${esc(recTitle(r))}</h1>${statusPill(r)}<div class="sp"></div>${actions}</div>
-   <div class="sm mut">${r.id} · ${esc(kindLabel(r))} · ${esc(cn(r.country))}</div>
+   <div class="sm mut">${r.id} · ${esc(kindLabel(r))} · ${esc(cn(r.country))} · ${t("colDiv").toLowerCase()}: ${divOf(r.country)==="NONE" ? `<span class="wrn">${esc(t("divNone"))}</span>` : esc(dn(divOf(r.country)))}</div>
    ${party ? `<div class="banner warn">${t(u.role==="admin" ? "coiAdminBanner" : "conflictBanner")}</div>` : ""}
    ${r.archived ? `<div class="banner arc">${t("archivedBanner")}${esc(r.archReason)}</div>` : ""}
+   ${st==="review" ? `<div class="banner warn">${t("reviewBanner")}${canEdit(u,r) && !S.p.inv ? `<div class="row" style="margin-top:10px"><button class="pri sm" onclick="openInv()">${t("invConfirm")}</button><button class="sm" onclick="go('edit',{id:'${r.id}'})">${t("actEdit")}</button></div>` : ""}</div>` : ""}
    ${st==="pending" ? `<div class="banner info">${t("pendingBanner").replace("{who}", esc(stageWho(activeReq(r))))}</div>` : ""}
-   <div class="tabs"><button class="${tab==="info"?"on":""}" onclick="S.p.tab='info';render()">${t("tabInfo")}</button><button class="${tab==="hist"?"on":""}" onclick="S.p.tab='hist';render()">${t("tabHistory")}</button></div>
+   ${S.p.arch ? `<div class="card"><label>${t("archReason")}</label><textarea id="archr"></textarea><div class="err" id="archerr"></div>
+      <div class="row" style="margin-top:10px"><button class="bad" onclick="doArchive('${r.id}')">${t("archConfirm")}</button><button onclick="S.p.arch=false;render()">${t("cancel")}</button></div></div>` : ""}
+   <div class="recgrid"><div class="recmain">
+   <div class="tabs">${[["info","tabInfo",""],["own",r.kind==="ent"?"secOwnEnt":"secOwn",""],["docs","secDocs",r.docs.length],["hist","tabHistory",r.history.length]].map(([k,l,n])=>`<button class="${tab===k?"on":""}" onclick="S.p.tab='${k}';render()">${t(l)}${n?` <span class="tcnt">${n}</span>`:""}</button>`).join("")}</div>
    ${tab==="info" ? `
      <div class="card"><h2>${t("secMain")}</h2>${kv(r, sec.main)}</div>
      ${sec.addr.length ? `<div class="card"><h2>${t("secAddr")}</h2>${kv(r, sec.addr)}</div>` : ""}
-     ${sec.tech.length ? `<div class="card"><h2>${t("secTech")}</h2>${kv(r, sec.tech)}</div>` : ""}
-     <div class="card"><h2>${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2><div class="xs mut" style="margin:-4px 0 8px">${t("ownNote")}</div>${kv(r, sec.own)}</div>
-     <div class="card"><h2>${t("secCheck")}</h2>
-       <div class="kv"><div>${t("lastChecked")}</div><div>${r.checked||t("never")} ${days(r.checked)>365?`<span class="pill review">${t("st_review")}</span>`:""}</div><div>${t("extract")}</div><div>${esc(r.extract||"—")}</div></div>
-       ${S.p.inv ? `<div class="grid2" style="margin-top:12px"><div><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"></div><div><label>${t("invExtract")}</label><input id="inve" placeholder="registry_extract.pdf"></div></div><div class="err" id="inverr"></div>
-         <div class="row" style="margin-top:10px"><button class="pri" onclick="doInventory('${r.id}')">${t("invConfirm")}</button><button onclick="S.p.inv=false;render()">${t("cancel")}</button></div>` : ""}</div>
-     ${canAssign(u,r) ? `<div class="card"><div class="row"><label style="margin:0">${t("assignedTo")}</label>
-        <select id="asg" style="max-width:300px"><option value="">${t("nobody")}</option>${ops.map(o=>`<option value="${o.login}" ${r.assigned.includes(o.login)?"selected":""}>${esc(un(o))}</option>`).join("")}</select>
-        <button class="sm" onclick="doAssign('${r.id}')">${t("save")}</button></div></div>` : ""}
-     ${S.p.arch ? `<div class="card"><label>${t("archReason")}</label><textarea id="archr"></textarea><div class="err" id="archerr"></div>
-        <div class="row" style="margin-top:10px"><button class="bad" onclick="doArchive('${r.id}')">${t("archConfirm")}</button><button onclick="S.p.arch=false;render()">${t("cancel")}</button></div></div>` : ""}`
-   : histHtml(r)}`;
+     ${sec.tech.length ? `<div class="card"><h2>${t("secTech")}</h2>${kv(r, sec.tech)}</div>` : ""}`
+   : tab==="own" ? `<div class="card"><h2>${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2><div class="xs mut" style="margin:-4px 0 8px">${t("ownNote")}</div>${kv(r, sec.own)}</div>`
+   : tab==="docs" ? docsHtml(r)
+   : histHtml(r)}
+   </div>
+   <aside class="recside">
+     <div class="card" id="invcard"><div class="kv1"><span>${t("colStatus")}</span>${statusPill(r)}</div>
+       <div class="kv1"><span>${t("colDiv")}</span><b class="${divOf(r.country)==="NONE"?"wrn":""}">${esc(divOf(r.country)==="NONE" ? t("divNone") : dn(divOf(r.country)))}</b></div>
+       <div class="kv1"><span>${t("lastChecked")}</span><b>${r.checked||t("never")}</b></div>
+       <div class="kv1"><span>${t("extract")}</span><b>${esc(r.extract||"—")}</b></div>
+       ${S.p.inv ? `<div style="margin-top:10px"><label>${t("invDate")}</label><input type="date" id="invd" value="${today()}"><label style="margin-top:8px">${t("invExtract")}</label><input type="file" id="inve"><div class="hint">${t("invHint")}</div><div class="err" id="inverr"></div>
+         <div class="row" style="margin-top:10px"><button class="pri sm" onclick="doInventory('${r.id}')">${t("invConfirm")}</button><button class="sm" onclick="S.p.inv=false;render()">${t("cancel")}</button></div></div>`
+         : canEdit(u,r) && st!=="review" ? `<button class="sm" style="margin-top:10px;width:100%" onclick="openInv()">${t("actInventory")}</button>` : ""}</div>
+     <div class="card"><h2 style="font-size:13px">${t(r.kind==="ent"?"secOwnEnt":"secOwn")}</h2>${sec.own.map(fd=>`<div class="xs mut" style="margin-top:6px">${lbl(fd.k)}</div><div class="sm">${valHtml(r,fd)}</div>`).join("")}</div>
+     ${canAssign(u,r) ? `<div class="card"><label>${t("assignedTo")}</label>
+        <select id="asg"><option value="">${t("nobody")}</option>${ops.map(o=>`<option value="${o.login}" ${r.assigned.includes(o.login)?"selected":""}>${esc(un(o))}</option>`).join("")}</select>
+        <button class="sm" style="margin-top:8px" onclick="doAssign('${r.id}')">${t("save")}</button></div>` : ""}
+   </aside></div>`;
 }
 function histHtml(r){
   if (!r.history.length) return `<div class="mut">${t("noHistory")}</div>`;
@@ -1194,11 +1546,12 @@ function histHtml(r){
     ${h.txt ? `<div class="sm mut">${esc(h.txt)}</div>` : ""}</td>
     <td class="sm mut">${t("histBy")}: ${esc(un(USERS[h.by]))}${h.appr&&h.appr.length ? `<br>${t("histApproved")}: ${h.appr.map(a=>esc(un(USERS[a]))).join(", ")}` : ""}</td></tr>`).join("")}</tbody></table></div>`;
 }
+function openInv(){ S.p.inv = true; render(); const c = $("#invcard"); if (c) c.scrollIntoView({block:"center", behavior:"smooth"}); const e = $("#inve"); if (e) setTimeout(()=>e.focus(), 300); }
 function doInventory(id){
-  const r = RECS.find(x=>x.id===id), d = $("#invd").value, e = $("#inve").value.trim(), er = $("#inverr");
-  const err = !d ? t("v_date") : (new Date(d) > new Date() ? t("v_future") : (e.length<4 ? t("v_req") : null));
+  const r = RECS.find(x=>x.id===id), d = $("#invd").value, fl = $("#inve").files[0], e = fl ? fl.name : "", er = $("#inverr");
+  const err = !d ? t("v_date") : (new Date(d) > new Date() ? t("v_future") : (!fl ? t("v_att") : null));
   if (err){ er.textContent = err; er.classList.add("on"); return; }
-  r.checked = d; r.extract = e; r.history.push({ts:nowIso(), kind:"inventory", by:S.user.login, txt:e});
+  r.checked = d; r.extract = e; r.docs.push({name:e, size:fl.size, dtype:"dExtract", ts:nowIso(), by:S.user.login}); r.history.push({ts:nowIso(), kind:"inventory", by:S.user.login, txt:e});
   log("inventory", id, {txt: d + " · " + e}); S.p.inv = false; render();
 }
 function doArchive(id){
@@ -1220,7 +1573,8 @@ function doAssign(id){
 function scPerson(m){
   const u = S.user, id = S.p.id, p = PERSONS[id]; if (!p) return go("records");
   const links = [];
-  RECS.filter(r=>canSee(u,r)).forEach(r=>{ if (r.f.holder===id) links.push([r,"roleHolder"]); if (r.f.participant===id) links.push([r,"roleParticipant"]); if (r.f.director===id) links.push([r,"roleDirector"]); });
+  const ROLE_OF = {holder:"roleHolder", participant:"roleParticipant", director:"roleDirector"};
+  RECS.filter(r=>canSee(u,r)).forEach(r=>PARTY_KEYS.forEach(k=>{ if (pids(r.f[k]).includes(id)) links.push([r, ROLE_OF[k]]); }));
   if (!links.length) return go("records");
   if (!S.p.logged){ log("view_person", id, null); S.p.logged = true; }
   const from = S.p.from ? [[S.p.from, `go('record',{id:'${S.p.from}'})`]] : [];
@@ -1261,6 +1615,7 @@ function control(fd, i, mode, val){
     const st = val ? postalNote(cc, val) : "";
     return `<input id="${id}" value="${esc(val||"")}" oninput="postalLive('${mode}',${i})" onkeydown="if(event.key==='Enter'){event.preventDefault();commit('${mode}',${i},this.value)}" onblur="commit('${mode}',${i},this.value)"><div class="hint" id="pn${id}">${st || postalHint(cc)}</div>`;
   }
+  if (fd.type==="parties") return partiesCtl(fd, i, mode, val);
   if (fd.type==="party" || fd.type==="person"){
     const pk = pickable(fd.type), isNew = val && val.startsWith("NEW:");
     const known = pk.persons.some(p=>p.id===val) || pk.ents.some(e=>e.id===val);
@@ -1281,7 +1636,60 @@ function control(fd, i, mode, val){
   if (fd.type==="date") return `<input id="${id}" type="date" value="${esc(val||"")}" onchange="commit('${mode}',${i},this.value)">`;
   return `<input id="${id}" value="${esc(val||"")}" onblur="commit('${mode}',${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();commit('${mode}',${i},this.value)}">`;
 }
+/* список лиц: правообладатели, участники, директора */
+function partiesCtl(fd, i, mode, val){
+  const L = plist(val); if (!L.length) L.push({id:"", sh:""});
+  const pk = pickable(fd.pt), sm = shSum(JSON.stringify(L));
+  const rows = L.map((x, j)=>{
+    const id = mode+i+"_"+j, v = x.id||"", isNew = v.startsWith("NEW:"), pm = S.p["pm"+id] || "";
+    const known = pk.persons.some(p=>p.id===v) || pk.ents.some(e=>e.id===v);
+    const nv = S.p["pv"+id] || (isNew ? v.slice(4).split("|") : ["",""]);
+    const sel = `<select id="${id}" onchange="rowPick('${mode}',${i},${j},this.value)"><option value="">${t("pickParty")}</option>
+      ${pk.persons.map(p=>`<option value="${p.id}" ${p.id===v?"selected":""}>${esc(p.name)}</option>`).join("")}
+      ${pk.ents.length ? `<optgroup label="—">${pk.ents.map(e=>`<option value="${e.id}" ${e.id===v?"selected":""}>${esc(e.name)}</option>`).join("")}</optgroup>` : ""}
+      ${v && !known ? `<option value="${esc(v)}" ${pm?"":"selected"}>${esc(partyName(v))}</option>` : ""}
+      <option value="__find" ${pm==="find"?"selected":""}>${t("findPerson")}</option>
+      <option value="__new" ${pm==="new"?"selected":""}>${t("newPerson")}</option></select>`;
+    const sub = pm ? `<div class="grid2" style="margin-top:6px"><input id="${id}n" placeholder="${t("newPersonPh")}" value="${esc(nv[0]||"")}"><input id="${id}d" type="date" title="${t("dob")}" value="${esc(nv[1]||"")}"></div>
+      <div class="row" style="margin-top:6px"><button class="sm" onclick="rowPerson('${mode}',${i},${j})">${t(pm==="find"?"findBtn":"addBtn")}</button>
+      ${S.p["pr"+id]==="none" ? `<button class="sm" onclick="S.p['pm${id}']='new';S.p['pr${id}']='';render()">${t("findAddNew")}</button>` : ""}</div>
+      <div class="hint">${S.p["pr"+id]==="none" ? `<span class="wrn">${t("findNone")}</span>` : pm==="find" ? t("findHint") : t("dob")}</div>` : "";
+    return `<div class="prow"><div class="pcol">${sel}${sub}</div>
+      ${fd.sh ? `<input class="psh" id="${id}s" placeholder="${t("shPh")}" value="${esc(x.sh||"")}" onchange="rowSet('${mode}',${i},${j},'sh',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">` : ""}
+      ${L.length>1 ? `<button class="ghost" title="${t("rowDel")}" onclick="rowDel('${mode}',${i},${j})">✕</button>` : ""}</div>`;
+  }).join("");
+  const sumBad = fd.sh && (sm > 100.005 || (fd.full && Math.abs(sm-100) > 0.005));
+  return `${rows}<div class="row" style="margin-top:2px"><button class="sm" onclick="rowAdd('${mode}',${i})">${t(fd.add)}</button>
+      ${fd.sh ? `<span class="psum ${sumBad?"bad":"mut"}">${t("shTotal")}: ${nf(sm)} %</span>` : ""}
+      ${mode==="w" && i===S.p.idx ? `<div class="sp"></div><button class="pri sm" onclick="commit('w',${i},S.p.draft['${fd.k}'])">${t("pNext")} →</button>` : ""}</div>
+    <div class="hint">${t(fd.h)} ${t("newPersonHint")}</div>`;
+}
+function rowsOf(mode, i){ const fd = specOf(mode)[i]; const L = plist(S.p.draft[fd.k]).map(x=>({...x})); if (!L.length) L.push({id:"", sh:""}); return [fd, L]; }
+function rowSave(mode, i, fd, L){
+  S.p.draft[fd.k] = JSON.stringify(L.map(x=>fd.sh ? {id:x.id||"", sh:String(x.sh==null?"":x.sh).trim()} : {id:x.id||""}));
+  const b = $("#err"+mode+i); if (b) b.classList.remove("on"); render();
+}
+function rowSet(mode, i, j, key, v){ const [fd, L] = rowsOf(mode, i); L[j][key] = v; rowSave(mode, i, fd, L); }
+function rowAdd(mode, i){ const [fd, L] = rowsOf(mode, i); L.push(fd.sh ? {id:"", sh:""} : {id:""}); rowSave(mode, i, fd, L); }
+function rowDel(mode, i, j){ const [fd, L] = rowsOf(mode, i); L.splice(j, 1);
+  Object.keys(S.p).filter(k=>/^p[mrv]/.test(k) && k.endsWith(mode+i+"_"+j)).forEach(k=>delete S.p[k]); rowSave(mode, i, fd, L); }
+function rowPick(mode, i, j, v){
+  const id = mode+i+"_"+j; S.p["pr"+id] = "";
+  if (v==="__find" || v==="__new"){ S.p["pm"+id] = v.slice(2); render(); const n = $("#"+id+"n"); if (n) n.focus(); return; }
+  S.p["pm"+id] = ""; rowSet(mode, i, j, "id", v);
+}
+function rowPerson(mode, i, j){
+  const id = mode+i+"_"+j, [nm, dob] = personInputs(id), pm = S.p["pm"+id]; S.p["pv"+id] = [nm, dob];
+  const box = $("#err"+mode+i), fail = msg => { if (box){ box.textContent = msg; box.classList.add("on"); } };
+  const e = validate({type:"person"}, "NEW:" + nm + "|" + dob, {}); if (e) return fail(e);
+  const hit = lookupPerson(nm, dob);
+  if (pm==="find" || hit) log("person_lookup", "", {q: nm + " · " + dob + " → " + (hit || "—")});
+  if (hit){ S.p["pm"+id] = ""; S.p["pr"+id] = hit; return rowSet(mode, i, j, "id", hit); }
+  if (pm==="find"){ S.p["pr"+id] = "none"; return render(); }
+  S.p["pm"+id] = ""; rowSet(mode, i, j, "id", "NEW:" + nm + "|" + dob);
+}
 function hintFor(fd, cc){
+  if (fd.type==="country" && cc){ const dv = divOf(cc); return t("divAuto").replace("{d}", dv==="NONE" ? t("divNone") : dn(dv)) + (S.p.kind==="veh" ? " " + t("divVeh") : ""); }
   if (fd.v==="regno" && REG[cc]){ const m = REG[cc]; return t("fmtLabel") + ": " + (m[3] ? `${latin()?m[2]:m[1]} — ${m[3]} ${t("digits")}` : m[4]); }
   if (fd.v==="cad" && CAD[cc]) return t("fmtLabel") + ": " + CAD[cc][1];
   if (fd.v==="regmark" && AIRREG[cc]) return t("fmtLabel") + ": " + (cc==="US" ? "N12345" : AIRREG[cc].split("/")[0]+"-ABCD");
@@ -1364,21 +1772,30 @@ function scWizard(m){
   const spec = specFor(kind, S.p.draft), idx = S.p.idx, done = idx >= spec.length && (kind!=="veh" || S.p.draft.vehType);
   const pct = Math.round(Math.min(idx,spec.length)/spec.length*100);
   let h = crumbs([crumbRecords(kind), [t(kindTab(kind)), `go('records',{f:'${kind}'})`], [t("bc_new"),""]]) +
-    `<h1 style="margin-top:6px">${t(kind==="ent"?"wizEnt":kind==="obj"?"wizObj":"wizVeh")}</h1><div class="sm mut">${t("wizSub")}</div><div class="bar"><i style="width:${pct}%"></i></div>`;
+    `<h1 style="margin-top:6px">${t(kind==="ent"?"wizEnt":kind==="obj"?"wizObj":"wizVeh")}</h1><div class="sm mut">${t("wizSub")}</div>`;
+  const grpOf = fd => fd.own ? "secOwn" : fd.g==="addr" ? "secAddr" : fd.g==="tech" ? "secTech" : "secMain";
+  const groups = []; spec.forEach((fd,i)=>{ const g = grpOf(fd); let G = groups.find(x=>x.g===g); if (!G){ G = {g, first:i, last:i}; groups.push(G); } G.last = i; });
+  groups.push({g:"wCheck", first:spec.length, last:spec.length});
+  const curG = idx < spec.length ? grpOf(spec[idx]) : "wCheck";
+  const stepper = `<ol class="stepper">${groups.map((G,n)=>{ const st = G.g===curG ? "cur" : (idx > G.last ? "done" : "");
+    return `<li class="${st}"><button ${idx>=G.first?"":"disabled"} onclick="const e=document.getElementById('fld${G.first}')||document.getElementById('wend'); if(e) e.scrollIntoView({block:'center',behavior:'smooth'})"><i>${st==="done"?"✓":n+1}</i><span>${t(G.g==="secOwn" && kind==="ent" ? "secOwnEnt" : G.g)}</span></button></li>`; }).join("")}</ol>`;
+  h += `<div class="wizgrid">${stepper}<div class="wizbody">`;
   let ownShown = false;
   spec.forEach((fd,i)=>{
     if (fd.own && !ownShown){ h += `<div class="ownhdr">${t("ownSection")}</div>`; ownShown = true; }
     const state = i<idx ? "done" : i===idx ? "active" : "locked";
-    h += `<div class="fld ${state}"><span class="n">${t("step")} ${i+1} ${t("of")} ${spec.length}</span><label>${t("f_"+fd.k)}</label>
+    h += `<div class="fld ${state}" id="fld${i}"><span class="n">${t("step")} ${i+1} ${t("of")} ${spec.length}</span><label>${t("f_"+fd.k)}</label>
       ${state==="locked" ? `<input disabled>` : (S.p.loading && ["region","city","postal"].includes(fd.type) ? `<div class="mut sm">${t("loading")}</div>` : control(fd, i, "w", S.p.draft[fd.k]))}
-      ${state!=="locked" && !["party","person","postal","city"].includes(fd.type) && hintFor(fd, S.p.draft.country) ? `<div class="hint">${esc(hintFor(fd, S.p.draft.country))}</div>` : ""}
+      ${state!=="locked" && !["party","person","parties","postal","city"].includes(fd.type) && hintFor(fd, S.p.draft.country) ? `<div class="hint">${esc(hintFor(fd, S.p.draft.country))}</div>` : ""}
       ${state==="active" && fd.opt ? `<button class="linkbtn" onclick="skipField('w',${i})">${t("skip")}</button>` : ""}
       <div class="err" id="errw${i}"></div></div>`;
   });
   const wplan = done ? planRoute(u, true, null, S.p.draft) : null;
+  const wdt = done ? needDoc(kind, S.p.draft, null) : null; if (wdt) h += attBox(kind, S.p.draft, wdt);
   if (done) h += routeBox(wplan, S.p.draft);
-  h += `<div class="row" style="margin-top:14px"><button class="pri" ${done?"":"disabled"} onclick="submitCreate()">${wplan && wplan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button>
-     <button onclick="go('records',{f:'${kind}'})">${t("cancel")}</button></div>`;
+  h += `<div id="wend"></div></div></div><div class="wizbar"><button ${idx>0?"":"disabled"} onclick="S.p.idx=Math.max(0,S.p.idx-1);render();const e=document.getElementById('fld'+S.p.idx);if(e)e.scrollIntoView({block:'center'})">← ${t("wBack")}</button>
+     <div class="bar" style="flex:1;margin:0 8px"><i style="width:${pct}%"></i></div><span class="xs mut">${Math.min(idx,spec.length)} / ${spec.length}</span>
+     <button onclick="go('records',{f:'${kind}'})">${t("cancel")}</button><button class="pri" ${done?"":"disabled"} onclick="submitCreate()">${wplan && wplan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button></div>`;
   m.innerHTML = h;
   const el = $("#w"+idx); if (el && !S.p.loading) el.focus();
 }
@@ -1394,9 +1811,10 @@ function routeBox(plan, after){
 function submitCreate(){
   const u = S.user, d = {...S.p.draft}, kind = S.p.kind, spec = specFor(kind, d);
   for (const [i,fd] of spec.entries()) if (validate(fd, d[fd.k], d)) { S.p.idx = i; return render(); }
+  const ac = attCheck(needDoc(kind, d, null)); if (!ac) return;
   const plan = planRoute(u, true, null, d);
   const chg = spec.map(fd=>[fd.k, "", d[fd.k]||""]).filter(c=>c[2]!=="");
-  const q = {id:"REQ-"+(++SEQ), type:"create", kind, recId:null, by:u.login, ts:nowIso(), div:divOf(d.country), country:d.country, chg, own:true,
+  const q = {id:"REQ-"+(++SEQ), type:"create", kind, recId:null, by:u.login, ts:nowIso(), div:divOf(d.country), country:d.country, chg, doc: ac.doc, own:true,
     names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
   if (q.stage==="apply"){ applyReq(q, []); return go("done",{kind:"applied", id:q.recId, rk:kind}); }
   REQS.push(q); log("request_submit", q.id, {req: t("reqCreate"), stage: q.stage});
@@ -1420,12 +1838,15 @@ function scEdit(m){
     h += `<div class="card"><h2>${t(title)}</h2>${title.startsWith("secOwn") ? `<div class="xs mut" style="margin:-4px 0 10px">${t("ownNote")}</div>` : ""}`;
     list.forEach(fd=>{ const i = spec.indexOf(fd), ch = (d[fd.k]||"") !== (r.f[fd.k]||"");
       h += `<div class="efld ${ch?"ch":""}"><label>${t("f_"+fd.k)}</label>${control(fd, i, "e", d[fd.k]||"")}
-        ${!["party","person","postal","city"].includes(fd.type) && hintFor(fd, r.country) ? `<div class="hint">${esc(hintFor(fd, r.country))}</div>` : ""}<div class="err" id="erre${i}"></div></div>`; });
+        ${!["party","person","parties","postal","city"].includes(fd.type) && hintFor(fd, r.country) ? `<div class="hint">${esc(hintFor(fd, r.country))}</div>` : ""}<div class="err" id="erre${i}"></div></div>`; });
     h += `</div>`;
   });
-  h += `<div class="card"><h2>${t("changesTitle")}</h2>${changed.length ? changed.filter(f=>f.type!=="unit"||!changed.some(x=>x.unit===f.k)).map(fd=>`<div class="diff" style="margin-bottom:4px">${lbl(fd.k)}: <span class="was">${esc(fd.type==="num"?fvNum(r.f,fd):fvRaw(fd.k,r.f[fd.k],r.country))}</span> → <span class="now">${esc(fd.type==="num"?fvNum(d,fd):fvRaw(fd.k,d[fd.k],r.country))}</span>${fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`).join("") : `<div class="mut">${t("noChanges")}</div>`}</div>`;
+  h += `<div class="card"><h2>${t("changesTitle")}</h2>${changed.length ? changed.filter(f=>f.type!=="unit"||!changed.some(x=>x.unit===f.k)).map(fd=>`<div class="diff" style="margin-bottom:4px">${lbl(fd.k)}: <span class="was">${esc(fd.type==="num"?fvNum(r.f,fd):fvRaw(fd.k,r.f[fd.k],r.country))}</span> → <span class="now">${esc(fd.type==="num"?fvNum(d,fd):fvRaw(fd.k,d[fd.k],r.country))}</span>${fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`).join("") : `<div class="mut">${t("noChanges")}</div><button class="linkbtn" onclick="go('record',{id:'${r.id}',inv:true})">${t("noChangesInv")} →</button>`}</div>`;
   const after = {...r.f, ...Object.fromEntries(changed.map(fd=>[fd.k, d[fd.k]||""])), country:r.country};
   const plan = changed.length ? planRoute(u, own, r, after) : null;
+  if (changed.length) h += `<div class="card"><label>${t("basisLbl")}${own?" *":""}</label><textarea id="basis" placeholder="${t("basisPh")}" style="min-height:52px" oninput="S.p.basis=this.value">${esc(S.p.basis||"")}</textarea>
+    <div class="hint">${t(own ? "basisHint" : "basisOpt")}</div><div class="err" id="basiserr"></div></div>`;
+  const edt = needDoc(r.kind, d, r.f); if (edt) h += attBox(r.kind, d, edt);
   if (plan) h += routeBox(plan, after);
   h += `<div class="row" style="margin-top:12px"><button class="pri" ${changed.length?"":"disabled"} onclick="submitEdit()">${plan && plan.stages[0]==="apply" ? t("submitDirect") : t("submit")}</button><button onclick="go('record',{id:'${r.id}'})">${t("cancel")}</button></div>`;
   m.innerHTML = h;
@@ -1434,35 +1855,40 @@ function submitEdit(){
   const u = S.user, r = RECS.find(x=>x.id===S.p.id), d = S.p.draft, spec = specOf("e");
   for (const [i,fd] of spec.entries()){ const e = validate(fd, d[fd.k], d); if (e){ render(); const b = $("#erre"+i); if (b){ b.textContent = e; b.classList.add("on"); b.scrollIntoView({block:"center"}); } return; } }
   const changed = spec.filter(fd => (d[fd.k]||"") !== (r.f[fd.k]||"")), own = changed.some(fd=>fd.own);
+  const basis = (S.p.basis||"").trim();
+  const ac = attCheck(needDoc(r.kind, d, r.f)); if (!ac) return;
+  if (own && basis.length < 5){ const b = $("#basiserr"); if (b){ b.textContent = t("v_basis"); b.classList.add("on"); b.scrollIntoView({block:"center"}); } return; }
   const after = {...r.f, ...Object.fromEntries(changed.map(fd=>[fd.k, d[fd.k]||""])), country:r.country};
   const plan = planRoute(u, own, r, after);
   const q = {id:"REQ-"+(++SEQ), type:"update", kind:r.kind, recId:r.id, by:u.login, ts:nowIso(), div:divOf(r.country), country:r.country,
-    chg: changed.map(fd=>[fd.k, r.f[fd.k]||"", d[fd.k]||""]), own, names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
+    chg: changed.map(fd=>[fd.k, r.f[fd.k]||"", d[fd.k]||""]), basis, doc: ac.doc, own, names:{cityName:d.cityName, regionName:d.regionName}, plan:plan.stages, conflict:plan.conflict, coi:!!plan.coi, dec:[], stage:plan.stages[0]};
   if (q.stage==="apply"){ applyReq(q, []); return go("done",{kind:"applied", id:r.id, rk:r.kind}); }
-  REQS.push(q); log("request_submit", q.id, {req: r.id, stage: q.stage});
+  REQS.push(q); log("request_submit", q.id, {req: r.id, stage: q.stage, why: basis});
   go("done",{kind:"sent", who: stageWho(q), rk:r.kind});
 }
 function applyReq(q, approvers){
   const resolve = v => { if (v && v.startsWith("NEW:")){ const [nm, dob] = v.slice(4).split("|"); const ex = lookupPerson(nm, dob); if (ex) return ex;
     const id = "PER-" + String(Object.keys(PERSONS).length+1).padStart(4,"0"); PERSONS[id] = {ru:nm, lat:nm, birth:dob||"—"}; return id; } return v; };
+  const resolveL = v => JSON.stringify(plist(v).map(x=>({...x, id:resolve(x.id)})));
   if (q.type==="archive"){
     const r = RECS.find(x=>x.id===q.recId);
     r.archived = true; r.archReason = q.why; r.history.push({ts:nowIso(), kind:"archive", by:q.by, appr:approvers, coi:q.coi, txt:q.why});
     log("archive", r.id, {txt: q.why}, S.user);
   } else if (q.type==="create"){
     const prefix = {ent:"ENT-", obj:"OBJ-", veh:"VEH-"}[q.kind], n = RECS.filter(r=>r.id.startsWith(prefix)).length + 1;
-    const f = {}; q.chg.forEach(([k,,v])=>{ if (k!=="country") f[k] = PARTY_KEYS.includes(k) ? resolve(v) : v; });
+    const f = {}; q.chg.forEach(([k,,v])=>{ if (k!=="country") f[k] = PARTY_KEYS.includes(k) ? resolveL(v) : v; });
     if (f.city) f.cityName = q.names.cityName; if (f.region) f.regionName = q.names.regionName;
-    const r = {id: prefix + String(n).padStart(4,"0"), kind:q.kind, country:q.country, f, checked:today(), extract:"", assigned:[], archived:false, archReason:"",
+    const r = {id: prefix + String(n).padStart(4,"0"), kind:q.kind, country:q.country, f, checked:today(), extract:"", docs: q.doc ? [{...q.doc, ts:nowIso(), by:q.by}] : [], assigned:[], archived:false, archReason:"",
       history:[{ts:nowIso(), kind:"create", by:q.by, appr:approvers, coi:q.coi, chg:q.chg.filter(([k])=>k!=="country")}]};
     const author = USERS[q.by]; if (author && author.role==="operator") r.assigned = [author.login];
     RECS.push(r); q.recId = r.id; log("create", r.id, {chg: q.chg.filter(([k])=>k!=="country"), cc:q.country}, S.user);
   } else {
     const r = RECS.find(x=>x.id===q.recId);
-    q.chg.forEach(([k,,v])=>{ r.f[k] = PARTY_KEYS.includes(k) ? resolve(v) : v; });
+    q.chg.forEach(([k,,v])=>{ r.f[k] = PARTY_KEYS.includes(k) ? resolveL(v) : v; });
+    if (q.doc) r.docs.push({...q.doc, ts:nowIso(), by:q.by});
     if (q.chg.some(c=>c[0]==="city")) r.f.cityName = q.names.cityName;
     if (q.chg.some(c=>c[0]==="region")) r.f.regionName = q.names.regionName;
-    r.history.push({ts:nowIso(), kind:"change", by:q.by, appr:approvers, coi:q.coi, chg:q.chg});
+    r.history.push({ts:nowIso(), kind:"change", by:q.by, appr:approvers, coi:q.coi, chg:q.chg, txt:[q.basis, q.doc ? docStr(q.doc) : ""].filter(Boolean).join(" · ")});
     log("apply", r.id, {chg:q.chg, cc:r.country}, S.user);
   }
   if (q.coi){
@@ -1496,10 +1922,14 @@ function reqCard(q, act){
   const newCity = q.chg.some(c=>c[0]==="city" && String(c[2]).startsWith("NEW:"));
   return `<div class="card">
     <div class="row"><b>${esc(reqTitle(q)||"—")}</b><span class="pill">${t(q.type==="create"?"reqCreate":q.type==="archive"?"reqArchive":"reqUpdate")}</span>${q.own&&q.type!=="archive"?`<span class="pill own">${t("ownChange")}</span>`:""}${q.coi?`<span class="pill returned">${t("coiTag")}</span>`:""}<div class="sp"></div><span class="xs mut">${q.id}</span></div>
-    <div class="xs mut" style="margin:3px 0 10px">${t("author")}: ${esc(un(author))} · ${esc(t("r_"+author.role))} · ${esc(dn(q.div))} · ${t("submittedAt")}: ${q.ts.slice(0,16).replace("T"," ")}${rec && canSee(S.user,rec) ? ` · <a class="lnk" onclick="go('record',{id:'${rec.id}'})">${rec.id}</a>` : ""}</div>
+    <div class="xs mut" style="margin:3px 0 10px">${t("author")}: ${esc(un(author))} · ${esc(t("r_"+author.role))} · ${esc(dn(q.div))} · ${t("submittedAt")}: ${q.ts.slice(0,16).replace("T"," ")}${rec && canSee(S.user,rec) ? ` · <a class="lnk" onclick="go('record',{id:'${rec.id}',back:S.scr})">${rec.id}</a>` : ""}</div>
     <div class="diff sm">${q.chg.filter(([k])=>q.type==="create"||k!=="country").map(([k,o,n])=>{ const fd = specs.find(f=>f.k===k);
       return `<div style="margin-bottom:3px">${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&!String(n).startsWith("NEW:")&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>${fd&&fd.own?` <span class="xs mut">· ${t("ownChange")}</span>`:""}</div>`; }).join("")}</div>
     ${q.type==="archive" ? `<div class="diff sm">${t("archReason")}: <span class="now">${esc(q.why)}</span></div>` : ""}
+    ${q.basis ? `<div class="diff sm" style="margin-top:6px">${t("basisLbl")}: <span class="now">${esc(q.basis)}</span></div>` : ""}
+    ${q.doc ? `<div class="diff sm" style="margin-top:6px">${t("docLbl")}: <span class="now">${esc(docStr(q.doc))}</span></div>` : ""}
+    ${rec && canSee(S.user,rec) && q.type!=="create" ? `<button class="linkbtn" onclick="S.p['rv_${q.id}']=!S.p['rv_${q.id}'];render()">${t(S.p["rv_"+q.id] ? "hideRec" : "showRec")}</button>
+      ${S.p["rv_"+q.id] ? `<div class="recview"><div class="xs mut" style="margin:8px 0 4px">${t("curState")}</div>${(()=>{ const sc = sectionsFor(rec); const ch = new Set(q.chg.map(c=>c[0])); return `<div class="kv">${[...sc.main,...sc.addr,...sc.tech,...sc.own].map(fd=>`<div>${lbl(fd.k)}</div><div class="${ch.has(fd.k)?"chg":""}">${valHtml(rec,fd)}</div>`).join("")}</div>`; })()}</div>` : ""}` : ""}
     ${newCity ? `<div class="banner warn" style="margin-top:8px">${t("cityNewFlag")}</div>` : ""}
     <div class="chain" style="margin-top:10px">${chain.map((s,i)=>`<span class="${i<curIdx?"pass":i===curIdx?"cur":""}">${esc(s)}</span>${i<chain.length-1?"→":""}`).join("")}</div>
     ${q.conflict ? `<div class="xs mut" style="margin-top:6px">${t("routeConflict")}</div>` : ""}
@@ -1534,8 +1964,9 @@ function scMine(m){
   m.innerHTML = `<div style="margin-top:4px">` + (mine.length ? mine.map(q=>{
     const status = q.stage==="done" ? `<span class="pill done">${t("st_done")}</span>` : ["returned","closed"].includes(q.stage) ? `<span class="pill returned">${t("st_returned")}</span>` : `<span class="pill pending">${t("st_pending")} · ${esc(stageWho(q))}</span>`;
     return `<div class="card"><div class="row"><b>${esc(reqTitle(q)||"—")}</b><span class="pill">${t(q.type==="create"?"reqCreate":q.type==="archive"?"reqArchive":"reqUpdate")}</span><div class="sp"></div>${status}</div>
-      <div class="xs mut" style="margin-top:3px">${q.id} · ${q.ts.slice(0,16).replace("T"," ")}</div>
-      <div class="diff sm" style="margin-top:8px">${q.chg.filter(([k])=>k!=="country").slice(0,6).map(([k,o,n])=>`${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>`).join("<br>")}</div>
+      <div class="xs mut" style="margin-top:3px">${q.id} · ${q.ts.slice(0,16).replace("T"," ")}${q.recId && RECS.find(x=>x.id===q.recId) && canSee(S.user, RECS.find(x=>x.id===q.recId)) ? ` · <a class="lnk" onclick="go('record',{id:'${q.recId}',back:'mine'})">${q.recId}</a>` : ""}</div>
+      <div class="diff sm" style="margin-top:8px">${q.chg.filter(([k])=>k!=="country").slice(0,6).map(([k,o,n])=>`${lbl(k)}: ${q.type==="update"?`<span class="was">${esc(fvRaw(k,o,q.country))}</span> → `:""}<span class="now">${esc(k==="city"&&q.names.cityName?q.names.cityName:fvRaw(k,n,q.country))}</span>`).join("<br>")}${q.basis ? `<br>${t("basisLbl")}: <span class="now">${esc(q.basis)}</span>` : ""}${q.doc ? `<br>${t("docLbl")}: <span class="now">${esc(docStr(q.doc))}</span>` : ""}</div>
+      ${q.dec.length ? `<div class="xs" style="margin-top:8px"><span class="mut">${t("decTitle")}:</span><br>${q.dec.map(d=>`${esc(un(USERS[d.by]))} — ${t(d.v==="ok"?"decOk":"decNo")} ${d.ts.slice(0,16).replace("T"," ")}${d.why ? " · «" + esc(d.why) + "»" : ""}`).join("<br>")}</div>` : ""}
       ${["returned","closed"].includes(q.stage) ? `<div class="banner bad">${t("returnedWith")}${esc(q.returnWhy)}</div>${q.stage==="returned"?`<button class="sm" onclick="fixReq('${q.id}')">${t("fix")}</button>`:""}` : ""}</div>`;
   }).join("") : `<div class="card mut">${t("emptyMine")}</div>`) + "</div>";
 }
@@ -1671,6 +2102,7 @@ function scNotes(m){
     ${mine.length ? mine.map(n=>`<div class="card"><div class="row"><span class="xs mut">${n.ts.slice(0,16).replace("T"," ")}</span>${n.read.includes(u.login)?"":`<span class="pill pending">${t("newNote")}</span>`}</div><div style="margin-top:4px">${esc(noteText(n))}</div></div>`).join("") : `<div class="card mut">${t("emptyNotes")}</div>`}`;
 }
 function markNotes(){ NOTES.forEach(n=>{ if (n.to.includes(S.user.login) && !n.read.includes(S.user.login)) n.read.push(S.user.login); }); render(); }
+document.addEventListener("click", e=>{ let ch = false; if (S.p && S.p.menu && !e.target.closest(".menu")){ S.p.menu = false; ch = true; } if (S.prof && !e.target.closest(".prof")){ S.prof = false; ch = true; } if (S.cm && !e.target.closest(".createm")){ S.cm = false; ch = true; } if (ch && S.user) render(); });
 document.addEventListener("click", e=>{ if (!e.target.closest(".sugg") && !(e.target.id||"").match(/^[we]\d+$/)) document.querySelectorAll(".sugg").forEach(s=>s.style.display="none"); });
 
 /* ============ исходные заявки и журнал ============ */
@@ -1684,12 +2116,13 @@ document.addEventListener("click", e=>{ if (!e.target.closest(".sugg") && !(e.ta
   log("view_list", "", null, U["d.seitova"], D+"07:41:20.000Z");
   const mk = (id, by, recId, chg, own, plan, stage, dec, ts, conflict) => {
     const r = RECS.find(x=>x.id===recId);
-    REQS.push({id, type:"update", kind:r.kind, recId, by, ts, div:divOf(r.country), country:r.country, chg, own, names:{}, plan, conflict:!!conflict, coi:false, dec:dec||[], stage});
+    REQS.push({id, type:"update", kind:r.kind, recId, by, ts, basis: id==="REQ-4802" ? "Договор дарения 1/2 доли № 7-418 от 02.09.2026, выписка из реестра от 15.09.2026" : "",
+      doc: id==="REQ-4803" ? {name:"Договор аренды № 14-А от 01.09.2026.pdf", size:248113, dtype:"dLease", note:"ТОО «Сапар Логистик», до 31.08.2029"} : null, div:divOf(r.country), country:r.country, chg, own, names:{}, plan, conflict:!!conflict, coi:false, dec:dec||[], stage});
     log("request_submit", id, {req: recId, stage: plan[0]}, U[by], ts);
     (dec||[]).forEach(d=>log("request_approve", id, {req: recId, stage}, U[d.by], d.ts));
   };
   mk("REQ-4801","d.seitova","OBJ-0003",[["area","219.6","221.4"]],false,["head","apply"],"head",[], D+"07:52:03.000Z");
-  mk("REQ-4802","d.seitova","OBJ-0001",[["holder","PER-0001","PER-0006"]],true,["head","ctrl","apply"],"ctrl",[{by:"a.zhumabayev",v:"ok",ts:D+"10:15:44.000Z",why:""}], D+"08:05:31.000Z");
+  mk("REQ-4802","d.seitova","OBJ-0001",[["holder",RECS.find(x=>x.id==="OBJ-0001").f.holder,JSON.stringify([{id:"PER-0001",sh:"50"},{id:"PER-0006",sh:"50"}])]],true,["head","ctrl","apply"],"ctrl",[{by:"a.zhumabayev",v:"ok",ts:D+"10:15:44.000Z",why:""}], D+"08:05:31.000Z");
   mk("REQ-4803","d.seitova","OBJ-0002",[["objStatus","own","lease"]],false,["ctrl","apply"],"ctrl",[], D+"08:20:09.000Z", true);
   log("logout", "", null, U["d.seitova"], D+"08:31:00.000Z");
   mk("REQ-4804","a.wrobel","ENT-0002",[["street","ul. Grzybowska 12","ul. Prosta 36"],["postal","00-132","00-838"]],false,["head","apply"],"head",[], D+"12:02:55.000Z");
